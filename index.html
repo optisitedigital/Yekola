@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yekola | Apprendre à lire, écrire et calculer en jouant</title>
+<meta name="description" content="Yekola est un jeu éducatif pour apprendre à lire, écrire et calculer en jouant. Yekola, pour les jeunes, avec les jeunes. Un projet du centre culturel Mokili Na Poche, à Kinshasa.">
+<meta name="theme-color" content="#25D56E">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index, follow">
+<meta name="application-name" content="Yekola">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yekola">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yekola">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Yekola | Apprendre à lire, écrire et calculer en jouant">
+<meta property="og:description" content="Yekola, pour les jeunes, avec les jeunes. Un jeu éducatif du centre culturel Mokili Na Poche, à Kinshasa.">
+<meta property="og:image" content="assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Yekola sur fond vert">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yekola | Apprendre à lire, écrire et calculer en jouant">
+<meta name="twitter:description" content="Yekola, pour les jeunes, avec les jeunes. Un jeu éducatif du centre culturel Mokili Na Poche, à Kinshasa.">
+<meta name="twitter:image" content="assets/images/og-image.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/logo/yekola-logo.png" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/auth.css">
+<script src="js/core/boot.js"></script>
+</head>
+<body class="page-accueil">
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="logo-engrenage" viewBox="0 0 1024 1024">
+    <circle cx="512" cy="512" r="416" fill="none" stroke="currentColor" stroke-width="48"/>
+    <circle cx="512" cy="512" r="468" fill="none" stroke="currentColor" stroke-width="56" stroke-dasharray="36.76 36.76"/>
+  </symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-oeil" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-jouer" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-connexion" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></symbol>
+  <symbol id="i-inscription" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-telecharger" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></symbol>
+</svg>
+
+<a class="lien-evitement" href="#contenu" data-i18n="a11y.contenu">Aller au contenu</a>
+
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <span class="sr-only" data-i18n="loader.texte">Chargement de Yekola</span>
+  <div class="loader-contenu">
+    <div class="loader-logo logo-anim">
+      <svg class="loader-engrenage logo-engrenage" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><use href="#logo-engrenage"/></svg>
+      <div class="loader-y logo-couche">
+        <div class="logo-disque"><img src="assets/logo/yekola-logo.png" alt="" width="1024" height="1024" decoding="async" fetchpriority="high"></div>
+      </div>
+    </div>
+    <div class="loader-barre" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+
+<noscript>
+  <p class="noscript-message" data-i18n="a11y.noscript">Yekola a besoin de JavaScript pour fonctionner. Active JavaScript puis recharge la page.</p>
+</noscript>
+
+<header class="entete" id="entete">
+  <div class="entete-interieur conteneur">
+    <a class="marque" href="#accueil" aria-label="Yekola">
+      <span class="marque-logo logo-anim" aria-hidden="true">
+        <svg class="logo-engrenage" viewBox="0 0 1024 1024" focusable="false"><use href="#logo-engrenage"/></svg>
+        <span class="logo-couche"><span class="logo-disque"><img src="assets/logo/yekola-logo.png" alt="" width="1024" height="1024" decoding="async"></span></span>
+      </span>
+      <span class="marque-nom">Yekola</span>
+    </a>
+    <button class="burger btn btn-icone" id="burger" type="button" data-action="basculer-menu" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu" data-i18n-label="menu.ouvrir">
+      <span class="burger-barre barre-1"></span>
+      <span class="burger-barre barre-2"></span>
+      <span class="burger-barre barre-3"></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-voile" id="menu-voile" data-action="fermer-menu" aria-hidden="true"></div>
+<nav class="menu-panneau" id="menu" aria-label="Menu principal" data-i18n-label="menu.titre">
+  <button class="menu-fermer btn btn-icone" type="button" data-action="fermer-menu" aria-label="Fermer le menu" data-i18n-label="menu.fermer">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fermer"/></svg>
+  </button>
+  <ul class="menu-liste">
+    <li class="menu-lien" data-i="0"><a href="#accueil" data-action="fermer-menu" data-i18n="menu.accueil">Accueil</a></li>
+    <li class="menu-lien" data-i="1"><a href="#blocs" data-action="fermer-menu" data-i18n="menu.blocs">Les 3 blocs</a></li>
+    <li class="menu-lien" data-i="2"><a href="#comment" data-action="fermer-menu" data-i18n="menu.comment">Comment ça marche</a></li>
+    <li class="menu-lien" data-i="3"><a href="#projet" data-action="fermer-menu" data-i18n="menu.projet">Mokili Na Poche</a></li>
+    <li class="menu-lien" data-i="4"><a href="#installer" data-action="fermer-menu" data-i18n="menu.installer">Installer l'application</a></li>
+  </ul>
+  <div class="menu-actions">
+    <div class="menu-lien" data-i="5"><button class="btn btn-plein" type="button" data-action="ouvrir-connexion"><span data-i18n="menu.connexion">Se connecter</span></button></div>
+    <div class="menu-lien" data-i="6"><button class="btn btn-plein" type="button" data-action="ouvrir-inscription"><span data-i18n="menu.inscription">S'inscrire</span></button></div>
+  </div>
+</nav>
+
+<main id="contenu">
+
+  <section class="hero" id="accueil" aria-labelledby="titre-hero">
+    <div class="hero-deco" aria-hidden="true">
+      <span class="deco parallaxe flottant" data-vitesse="0.10" data-i="0">A</span>
+      <span class="deco parallaxe flottant" data-vitesse="0.18" data-i="1">7</span>
+      <span class="deco parallaxe flottant" data-vitesse="0.08" data-i="2">B</span>
+      <span class="deco parallaxe flottant" data-vitesse="0.22" data-i="3">+</span>
+      <span class="deco parallaxe flottant" data-vitesse="0.14" data-i="4">O</span>
+      <span class="deco parallaxe flottant" data-vitesse="0.12" data-i="5">3</span>
+    </div>
+    <div class="conteneur hero-grille">
+      <div class="hero-visuel">
+        <div class="hero-logo logo-anim flottant" aria-hidden="true">
+          <svg class="logo-engrenage engrenage-tourne" viewBox="0 0 1024 1024" focusable="false"><use href="#logo-engrenage"/></svg>
+          <div class="logo-couche hero-logo-couche">
+            <div class="logo-disque"><img src="assets/logo/yekola-logo.png" alt="" width="1024" height="1024" decoding="async" fetchpriority="high"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-texte stagger">
+        <h1 class="titre-xl" id="titre-hero">Yekola</h1>
+        <p class="hero-slogan titre-m" data-i18n="hero.slogan">Yekola, pour les jeunes, avec les jeunes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-grand" href="app.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-jouer"/></svg>
+            <span data-i18n="hero.jouer">Jouer</span>
+          </a>
+          <button class="btn btn-grand" type="button" data-action="ouvrir-connexion">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-connexion"/></svg>
+            <span data-i18n="hero.connexion">Se connecter</span>
+          </button>
+          <button class="btn btn-grand" type="button" data-action="ouvrir-inscription">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-inscription"/></svg>
+            <span data-i18n="hero.inscription">S'inscrire</span>
+          </button>
+          <button class="btn btn-icone btn-audio" type="button" data-audio="accueil" aria-label="Écouter la présentation" data-i18n-label="audio.ecouter">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-blocs" id="blocs" aria-labelledby="titre-blocs">
+    <div class="conteneur">
+      <div class="section-tete reveal">
+        <h2 class="titre-l" id="titre-blocs" data-i18n="blocs.titre">Trois façons d'apprendre</h2>
+        <button class="btn btn-icone btn-audio" type="button" data-audio="blocs" aria-label="Écouter" data-i18n-label="audio.ecouter">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="piste blocs-piste" role="region" aria-label="Les trois blocs" data-i18n-label="blocs.region" tabindex="0">
+      <article class="bloc bloc-lire reveal" data-i="0">
+        <div class="apercu apercu-lire" aria-hidden="true">
+          <span class="lettre" data-i="0">A</span>
+          <span class="lettre" data-i="1">E</span>
+          <span class="lettre" data-i="2">I</span>
+          <span class="lettre" data-i="3">O</span>
+          <span class="lettre" data-i="4">U</span>
+        </div>
+        <h3 class="bloc-titre titre-m" data-i18n="blocs.lire.titre">Lire</h3>
+        <p class="bloc-texte" data-i18n="blocs.lire.texte">Reconnais les lettres et les sons, puis lis des syllabes, des mots, des phrases et de petites histoires.</p>
+        <p class="bloc-niveaux" data-i18n="blocs.lire.niveaux">10 niveaux</p>
+      </article>
+      <article class="bloc bloc-ecrire reveal" data-i="1">
+        <div class="apercu apercu-ecrire" aria-hidden="true">
+          <svg class="apercu-svg" viewBox="0 0 120 120" focusable="false">
+            <path class="trace-guide" d="M28 100L60 22L92 100M40 72H80" pathLength="1"/>
+            <path class="trace" d="M28 100L60 22L92 100M40 72H80" pathLength="1"/>
+          </svg>
+        </div>
+        <h3 class="bloc-titre titre-m" data-i18n="blocs.ecrire.titre">Écrire</h3>
+        <p class="bloc-texte" data-i18n="blocs.ecrire.texte">Trace les lettres avec ton doigt, forme des mots, copie, écoute et écris ta première phrase.</p>
+        <p class="bloc-niveaux" data-i18n="blocs.ecrire.niveaux">8 niveaux</p>
+      </article>
+      <article class="bloc bloc-calculer reveal" data-i="2">
+        <div class="apercu apercu-calculer" aria-hidden="true">
+          <span class="chiffre" data-i="0">2</span>
+          <span class="chiffre signe" data-i="1">+</span>
+          <span class="chiffre" data-i="2">3</span>
+          <span class="chiffre signe" data-i="3">=</span>
+          <span class="chiffre resultat" data-i="4">5</span>
+        </div>
+        <h3 class="bloc-titre titre-m" data-i18n="blocs.calculer.titre">Calculer</h3>
+        <p class="bloc-texte" data-i18n="blocs.calculer.texte">Compte, additionne, soustrais et résous des problèmes du marché, de la monnaie et du bus.</p>
+        <p class="bloc-niveaux" data-i18n="blocs.calculer.niveaux">10 niveaux</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-comment" id="comment" aria-labelledby="titre-comment">
+    <div class="conteneur">
+      <div class="section-tete reveal">
+        <h2 class="titre-l" id="titre-comment" data-i18n="comment.titre">Comment ça marche</h2>
+        <button class="btn btn-icone btn-audio" type="button" data-audio="comment" aria-label="Écouter" data-i18n-label="audio.ecouter">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="piste etapes-piste" role="region" aria-label="Les étapes" data-i18n-label="comment.region" tabindex="0">
+      <ol class="etapes">
+        <li class="etape reveal" data-i="0">
+          <span class="etape-num" aria-hidden="true">1</span>
+          <h3 class="etape-titre" data-i18n="comment.e1.titre">Crée ton compte</h3>
+          <p class="etape-texte" data-i18n="comment.e1.texte">Choisis un pseudo et un mot de passe. Pas besoin d'email.</p>
+        </li>
+        <li class="etape reveal" data-i="1">
+          <span class="etape-num" aria-hidden="true">2</span>
+          <h3 class="etape-titre" data-i18n="comment.e2.titre">Écoute et joue</h3>
+          <p class="etape-texte" data-i18n="comment.e2.texte">Chaque consigne se lit et s'écoute. Touche le haut-parleur pour l'entendre.</p>
+        </li>
+        <li class="etape reveal" data-i="2">
+          <span class="etape-num" aria-hidden="true">3</span>
+          <h3 class="etape-titre" data-i18n="comment.e3.titre">Gagne des étoiles</h3>
+          <p class="etape-texte" data-i18n="comment.e3.texte">Réussis les exercices pour gagner jusqu'à 3 étoiles dans chaque niveau.</p>
+        </li>
+        <li class="etape reveal" data-i="3">
+          <span class="etape-num" aria-hidden="true">4</span>
+          <h3 class="etape-titre" data-i18n="comment.e4.titre">Avance de niveau</h3>
+          <p class="etape-texte" data-i18n="comment.e4.texte">Débloque le niveau suivant. Ta progression est gardée sur ton compte.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="duo conteneur">
+    <section class="projet reveal" id="projet" aria-labelledby="titre-projet">
+      <div class="badge-mokili">
+        <img src="assets/images/mokili-na-poche.png" alt="Logo de Mokili Na Poche" width="1080" height="1080" loading="lazy" decoding="async">
+      </div>
+      <div class="projet-texte">
+        <h2 class="titre-m" id="titre-projet" data-i18n="projet.titre">Un projet de Mokili Na Poche</h2>
+        <p class="texte-lisible" data-i18n="projet.texte">Yekola est porté par le centre culturel Mokili Na Poche, à Kinshasa. Le jeu est pensé pour les enfants des rues comme pour les enfants scolarisés, avec les jeunes.</p>
+      </div>
+    </section>
+
+    <section class="installer reveal" id="installer" aria-labelledby="titre-installer" data-i="1">
+      <div class="installer-texte">
+        <h2 class="titre-m" id="titre-installer" data-i18n="installer.titre">Installer l'application</h2>
+        <p class="texte-lisible" data-i18n="installer.texte">Une fois installée, Yekola s'ouvre comme une application et te retrouve directement sur ton compte.</p>
+      </div>
+      <div class="installer-actions">
+        <button class="btn btn-grand" id="btn-installer" type="button" data-action="installer" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-telecharger"/></svg>
+          <span data-i18n="installer.bouton">Installer Yekola</span>
+        </button>
+        <p class="installer-aide texte-lisible" id="aide-ios" hidden data-i18n="installer.ios">Sur iPhone et iPad : touche le bouton Partager de Safari, puis choisis Sur l'écran d'accueil.</p>
+        <p class="installer-aide texte-lisible" id="aide-manuelle" hidden data-i18n="installer.manuelle">Ouvre le menu de ton navigateur et choisis Installer l'application ou Ajouter à l'écran d'accueil.</p>
+        <p class="installer-aide texte-lisible" id="aide-installe" hidden data-i18n="installer.deja">Yekola est déjà installée sur cet appareil.</p>
+        <button class="btn btn-icone btn-audio" type="button" data-audio="installer" aria-label="Écouter" data-i18n-label="audio.ecouter">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <section class="presentation" aria-label="Présentation" data-i18n-label="presentation.label">
+    <div class="conteneur">
+      <p class="presentation-texte reveal" data-i18n="presentation.texte">Avec Yekola, la durabilité est un dialogue vivant entre les racines d'apprentissage et l'influence des nouvelles technologies : elle nécessite d'élever les voies éducatives, artistiques et culturelles à Kinshasa.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur pied-interieur">
+    <div class="badge-mokili badge-petit">
+      <img src="assets/images/mokili-na-poche.png" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+    </div>
+    <div class="pied-texte">
+      <p class="pied-slogan" data-i18n="hero.slogan">Yekola, pour les jeunes, avec les jeunes.</p>
+      <p class="pied-credit" data-i18n="pied.credit">Un projet du centre culturel Mokili Na Poche, Kinshasa, RDC.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="porte-dialogue" id="porte-auth" aria-labelledby="titre-connexion">
+  <div class="porte" id="porte">
+    <div class="porte-interieur">
+
+      <section class="porte-face porte-face-avant" id="face-connexion" aria-labelledby="titre-connexion">
+        <div class="porte-tete">
+          <h2 class="titre-l" id="titre-connexion" data-i18n="auth.connexion.titre">Se connecter</h2>
+          <div class="porte-outils">
+            <button class="btn btn-icone btn-audio" type="button" data-audio="connexion" aria-label="Écouter" data-i18n-label="audio.ecouter">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+            </button>
+            <button class="btn btn-icone" type="button" data-action="fermer-porte" aria-label="Fermer" data-i18n-label="auth.fermer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fermer"/></svg>
+            </button>
+          </div>
+        </div>
+        <form class="porte-form rebond-champs" id="form-connexion" method="post" action="index.html" novalidate autocomplete="on">
+          <div class="champ" data-i="0">
+            <label for="conn-pseudo" data-i18n="auth.pseudo">Ton pseudo</label>
+            <input id="conn-pseudo" name="pseudo" type="text" required minlength="2" maxlength="20" pattern="[A-Za-zÀ-ÿ0-9 _.\-]{2,20}" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="conn-erreur">
+          </div>
+          <div class="champ" data-i="1">
+            <label for="conn-mdp" data-i18n="auth.mdp">Ton mot de passe</label>
+            <div class="champ-mdp">
+              <input id="conn-mdp" name="motdepasse" type="password" required minlength="6" maxlength="64" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="conn-erreur">
+              <button class="champ-oeil" type="button" data-action="voir-mdp" data-cible="conn-mdp" aria-pressed="false" aria-label="Afficher le mot de passe" data-i18n-label="auth.voir">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-oeil"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="champ-erreur" id="conn-erreur" role="alert" aria-live="assertive"></p>
+          <div data-i="2">
+            <button class="btn btn-grand btn-plein" type="submit"><span data-i18n="auth.connexion.valider">Entrer</span></button>
+          </div>
+          <details class="oubli" data-i="3">
+            <summary data-i18n="auth.oubli.titre">Mot de passe oublié ?</summary>
+            <p data-i18n="auth.oubli.texte">Demande à un éducateur du centre Mokili Na Poche. Il t'aidera à retrouver ton compte.</p>
+          </details>
+        </form>
+        <p class="porte-bascule">
+          <span data-i18n="auth.connexion.bascule">Pas encore de compte ?</span>
+          <button class="lien-bouton" type="button" data-action="vers-inscription" data-i18n="auth.connexion.lien">S'inscrire</button>
+        </p>
+      </section>
+
+      <section class="porte-face porte-dos" id="face-inscription" aria-labelledby="titre-inscription" inert>
+        <div class="porte-tete">
+          <h2 class="titre-l" id="titre-inscription" data-i18n="auth.inscription.titre">S'inscrire</h2>
+          <div class="porte-outils">
+            <button class="btn btn-icone btn-audio" type="button" data-audio="inscription" aria-label="Écouter" data-i18n-label="audio.ecouter">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+            </button>
+            <button class="btn btn-icone" type="button" data-action="fermer-porte" aria-label="Fermer" data-i18n-label="auth.fermer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fermer"/></svg>
+            </button>
+          </div>
+        </div>
+        <form class="porte-form" id="form-inscription" method="post" action="index.html" novalidate autocomplete="on">
+          <div class="champ">
+            <label for="insc-pseudo" data-i18n="auth.pseudo">Ton pseudo</label>
+            <input id="insc-pseudo" name="pseudo" type="text" required minlength="2" maxlength="20" pattern="[A-Za-zÀ-ÿ0-9 _.\-]{2,20}" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="insc-aide-pseudo insc-erreur">
+            <p class="champ-aide" id="insc-aide-pseudo" data-i18n="auth.aide.pseudo">2 à 20 caractères : lettres, chiffres, espace, point ou tiret.</p>
+          </div>
+          <div class="champ">
+            <label for="insc-age" data-i18n="auth.age">Ton âge (facultatif)</label>
+            <input id="insc-age" name="age" type="number" min="3" max="99" step="1" inputmode="numeric" autocomplete="off" aria-describedby="insc-erreur">
+          </div>
+          <div class="champ">
+            <label for="insc-mdp" data-i18n="auth.mdp">Ton mot de passe</label>
+            <div class="champ-mdp">
+              <input id="insc-mdp" name="motdepasse" type="password" required minlength="6" maxlength="64" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="insc-aide-mdp insc-erreur">
+              <button class="champ-oeil" type="button" data-action="voir-mdp" data-cible="insc-mdp" aria-pressed="false" aria-label="Afficher le mot de passe" data-i18n-label="auth.voir">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-oeil"/></svg>
+              </button>
+            </div>
+            <p class="champ-aide" id="insc-aide-mdp" data-i18n="auth.aide.mdp">6 caractères minimum. Retiens-le bien : il n'y a pas d'email pour le retrouver.</p>
+          </div>
+          <p class="champ-erreur" id="insc-erreur" role="alert" aria-live="assertive"></p>
+          <div>
+            <button class="btn btn-grand btn-plein" type="submit"><span data-i18n="auth.inscription.valider">Créer mon compte</span></button>
+          </div>
+        </form>
+        <p class="porte-bascule">
+          <span data-i18n="auth.inscription.bascule">Tu as déjà un compte ?</span>
+          <button class="lien-bouton" type="button" data-action="vers-connexion" data-i18n="auth.inscription.lien">Se connecter</button>
+        </p>
+      </section>
+
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="js/pages/landing.js"></script>
+</body>
+</html>
