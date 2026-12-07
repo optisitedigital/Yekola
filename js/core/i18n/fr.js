@@ -1,0 +1,106 @@
+const fr = {
+  "a11y.contenu": "Aller au contenu",
+  "a11y.noscript": "Yekola a besoin de JavaScript pour fonctionner. Active JavaScript puis recharge la page.",
+
+  "loader.texte": "Chargement de Yekola",
+
+  "audio.ecouter": "Écouter",
+
+  "menu.ouvrir": "Ouvrir le menu",
+  "menu.fermer": "Fermer le menu",
+  "menu.titre": "Menu principal",
+  "menu.accueil": "Accueil",
+  "menu.blocs": "Les 3 blocs",
+  "menu.comment": "Comment ça marche",
+  "menu.projet": "Mokili Na Poche",
+  "menu.installer": "Installer l'application",
+  "menu.connexion": "Se connecter",
+  "menu.inscription": "S'inscrire",
+
+  "hero.slogan": "Yekola, pour les jeunes, avec les jeunes.",
+  "hero.jouer": "Jouer",
+  "hero.connexion": "Se connecter",
+  "hero.inscription": "S'inscrire",
+
+  "blocs.titre": "Trois façons d'apprendre",
+  "blocs.region": "Les trois blocs",
+  "blocs.lire.titre": "Lire",
+  "blocs.lire.texte": "Reconnais les lettres et les sons, puis lis des syllabes, des mots, des phrases et de petites histoires.",
+  "blocs.lire.niveaux": "10 niveaux",
+  "blocs.ecrire.titre": "Écrire",
+  "blocs.ecrire.texte": "Trace les lettres avec ton doigt, forme des mots, copie, écoute et écris ta première phrase.",
+  "blocs.ecrire.niveaux": "8 niveaux",
+  "blocs.calculer.titre": "Calculer",
+  "blocs.calculer.texte": "Compte, additionne, soustrais et résous des problèmes du marché, de la monnaie et du bus.",
+  "blocs.calculer.niveaux": "10 niveaux",
+
+  "comment.titre": "Comment ça marche",
+  "comment.region": "Les étapes",
+  "comment.e1.titre": "Crée ton compte",
+  "comment.e1.texte": "Choisis un pseudo et un mot de passe. Pas besoin d'email.",
+  "comment.e2.titre": "Écoute et joue",
+  "comment.e2.texte": "Chaque consigne se lit et s'écoute. Touche le haut-parleur pour l'entendre.",
+  "comment.e3.titre": "Gagne des étoiles",
+  "comment.e3.texte": "Réussis les exercices pour gagner jusqu'à 3 étoiles dans chaque niveau.",
+  "comment.e4.titre": "Avance de niveau",
+  "comment.e4.texte": "Débloque le niveau suivant. Ta progression est gardée sur ton compte.",
+
+  "projet.titre": "Un projet de Mokili Na Poche",
+  "projet.texte": "Yekola est porté par le centre culturel Mokili Na Poche, à Kinshasa. Le jeu est pensé pour les enfants des rues comme pour les enfants scolarisés, avec les jeunes.",
+
+  "installer.titre": "Installer l'application",
+  "installer.texte": "Une fois installée, Yekola s'ouvre comme une application et te retrouve directement sur ton compte.",
+  "installer.bouton": "Installer Yekola",
+  "installer.ios": "Sur iPhone et iPad : touche le bouton Partager de Safari, puis choisis Sur l'écran d'accueil.",
+  "installer.manuelle": "Ouvre le menu de ton navigateur et choisis Installer l'application ou Ajouter à l'écran d'accueil.",
+  "installer.deja": "Yekola est déjà installée sur cet appareil.",
+
+  "presentation.label": "Présentation",
+  "presentation.texte": "Avec Yekola, la durabilité est un dialogue vivant entre les racines d'apprentissage et l'influence des nouvelles technologies : elle nécessite d'élever les voies éducatives, artistiques et culturelles à Kinshasa.",
+
+  "pied.credit": "Un projet du centre culturel Mokili Na Poche, Kinshasa, RDC.",
+
+  "auth.fermer": "Fermer",
+  "auth.pseudo": "Ton pseudo",
+  "auth.age": "Ton âge (facultatif)",
+  "auth.mdp": "Ton mot de passe",
+  "auth.voir": "Afficher le mot de passe",
+  "auth.masquer": "Masquer le mot de passe",
+  "auth.aide.pseudo": "2 à 20 caractères : lettres, chiffres, espace, point ou tiret.",
+  "auth.aide.mdp": "6 caractères minimum. Retiens-le bien : il n'y a pas d'email pour le retrouver.",
+
+  "auth.connexion.titre": "Se connecter",
+  "auth.connexion.valider": "Entrer",
+  "auth.connexion.bascule": "Pas encore de compte ?",
+  "auth.connexion.lien": "S'inscrire",
+  "auth.connexion.succes": "Content de te revoir !",
+
+  "auth.inscription.titre": "S'inscrire",
+  "auth.inscription.valider": "Créer mon compte",
+  "auth.inscription.bascule": "Tu as déjà un compte ?",
+  "auth.inscription.lien": "Se connecter",
+  "auth.inscription.succes": "Bienvenue sur Yekola !",
+
+  "auth.oubli.titre": "Mot de passe oublié ?",
+  "auth.oubli.texte": "Demande à un éducateur du centre Mokili Na Poche. Il t'aidera à retrouver ton compte.",
+
+  "auth.erreur.pseudo-pris": "Ce pseudo est déjà pris. Essaie un autre pseudo.",
+  "auth.erreur.identifiants": "Pseudo ou mot de passe incorrect. Essaie encore.",
+  "auth.erreur.desactive": "Ce compte est fermé. Parle à un éducateur du centre.",
+  "auth.erreur.trop-de-tentatives": "Trop d'essais. Attends un peu, puis réessaie.",
+  "auth.erreur.attente": "Trop d'essais. Réessaie dans {n} secondes.",
+  "auth.erreur.reseau": "Pas de connexion internet. Vérifie ton réseau puis réessaie.",
+  "auth.erreur.mdp-faible": "Ce mot de passe est trop facile. Choisis-en un autre.",
+  "auth.erreur.mdp-court": "Le mot de passe doit avoir au moins 6 caractères.",
+  "auth.erreur.mdp-long": "Le mot de passe est trop long (64 caractères au maximum).",
+  "auth.erreur.mdp-caracteres": "Le mot de passe contient un caractère qui n'est pas permis.",
+  "auth.erreur.pseudo-court": "Le pseudo doit avoir au moins 2 caractères.",
+  "auth.erreur.pseudo-long": "Le pseudo est trop long (20 caractères au maximum).",
+  "auth.erreur.pseudo-caracteres": "Utilise seulement des lettres, des chiffres, un espace, un point ou un tiret.",
+  "auth.erreur.age": "L'âge doit être un nombre entre 3 et 99.",
+  "auth.erreur.service": "Le service est indisponible pour le moment. Réessaie plus tard.",
+  "auth.erreur.occupe": "Un instant, ça charge.",
+  "auth.erreur.inconnue": "Quelque chose s'est mal passé. Réessaie."
+};
+
+export default Object.freeze(fr);
