@@ -741,3 +741,27 @@ html:not(.js) .loader {
     transition: none;
   }
 }
+.btn-audio {
+  position: relative;
+}
+
+.btn-audio[aria-pressed="true"] {
+  background-color: var(--rouge);
+  color: var(--blanc);
+}
+
+.btn-audio[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--blanc);
+  border-radius: var(--rayon-m);
+  pointer-events: none;
+  animation: onde 1.4s var(--ease-sortie) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-audio[aria-pressed="true"]::after {
+    animation: none;
+  }
+}
