@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr" class="garde-attente">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yekola | Jouer</title>
+<meta name="description" content="Yekola, le jeu pour apprendre à lire, écrire et calculer.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#25D56E">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="Yekola">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yekola">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/game.css">
+<script src="js/core/boot.js"></script>
+</head>
+<body class="page-jeu">
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+  <symbol id="i-flamme" viewBox="0 0 24 24"><path d="M12 2c.5 3.5 5 6 5 11.2a5 5 0 0 1-10 0c0-2 1-3.6 2.2-4.6.2 1.6.9 2.4 1.8 2.8C11.4 8.8 10.8 5.6 12 2z"/></symbol>
+  <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-lire" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-ecrire" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-calculer" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01"/></symbol>
+  <symbol id="i-drapeau" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-couronne" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
+  <symbol id="i-suivant" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-rejouer" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-verifier" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-deconnexion" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <header class="barre" id="barre">
+    <div class="barre-gauche">
+      <button class="btn btn-icone" id="btn-retour" type="button" data-action="retour" aria-label="Retour" data-i18n-label="app.retour" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-retour"/></svg>
+      </button>
+    </div>
+    <div class="barre-stats" role="group" aria-label="Mes points" data-i18n-label="app.stats">
+      <span class="stat" id="stat-xp-groupe" role="img" aria-label="Points d'expérience" data-i18n-label="app.stat.xp">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg>
+        <span class="stat-valeur" id="stat-xp">0</span>
+      </span>
+      <span class="stat" id="stat-serie-groupe" role="img" aria-label="Jours de suite" data-i18n-label="app.stat.serie">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flamme"/></svg>
+        <span class="stat-valeur" id="stat-serie">0</span>
+      </span>
+      <span class="stat" id="stat-etoiles-groupe" role="img" aria-label="Étoiles gagnées" data-i18n-label="app.stat.etoiles">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-etoile"/></svg>
+        <span class="stat-valeur" id="stat-etoiles">0</span>
+      </span>
+    </div>
+    <div class="barre-droite">
+      <button class="btn btn-icone" id="btn-son" type="button" data-action="basculer-son" aria-pressed="false" aria-label="Couper les sons" data-i18n-label="app.son">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+      </button>
+      <button class="btn btn-icone" id="btn-profil" type="button" data-action="ouvrir-profil" aria-label="Mon profil" data-i18n-label="app.profil">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-profil"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="vues" id="contenu" tabindex="-1">
+
+    <section class="vue" id="vue-accueil" data-vue="accueil" aria-labelledby="titre-accueil">
+      <div class="accueil-haut">
+        <div class="mascotte-zone">
+          <svg class="mascotte mascotte-repos" id="mascotte" viewBox="0 0 120 120" role="img" aria-label="Ton ami Yekola" data-i18n-label="app.mascotte" focusable="false">
+            <circle cx="60" cy="68" r="52" fill="none" stroke="#0e9f4a" stroke-width="7" stroke-dasharray="11 7"/>
+            <circle cx="60" cy="68" r="46" fill="#111111"/>
+            <path class="mascotte-bras" d="M16 74q-10-4-12-18" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+            <path class="mascotte-bras" d="M104 74q10-4 12-18" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+            <path d="M48 16l12 14 12-14M60 30v12" fill="none" stroke="#ff0000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="mascotte-oeil"><ellipse cx="44" cy="62" rx="9" ry="11" fill="#ffffff"/><circle cx="45" cy="64" r="5" fill="#111111"/></g>
+            <g class="mascotte-oeil"><ellipse cx="76" cy="62" rx="9" ry="11" fill="#ffffff"/><circle cx="77" cy="64" r="5" fill="#111111"/></g>
+            <path id="bouche-contente" d="M42 86q18 16 36 0" fill="none" stroke="#ff0000" stroke-width="6" stroke-linecap="round"/>
+            <path id="bouche-neutre" d="M45 90h30" fill="none" stroke="#ff0000" stroke-width="6" stroke-linecap="round" hidden/>
+            <path id="bouche-triste" d="M44 96q16-14 32 0" fill="none" stroke="#ff0000" stroke-width="6" stroke-linecap="round" hidden/>
+          </svg>
+        </div>
+        <div class="accueil-salut">
+          <h1 class="titre-m" id="titre-accueil"><span data-i18n="app.bonjour">Bonjour</span> <span id="pseudo-affiche"></span></h1>
+          <p class="texte-petit" data-i18n="app.accueil.question">Que veux-tu faire aujourd'hui ?</p>
+          <div>
+            <button class="btn btn-icone btn-audio" type="button" data-audio="app-accueil" aria-label="Écouter" data-i18n-label="audio.ecouter">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="blocs-choix stagger">
+        <button class="choix-bloc" type="button" data-action="ouvrir-bloc" data-bloc="lire">
+          <span class="choix-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-lire"/></svg></span>
+          <span class="choix-texte">
+            <span class="choix-titre" data-i18n="blocs.lire.titre">Lire</span>
+            <span class="choix-progres">
+              <span class="jauge" aria-hidden="true"><span class="jauge-barre progression-barre" id="jauge-lire"></span></span>
+              <span class="choix-compte" id="compte-lire">0/10</span>
+            </span>
+          </span>
+        </button>
+        <button class="choix-bloc" type="button" data-action="ouvrir-bloc" data-bloc="ecrire">
+          <span class="choix-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ecrire"/></svg></span>
+          <span class="choix-texte">
+            <span class="choix-titre" data-i18n="blocs.ecrire.titre">Écrire</span>
+            <span class="choix-progres">
+              <span class="jauge" aria-hidden="true"><span class="jauge-barre progression-barre" id="jauge-ecrire"></span></span>
+              <span class="choix-compte" id="compte-ecrire">0/8</span>
+            </span>
+          </span>
+        </button>
+        <button class="choix-bloc" type="button" data-action="ouvrir-bloc" data-bloc="calculer">
+          <span class="choix-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calculer"/></svg></span>
+          <span class="choix-texte">
+            <span class="choix-titre" data-i18n="blocs.calculer.titre">Calculer</span>
+            <span class="choix-progres">
+              <span class="jauge" aria-hidden="true"><span class="jauge-barre progression-barre" id="jauge-calculer"></span></span>
+              <span class="choix-compte" id="compte-calculer">0/10</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="vue" id="vue-niveaux" data-vue="niveaux" aria-labelledby="titre-niveaux" hidden>
+      <div class="vue-titre">
+        <h2 class="titre-l" id="titre-niveaux"></h2>
+        <button class="btn btn-icone btn-audio" type="button" data-audio="app-niveaux" aria-label="Écouter" data-i18n-label="audio.ecouter">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+        </button>
+      </div>
+      <div class="grille-niveaux" id="grille-niveaux" role="list"></div>
+    </section>
+
+    <section class="exercice" id="vue-exercice" data-vue="exercice" aria-label="Exercice" data-i18n-label="app.exercice" hidden>
+      <div class="exercice-haut">
+        <button class="btn btn-icone" type="button" data-action="quitter-exercice" aria-label="Quitter l'exercice" data-i18n-label="app.quitter">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fermer"/></svg>
+        </button>
+        <div class="exercice-progres" id="exercice-progres" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Avancement" data-i18n-label="app.avancement">
+          <span class="progression-barre" id="barre-exercice"></span>
+        </div>
+        <div class="vies" id="vies" role="img" aria-label="Vies" data-i18n-label="app.vies">
+          <span class="vie"></span>
+          <span class="vie"></span>
+          <span class="vie"></span>
+        </div>
+      </div>
+      <div class="consigne">
+        <button class="btn btn-icone btn-audio" id="btn-consigne-audio" type="button" data-action="ecouter-consigne" aria-label="Écouter la consigne" data-i18n-label="app.consigne.ecouter">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+        </button>
+        <p class="consigne-texte" id="consigne" aria-live="polite"></p>
+      </div>
+      <div class="zone-exercice" id="zone-exercice"></div>
+
+      <div class="exercice-pied" id="exercice-pied">
+        <button class="btn btn-grand btn-plein" id="btn-valider" type="button" data-action="valider" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-verifier"/></svg>
+          <span data-i18n="app.valider">Valider</span>
+        </button>
+      </div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite">
+        <div class="feedback-texte">
+          <p class="feedback-titre" id="feedback-titre"></p>
+          <p class="feedback-detail" id="feedback-detail"></p>
+        </div>
+        <button class="btn btn-grand" id="btn-continuer" type="button" data-action="continuer">
+          <span data-i18n="app.continuer">Continuer</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="vue resultat" id="vue-resultat" data-vue="resultat" aria-labelledby="titre-resultat" hidden>
+      <h2 class="titre-l" id="titre-resultat"></h2>
+      <div class="resultat-etoiles" id="resultat-etoiles" role="img" aria-label="Étoiles gagnées" data-i18n-label="app.stat.etoiles">
+        <span class="etoile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-etoile"/></svg></span>
+        <span class="etoile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-etoile"/></svg></span>
+        <span class="etoile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-etoile"/></svg></span>
+      </div>
+      <p class="texte-lisible" id="res-message"></p>
+      <div class="resultat-stats">
+        <span class="stat" role="img" aria-label="Points gagnés" data-i18n-label="app.res.xp">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg>
+          <span class="stat-valeur" id="res-xp">0</span>
+        </span>
+        <span class="stat" role="img" aria-label="Jours de suite" data-i18n-label="app.stat.serie">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flamme"/></svg>
+          <span class="stat-valeur" id="res-serie">0</span>
+        </span>
+      </div>
+      <p class="texte-petit" id="res-badges" hidden></p>
+      <div class="resultat-actions">
+        <button class="btn btn-grand btn-plein" id="btn-suivant" type="button" data-action="niveau-suivant">
+          <span data-i18n="app.res.suivant">Niveau suivant</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-suivant"/></svg>
+        </button>
+        <button class="btn btn-plein" type="button" data-action="rejouer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-rejouer"/></svg>
+          <span data-i18n="app.res.rejouer">Rejouer</span>
+        </button>
+        <button class="btn btn-plein" type="button" data-action="vers-niveaux">
+          <span data-i18n="app.res.niveaux">Retour aux niveaux</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="vue" id="vue-profil" data-vue="profil" aria-labelledby="titre-profil" hidden>
+      <div class="vue-titre">
+        <h2 class="titre-l" id="titre-profil" data-i18n="app.profil.titre">Mon profil</h2>
+        <button class="btn btn-icone btn-audio" type="button" data-audio="app-profil" aria-label="Écouter" data-i18n-label="audio.ecouter">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+        </button>
+      </div>
+      <div class="profil">
+        <div class="profil-tete">
+          <div class="avatar" id="avatar" data-couleur="blanc" data-accessoire="aucun" role="img" aria-label="Mon avatar" data-i18n-label="app.avatar">
+            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <circle cx="36" cy="46" r="6" fill="#111111"/>
+              <circle cx="64" cy="46" r="6" fill="#111111"/>
+              <path d="M34 64q16 14 32 0" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+              <g id="acc-lunettes" hidden>
+                <circle cx="36" cy="46" r="12" fill="none" stroke="#111111" stroke-width="4"/>
+                <circle cx="64" cy="46" r="12" fill="none" stroke="#111111" stroke-width="4"/>
+                <path d="M48 46h4" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g id="acc-casquette" hidden>
+                <path d="M16 36a34 30 0 0 1 68 0z" fill="#a80000"/>
+                <path d="M64 36h24" stroke="#a80000" stroke-width="8" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div class="profil-nom">
+            <h3 class="titre-m" id="profil-pseudo"></h3>
+            <p class="texte-petit" id="profil-resume"></p>
+          </div>
+        </div>
+
+        <div class="profil-groupe">
+          <h3 class="titre-m" data-i18n="app.avatar.titre">Mon avatar</h3>
+          <div class="choix-avatar" role="group" aria-label="Couleur" data-i18n-label="app.avatar.couleur">
+            <button class="btn" type="button" data-action="avatar" data-champ="couleur" data-valeur="blanc" aria-pressed="true"><span data-i18n="app.avatar.blanc">Blanc</span></button>
+            <button class="btn" type="button" data-action="avatar" data-champ="couleur" data-valeur="rouge" aria-pressed="false"><span data-i18n="app.avatar.rouge">Rouge</span></button>
+            <button class="btn" type="button" data-action="avatar" data-champ="couleur" data-valeur="vert" aria-pressed="false"><span data-i18n="app.avatar.vert">Vert</span></button>
+          </div>
+          <div class="choix-avatar" role="group" aria-label="Accessoire" data-i18n-label="app.avatar.accessoire">
+            <button class="btn" type="button" data-action="avatar" data-champ="accessoire" data-valeur="aucun" aria-pressed="true"><span data-i18n="app.avatar.aucun">Aucun</span></button>
+            <button class="btn" type="button" data-action="avatar" data-champ="accessoire" data-valeur="lunettes" aria-pressed="false"><span data-i18n="app.avatar.lunettes">Lunettes</span></button>
+            <button class="btn" type="button" data-action="avatar" data-champ="accessoire" data-valeur="casquette" aria-pressed="false"><span data-i18n="app.avatar.casquette">Casquette</span></button>
+          </div>
+        </div>
+
+        <div class="profil-groupe">
+          <h3 class="titre-m" data-i18n="app.badges.titre">Mes badges</h3>
+          <ul class="grille-badges" id="grille-badges">
+            <li class="badge" data-badge="premier-pas"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-drapeau"/></svg></span><span class="badge-nom" data-i18n="badge.premier-pas">Premier pas</span></li>
+            <li class="badge" data-badge="etoile-or"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-etoile"/></svg></span><span class="badge-nom" data-i18n="badge.etoile-or">3 étoiles</span></li>
+            <li class="badge" data-badge="serie-3"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flamme"/></svg></span><span class="badge-nom" data-i18n="badge.serie-3">3 jours de suite</span></li>
+            <li class="badge" data-badge="serie-7"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flamme"/></svg></span><span class="badge-nom" data-i18n="badge.serie-7">7 jours de suite</span></li>
+            <li class="badge" data-badge="lecteur"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-lire"/></svg></span><span class="badge-nom" data-i18n="badge.lecteur">Grand lecteur</span></li>
+            <li class="badge" data-badge="ecrivain"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ecrire"/></svg></span><span class="badge-nom" data-i18n="badge.ecrivain">Grand écrivain</span></li>
+            <li class="badge" data-badge="calculateur"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calculer"/></svg></span><span class="badge-nom" data-i18n="badge.calculateur">Grand calculateur</span></li>
+            <li class="badge" data-badge="boss"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-couronne"/></svg></span><span class="badge-nom" data-i18n="badge.boss">Roi du boss</span></li>
+            <li class="badge" data-badge="xp-100"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg></span><span class="badge-nom" data-i18n="badge.xp-100">100 points</span></li>
+            <li class="badge" data-badge="xp-500"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg></span><span class="badge-nom" data-i18n="badge.xp-500">500 points</span></li>
+            <li class="badge" data-badge="xp-1000"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg></span><span class="badge-nom" data-i18n="badge.xp-1000">1000 points</span></li>
+          </ul>
+        </div>
+
+        <div class="profil-groupe">
+          <button class="btn btn-grand btn-plein" type="button" data-action="demander-sortie">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-deconnexion"/></svg>
+            <span data-i18n="app.sortie.bouton">Se déconnecter</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<dialog class="dialogue-jeu" id="dialogue-sortie" aria-labelledby="titre-sortie">
+  <div class="pile">
+    <h2 class="titre-m" id="titre-sortie" data-i18n="app.sortie.titre">Veux-tu sortir ?</h2>
+    <p class="texte-lisible" data-i18n="app.sortie.texte">Ta progression est gardée. Tu pourras revenir quand tu veux.</p>
+    <button class="btn btn-grand btn-plein" type="button" data-action="confirmer-sortie"><span data-i18n="app.sortie.oui">Oui, sortir</span></button>
+    <button class="btn btn-plein" type="button" data-action="annuler-dialogue"><span data-i18n="app.sortie.non">Non, je reste</span></button>
+  </div>
+</dialog>
+
+<dialog class="dialogue-jeu" id="dialogue-quitter" aria-labelledby="titre-quitter">
+  <div class="pile">
+    <h2 class="titre-m" id="titre-quitter" data-i18n="app.quitter.titre">Arrêter ce niveau ?</h2>
+    <p class="texte-lisible" data-i18n="app.quitter.texte">Si tu pars maintenant, tu perds les étoiles de cette partie.</p>
+    <button class="btn btn-grand btn-plein" type="button" data-action="annuler-dialogue"><span data-i18n="app.quitter.non">Continuer à jouer</span></button>
+    <button class="btn btn-plein" type="button" data-action="confirmer-quitter"><span data-i18n="app.quitter.oui">Arrêter</span></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-texte"></span></div>
+<p class="hors-ligne" id="hors-ligne" role="status" data-i18n="app.horsligne" hidden>Hors connexion</p>
+
+<script type="module" src="js/pages/app.js"></script>
+</body>
+</html>
