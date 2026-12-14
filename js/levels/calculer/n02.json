@@ -1,0 +1,126 @@
+{
+  "titre": "Reconnaître les chiffres",
+  "exercices": [
+    {
+      "type": "qcm",
+      "consigne": "Quel est ce chiffre ?",
+      "audio": "calc-n02-e01",
+      "cible": { "texte": "3" },
+      "choix": [
+        { "texte": "2" },
+        { "texte": "3" },
+        { "texte": "5" }
+      ],
+      "reponse": 1,
+      "explication": "Le chiffre 3 a deux courbes, l'une sur l'autre."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Touche le chiffre 6.",
+      "audio": "calc-n02-e02",
+      "choix": [
+        { "texte": "5" },
+        { "texte": "6" },
+        { "texte": "7" }
+      ],
+      "reponse": 1,
+      "explication": "Le chiffre 6 vient après 5 et avant 7."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Quel est ce chiffre ?",
+      "audio": "calc-n02-e03",
+      "cible": { "texte": "1" },
+      "choix": [
+        { "texte": "7" },
+        { "texte": "1" },
+        { "texte": "4" }
+      ],
+      "reponse": 1,
+      "explication": "Le chiffre 1 est un seul trait droit."
+    },
+    {
+      "type": "droite",
+      "mode": "placer",
+      "consigne": "Touche le nombre 4 sur la droite.",
+      "audio": "calc-n02-e04",
+      "debut": 1,
+      "pas": 1,
+      "points": 5,
+      "cible": 4,
+      "explication": "Compte avec la droite : 1, 2, 3, 4."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Touche le chiffre 0.",
+      "audio": "calc-n02-e05",
+      "choix": [
+        { "texte": "0" },
+        { "texte": "8" },
+        { "texte": "6" }
+      ],
+      "reponse": 0,
+      "explication": "Le chiffre 0 est un rond tout simple."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Quel est ce chiffre ?",
+      "audio": "calc-n02-e06",
+      "cible": { "texte": "7" },
+      "choix": [
+        { "texte": "1" },
+        { "texte": "7" },
+        { "texte": "9" }
+      ],
+      "reponse": 1,
+      "explication": "Le chiffre 7 a un trait en haut et un trait penché."
+    },
+    {
+      "type": "droite",
+      "mode": "manquant",
+      "consigne": "Quel nombre manque sur la droite ?",
+      "audio": "calc-n02-e07",
+      "debut": 2,
+      "pas": 1,
+      "points": 5,
+      "cible": 4,
+      "explication": "Après 3 vient 4, et avant 5 vient 4."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Touche le chiffre 9.",
+      "audio": "calc-n02-e08",
+      "choix": [
+        { "texte": "6" },
+        { "texte": "9" },
+        { "texte": "5" }
+      ],
+      "reponse": 1,
+      "explication": "Le chiffre 9 a son rond en haut. Le 6 a son rond en bas."
+    },
+    {
+      "type": "droite",
+      "mode": "placer",
+      "consigne": "Touche le nombre 8 sur la droite.",
+      "audio": "calc-n02-e09",
+      "debut": 5,
+      "pas": 1,
+      "points": 5,
+      "cible": 8,
+      "explication": "Compte avec la droite : 5, 6, 7, 8."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Quel est ce nombre ?",
+      "audio": "calc-n02-e10",
+      "cible": { "texte": "10" },
+      "choix": [
+        { "texte": "10" },
+        { "texte": "1" },
+        { "texte": "7" }
+      ],
+      "reponse": 0,
+      "explication": "Dix s'écrit avec deux chiffres : un 1 et un 0."
+    }
+  ]
+}
