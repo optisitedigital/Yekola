@@ -1,0 +1,101 @@
+{
+  "titre": "Compter de 1 à 10",
+  "exercices": [
+    {
+      "type": "compter",
+      "consigne": "Combien de ballons vois-tu ?",
+      "audio": "calc-n01-e01",
+      "objet": "ballon",
+      "nombre": 2,
+      "choix": [1, 2, 3],
+      "explication": "Touche chaque ballon, un par un : un, deux."
+    },
+    {
+      "type": "compter",
+      "consigne": "Combien de mangues vois-tu ?",
+      "audio": "calc-n01-e02",
+      "objet": "mangue",
+      "nombre": 3,
+      "choix": [2, 3, 4],
+      "explication": "Touche chaque mangue, un par un : un, deux, trois."
+    },
+    {
+      "type": "compter",
+      "consigne": "Combien de bananes vois-tu ?",
+      "audio": "calc-n01-e03",
+      "objet": "banane",
+      "nombre": 5,
+      "choix": [4, 5, 6],
+      "explication": "Touche chaque banane pour ne pas en oublier."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Touche le nombre 4.",
+      "audio": "calc-n01-e04",
+      "choix": [
+        { "texte": "3" },
+        { "texte": "4" },
+        { "texte": "5" }
+      ],
+      "reponse": 1,
+      "explication": "Le nombre 4 vient après 3 et avant 5."
+    },
+    {
+      "type": "compter",
+      "consigne": "Combien de ballons vois-tu ?",
+      "audio": "calc-n01-e05",
+      "objet": "ballon",
+      "nombre": 6,
+      "choix": [5, 6, 7],
+      "explication": "Touche chaque ballon, un par un, jusqu'au dernier."
+    },
+    {
+      "type": "compter",
+      "consigne": "Combien de manioc vois-tu ?",
+      "audio": "calc-n01-e06",
+      "objet": "manioc",
+      "nombre": 7,
+      "choix": [6, 7, 8],
+      "explication": "Compte lentement, un manioc à la fois."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Touche le nombre 8.",
+      "audio": "calc-n01-e07",
+      "choix": [
+        { "texte": "6" },
+        { "texte": "7" },
+        { "texte": "8" }
+      ],
+      "reponse": 2,
+      "explication": "Le nombre 8 vient après 7."
+    },
+    {
+      "type": "compter",
+      "consigne": "Combien de mangues vois-tu ?",
+      "audio": "calc-n01-e08",
+      "objet": "mangue",
+      "nombre": 8,
+      "choix": [7, 8, 9],
+      "explication": "Touche chaque mangue, un par un, sans en sauter."
+    },
+    {
+      "type": "compter",
+      "consigne": "Combien de bananes vois-tu ?",
+      "audio": "calc-n01-e09",
+      "objet": "banane",
+      "nombre": 9,
+      "choix": [8, 9, 10],
+      "explication": "Compte jusqu'à neuf, une banane à la fois."
+    },
+    {
+      "type": "compter",
+      "consigne": "Combien de ballons vois-tu ?",
+      "audio": "calc-n01-e10",
+      "objet": "ballon",
+      "nombre": 10,
+      "choix": [9, 10, 11],
+      "explication": "Dix, c'est un de plus que neuf."
+    }
+  ]
+}
