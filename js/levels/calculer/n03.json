@@ -1,0 +1,120 @@
+{
+  "titre": "Plus grand, plus petit",
+  "exercices": [
+    {
+      "type": "qcm",
+      "consigne": "Quel nombre est le plus grand ?",
+      "audio": "calc-n03-e01",
+      "choix": [
+        { "texte": "3" },
+        { "texte": "8" }
+      ],
+      "reponse": 1,
+      "explication": "Huit vient bien après trois quand on compte."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Quel nombre est le plus petit ?",
+      "audio": "calc-n03-e02",
+      "choix": [
+        { "texte": "6" },
+        { "texte": "2" }
+      ],
+      "reponse": 1,
+      "explication": "Deux vient avant six quand on compte."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Tu as 5 bananes. Ton ami en a 3. Qui en a le plus ?",
+      "audio": "calc-n03-e03",
+      "choix": [
+        { "texte": "Moi" },
+        { "texte": "Mon ami" }
+      ],
+      "reponse": 0,
+      "explication": "Cinq est plus grand que trois."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Touche le nombre plus grand que 5.",
+      "audio": "calc-n03-e04",
+      "choix": [
+        { "texte": "3" },
+        { "texte": "4" },
+        { "texte": "7" }
+      ],
+      "reponse": 2,
+      "explication": "Sept vient après cinq quand on compte."
+    },
+    {
+      "type": "droite",
+      "mode": "manquant",
+      "consigne": "Quel nombre est entre 4 et 6 ?",
+      "audio": "calc-n03-e05",
+      "debut": 3,
+      "pas": 1,
+      "points": 5,
+      "cible": 5,
+      "explication": "Cinq est entre quatre et six."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Touche le nombre plus petit que 4.",
+      "audio": "calc-n03-e06",
+      "choix": [
+        { "texte": "9" },
+        { "texte": "2" },
+        { "texte": "6" }
+      ],
+      "reponse": 1,
+      "explication": "Deux vient avant quatre quand on compte."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Mama a 7 mangues. Papa a 9 mangues. Qui en a le moins ?",
+      "audio": "calc-n03-e07",
+      "choix": [
+        { "texte": "Mama" },
+        { "texte": "Papa" }
+      ],
+      "reponse": 0,
+      "explication": "Sept est plus petit que neuf."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Six est ... que quatre.",
+      "audio": "calc-n03-e08",
+      "choix": [
+        { "texte": "plus grand" },
+        { "texte": "plus petit" }
+      ],
+      "reponse": 0,
+      "explication": "Six vient après quatre, donc six est plus grand."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Quel est le plus grand nombre ?",
+      "audio": "calc-n03-e09",
+      "choix": [
+        { "texte": "4" },
+        { "texte": "10" },
+        { "texte": "7" }
+      ],
+      "reponse": 1,
+      "explication": "Dix est le plus loin quand on compte."
+    },
+    {
+      "type": "qcm",
+      "consigne": "Quel est le plus petit nombre ?",
+      "audio": "calc-n03-e10",
+      "choix": [
+        { "texte": "8" },
+        { "texte": "3" },
+        { "texte": "5" },
+        { "texte": "10" }
+      ],
+      "reponse": 1,
+      "explication": "Trois est le premier quand on compte."
+    }
+  ]
+}
