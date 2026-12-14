@@ -21,6 +21,25 @@ html.garde-attente body {
   overflow: hidden;
 }
 
+.btn-audio {
+  position: relative;
+}
+
+.btn-audio[aria-pressed="true"] {
+  background-color: var(--rouge);
+  color: var(--blanc);
+}
+
+.btn-audio[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--blanc);
+  border-radius: var(--rayon-m);
+  pointer-events: none;
+  animation: onde 1.4s var(--ease-sortie) infinite;
+}
+
 .barre {
   position: sticky;
   top: 0;
@@ -298,10 +317,6 @@ html.garde-attente body {
   color: var(--blanc);
 }
 
-.niveau.est-boss .etoile svg {
-  stroke: var(--blanc);
-}
-
 .niveau.est-verrouille {
   background-color: rgba(255, 255, 255, 0.55);
   color: var(--noir);
@@ -335,9 +350,19 @@ html.garde-attente body {
   position: absolute;
   top: 6px;
   right: 8px;
-  font-size: 0.75rem;
-  font-weight: 700;
+  width: 20px;
+  height: 20px;
   line-height: 1;
+}
+
+.niveau-etiquette svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .etoiles {
@@ -357,14 +382,9 @@ html.garde-attente body {
   width: 100%;
   height: 100%;
   fill: rgba(0, 0, 0, 0.16);
-  stroke: var(--blanc);
+  stroke: transparent;
   stroke-width: 1.5;
   stroke-linejoin: round;
-}
-
-.niveau .etoile svg,
-.resultat .etoile svg {
-  stroke: transparent;
 }
 
 .etoile.est-pleine svg {
@@ -388,6 +408,10 @@ html.garde-attente body {
   max-width: 760px;
   margin-inline: auto;
   padding: var(--espace-3) var(--espace-5) calc(var(--hauteur-pied) + var(--safe-bas) + var(--espace-4));
+}
+
+.exercice[hidden] {
+  display: none;
 }
 
 .exercice-haut {
@@ -902,6 +926,7 @@ html.garde-attente body {
   font-size: 1.5rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .exercice-pied {
@@ -917,6 +942,10 @@ html.garde-attente body {
   padding: var(--espace-4) var(--espace-5) calc(var(--espace-4) + var(--safe-bas));
   background-color: var(--vert);
   box-shadow: 0 -4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.exercice-pied[hidden] {
+  display: none;
 }
 
 .exercice-pied .btn {
@@ -995,6 +1024,10 @@ html.garde-attente body {
   text-align: center;
 }
 
+.resultat[hidden] {
+  display: none;
+}
+
 .resultat-etoiles {
   display: flex;
   align-items: flex-end;
@@ -1043,6 +1076,12 @@ html.garde-attente body {
   gap: var(--espace-5);
 }
 
+.profil-groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
 .profil-tete {
   display: flex;
   align-items: center;
@@ -1055,10 +1094,22 @@ html.garde-attente body {
   flex: none;
   width: 96px;
   height: 96px;
-  background-color: var(--noir);
+  background-color: var(--blanc);
   border: 5px solid var(--blanc);
   border-radius: 50%;
   overflow: hidden;
+}
+
+.avatar[data-couleur="blanc"] {
+  background-color: var(--blanc);
+}
+
+.avatar[data-couleur="rouge"] {
+  background-color: var(--rouge);
+}
+
+.avatar[data-couleur="vert"] {
+  background-color: var(--vert-clair);
 }
 
 .avatar svg {
@@ -1077,7 +1128,12 @@ html.garde-attente body {
   gap: var(--espace-3);
 }
 
-.choix-avatar .btn-icone[aria-pressed="true"] {
+.choix-avatar .btn {
+  min-width: 96px;
+  padding: 0 var(--espace-4);
+}
+
+.choix-avatar .btn[aria-pressed="true"] {
   background-color: var(--noir);
   color: var(--blanc);
 }
@@ -1207,7 +1263,11 @@ html.garde-attente body {
   transform: translateX(-50%);
 }
 
-body:has(.exercice-pied) .hors-ligne {
+.hors-ligne[hidden] {
+  display: none;
+}
+
+body:has(.exercice-pied:not([hidden])) .hors-ligne {
   display: none;
 }
 
@@ -1302,7 +1362,8 @@ body:has(.exercice-pied) .hors-ligne {
     transition-duration: 0.001ms;
   }
 
-  .dialogue-jeu[open] {
+  .dialogue-jeu[open],
+  .btn-audio[aria-pressed="true"]::after {
     animation: none;
   }
 }
