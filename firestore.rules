@@ -1,0 +1,120 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function validOptionalAge(data) {
+      return !('age' in data) || data.age == null || (data.age is int && data.age >= 3 && data.age <= 99);
+    }
+
+    function validOptionalStrings(data) {
+      return (!('pseudoNormalized' in data) || validString(data.pseudoNormalized, 2, 24))
+        && (!('avatar' in data) || validString(data.avatar, 1, 64))
+        && (!('lang' in data) || data.lang in ['fr', 'ln'])
+        && (!('lastStreakDate' in data) || validString(data.lastStreakDate, 8, 16));
+    }
+
+    function validOptionalStats(data) {
+      return (!('streak' in data) || (data.streak is int && data.streak >= 0 && data.streak <= 3650))
+        && (!('soundEnabled' in data) || data.soundEnabled is bool);
+    }
+
+    function validUserCreate(data) {
+      return data.keys().hasAll(['pseudo', 'createdAt', 'lastSeen', 'progression', 'xp', 'badges'])
+        && data.keys().hasOnly([
+          'pseudo',
+          'pseudoNormalized',
+          'age',
+          'createdAt',
+          'lastSeen',
+          'progression',
+          'xp',
+          'badges',
+          'avatar',
+          'streak',
+          'lastStreakDate',
+          'lang',
+          'soundEnabled'
+        ])
+        && validString(data.pseudo, 2, 24)
+        && validOptionalAge(data)
+        && validOptionalStrings(data)
+        && validOptionalStats(data)
+        && data.createdAt is timestamp
+        && data.lastSeen is timestamp
+        && data.progression is map
+        && data.xp is int && data.xp >= 0 && data.xp <= 1000000
+        && data.badges is list && data.badges.size() <= 100;
+    }
+
+    function validUserUpdate(newData, oldData) {
+      return newData.keys().hasAll(['pseudo', 'createdAt', 'lastSeen', 'progression', 'xp', 'badges'])
+        && newData.keys().hasOnly([
+          'pseudo',
+          'pseudoNormalized',
+          'age',
+          'createdAt',
+          'lastSeen',
+          'progression',
+          'xp',
+          'badges',
+          'avatar',
+          'streak',
+          'lastStreakDate',
+          'lang',
+          'soundEnabled'
+        ])
+        && newData.pseudo == oldData.pseudo
+        && newData.createdAt == oldData.createdAt
+        && newData.lastSeen is timestamp
+        && newData.progression is map
+        && newData.xp is int
+        && newData.xp >= oldData.xp
+        && newData.xp <= oldData.xp + 5000
+        && newData.xp <= 1000000
+        && newData.badges is list && newData.badges.size() <= 100
+        && validOptionalAge(newData)
+        && validOptionalStrings(newData)
+        && validOptionalStats(newData);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId) && validUserCreate(request.resource.data);
+      allow update: if isOwner(userId) && validUserUpdate(request.resource.data, resource.data);
+      allow delete: if false;
+    }
+
+    match /installs/{installId} {
+      allow read: if isAdmin();
+      allow create: if installId.size() >= 12
+        && installId.size() <= 64
+        && request.resource.data.keys().hasAll(['platform', 'installedAt'])
+        && request.resource.data.keys().hasOnly(['platform', 'installedAt', 'appVersion'])
+        && validString(request.resource.data.platform, 2, 32)
+        && request.resource.data.installedAt is timestamp
+        && (!('appVersion' in request.resource.data) || validString(request.resource.data.appVersion, 1, 20));
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
