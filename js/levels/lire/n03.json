@@ -1,0 +1,67 @@
+{
+  "id": "lire-n03",
+  "bloc": "lire",
+  "numero": 3,
+  "titre": "Sons et lettres",
+  "description": "Associer chaque son à sa lettre.",
+  "boss": false,
+  "lives": 5,
+  "exercices": [
+    {
+      "type": "ecoute",
+      "prompt": "Écoute le son et touche la bonne lettre",
+      "audioText": "Le son mmm, comme maman.",
+      "target": "M",
+      "options": ["M", "N", "P", "L"]
+    },
+    {
+      "type": "ecoute",
+      "prompt": "Écoute le son et touche la bonne lettre",
+      "audioText": "Le son sss, comme sac.",
+      "target": "S",
+      "options": ["T", "S", "B", "K"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel mot commence par le son « P » ?",
+      "audioText": "Quel mot commence par le son P ?",
+      "options": ["Pain", "Bus", "Manioc", "Lune"],
+      "answer": "Pain"
+    },
+    {
+      "type": "ballons",
+      "prompt": "Éclate les ballons qui font le son « F »",
+      "audioText": "Éclate les ballons avec la lettre F, comme fleuve.",
+      "targets": ["F"],
+      "items": ["F", "P", "F", "V", "B", "F"]
+    },
+    {
+      "type": "ecoute",
+      "prompt": "Écoute le son et touche la bonne lettre",
+      "audioText": "Le son rrr, comme riz.",
+      "target": "R",
+      "options": ["L", "R", "M", "D"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quel mot commence par le son « D » ?",
+      "audioText": "Quel mot commence par le son D ?",
+      "options": ["Doux", "Tasse", "Banane", "Sac"],
+      "answer": "Doux"
+    },
+    {
+      "type": "ballons",
+      "prompt": "Éclate les ballons avec la lettre N",
+      "audioText": "Éclate les ballons avec la lettre N, comme nuage.",
+      "targets": ["N"],
+      "items": ["N", "M", "N", "U", "L", "N"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle lettre fait le son « B » comme dans banane ?",
+      "audioText": "Quelle lettre fait le son B comme dans banane ?",
+      "options": ["B", "P", "D", "M"],
+      "answer": "B"
+    }
+  ]
+}
