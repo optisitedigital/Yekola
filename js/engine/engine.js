@@ -28,14 +28,22 @@ function computeStars(mistakes, total) {
 
 export class GameEngine {
   constructor(options = {}) {
-    this.container = options.container || null;
-    this.mascotEl = options.mascotEl || null;
-    this.progressEl = options.progressEl || null;
-    this.livesEl = options.livesEl || null;
-    this.speak = typeof options.speak === 'function' ? options.speak : null;
-    this.playSound = typeof options.playSound === 'function' ? options.playSound : null;
-    this.onLevelComplete = typeof options.onLevelComplete === 'function' ? options.onLevelComplete : null;
-    this.onExit = typeof options.onExit === 'function' ? options.onExit : null;
+    this.container = options.container || options.conteneur || null;
+    this.mascotEl = options.mascotEl || options.mascotte || null;
+    this.progressEl = options.progressEl || options.progression || null;
+    this.livesEl = options.livesEl || options.vies || null;
+    this.speak = typeof options.speak === 'function'
+      ? options.speak
+      : (typeof options.parler === 'function' ? options.parler : null);
+    this.playSound = typeof options.playSound === 'function'
+      ? options.playSound
+      : (typeof options.jouerSon === 'function' ? options.jouerSon : null);
+    this.onLevelComplete = typeof options.onLevelComplete === 'function'
+      ? options.onLevelComplete
+      : (typeof options.onTermine === 'function' ? options.onTermine : null);
+    this.onExit = typeof options.onExit === 'function'
+      ? options.onExit
+      : (typeof options.onQuitter === 'function' ? options.onQuitter : null);
 
     this.level = null;
     this.exercises = [];
@@ -47,16 +55,21 @@ export class GameEngine {
   }
 
   async start(levelData) {
-    if (!this.container || !levelData || !Array.isArray(levelData.exercises) || !levelData.exercises.length) {
+    const data = levelData || this.level;
+    const list = data && Array.isArray(data.exercises)
+      ? data.exercises
+      : (data && Array.isArray(data.exercices) ? data.exercices : []);
+
+    if (!this.container || !data || !list.length) {
       throw new Error('Niveau invalide ou vide');
     }
 
     this.destroyed = false;
-    this.level = levelData;
-    this.exercises = levelData.exercises.slice(0, 20);
+    this.level = data;
+    this.exercises = list.slice(0, 20);
     this.currentIndex = 0;
     this.mistakes = 0;
-    this.softLives = Number.isInteger(levelData.lives) && levelData.lives > 0 ? levelData.lives : 5;
+    this.softLives = Number.isInteger(data.lives) && data.lives > 0 ? data.lives : 5;
 
     this.updateHud();
     await this.renderCurrent();
@@ -110,7 +123,13 @@ export class GameEngine {
     const mod = await EXERCISE_MODULES[type]();
     if (this.destroyed) return;
 
-    const renderFn = mod.render || (mod.default && mod.default.render) || mod.mount || (mod.default && mod.default.mount);
+    const renderFn = mod.render
+      || (mod.default && mod.default.render)
+      || mod.mount
+      || (mod.default && mod.default.mount)
+      || mod.monter
+      || (mod.default && mod.default.monter);
+
     if (typeof renderFn !== 'function') {
       this.currentIndex += 1;
       await this.renderCurrent();
@@ -123,12 +142,17 @@ export class GameEngine {
 
     const cleanup = renderFn(stage, exercise, {
       speak: this.speak,
+      parler: this.speak,
       playSound: this.playSound,
+      jouerSon: this.playSound,
       level: this.level,
+      niveau: this.level,
       index: this.currentIndex,
       total: this.exercises.length,
       onSuccess: () => this.handleSuccess(),
-      onMistake: () => this.handleMistake()
+      onReussite: () => this.handleSuccess(),
+      onMistake: () => this.handleMistake(),
+      onErreur: () => this.handleMistake()
     });
 
     this.cleanupExercise = typeof cleanup === 'function' ? cleanup : null;
@@ -176,7 +200,7 @@ export class GameEngine {
 
     const total = this.exercises.length;
     const stars = computeStars(this.mistakes, total);
-    const xpEarned = stars * 25 + (this.level && this.level.isBoss ? 50 : 0);
+    const xpEarned = stars * 25 + (this.level && (this.level.isBoss || this.level.boss) ? 50 : 0);
 
     if (this.mascotEl) {
       animateMascot(this.mascotEl, 'happy');
@@ -193,7 +217,9 @@ export class GameEngine {
 
     const title = document.createElement('h2');
     title.className = 'level-complete-title';
-    title.textContent = this.level && this.level.isBoss ? 'Bravo ! Boss réussi !' : 'Niveau terminé !';
+    title.textContent = this.level && (this.level.isBoss || this.level.boss)
+      ? 'Bravo ! Boss réussi !'
+      : 'Niveau terminé !';
 
     const starsEl = document.createElement('div');
     starsEl.className = 'level-complete-stars';
@@ -236,10 +262,13 @@ export class GameEngine {
     if (this.onLevelComplete) {
       this.onLevelComplete({
         levelId: this.level && this.level.id ? String(this.level.id) : '',
-        block: this.level && this.level.block ? String(this.level.block) : '',
+        block: this.level && (this.level.block || this.level.bloc) ? String(this.level.block || this.level.bloc) : '',
         stars,
+        etoiles: stars,
         xpEarned,
-        mistakes: this.mistakes
+        xp: xpEarned,
+        mistakes: this.mistakes,
+        erreurs: this.mistakes
       });
     }
   }
@@ -251,8 +280,28 @@ export class GameEngine {
       this.cleanupExercise = null;
     }
   }
+
+  detruire() {
+    this.destroy();
+  }
 }
 
 export function createGameEngine(options) {
   return new GameEngine(options);
+}
+
+export function creerPartie(options = {}, maybeLevel = null, maybeCallbacks = {}) {
+  if (options instanceof HTMLElement) {
+    const engine = new GameEngine({ container: options, ...maybeCallbacks });
+    if (maybeLevel) {
+      engine.start(maybeLevel);
+    }
+    return engine;
+  }
+  const engine = new GameEngine(options);
+  const initialLevel = options.niveau || options.level || maybeLevel;
+  if (initialLevel) {
+    engine.start(initialLevel);
+  }
+  return engine;
 }
