@@ -1,0 +1,66 @@
+{
+  "id": "lire-n01",
+  "bloc": "lire",
+  "numero": 1,
+  "titre": "Les voyelles",
+  "description": "Reconnaître A, E, I, O, U en s'amusant.",
+  "boss": false,
+  "lives": 5,
+  "exercices": [
+    {
+      "type": "ecoute",
+      "prompt": "Touche la lettre A",
+      "audioText": "Touche la lettre A, comme Ananas.",
+      "target": "A",
+      "options": ["A", "O", "E", "I"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Quelle est la première lettre de « Ananas » ?",
+      "audioText": "Quelle est la première lettre de Ananas ?",
+      "options": ["A", "U", "I", "O"],
+      "answer": "A"
+    },
+    {
+      "type": "ballons",
+      "prompt": "Éclate tous les ballons avec la lettre E",
+      "audioText": "Éclate tous les ballons avec la lettre E.",
+      "targets": ["E"],
+      "items": ["E", "A", "E", "O", "I", "E"]
+    },
+    {
+      "type": "ecoute",
+      "prompt": "Touche la lettre I",
+      "audioText": "Touche la lettre I, comme Igname.",
+      "target": "I",
+      "options": ["E", "I", "U", "A"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Trouve la lettre O",
+      "audioText": "Trouve la lettre O, comme Orange.",
+      "options": ["A", "O", "U", "E"],
+      "answer": "O"
+    },
+    {
+      "type": "ballons",
+      "prompt": "Éclate les ballons avec la lettre U",
+      "audioText": "Éclate les ballons avec la lettre U.",
+      "targets": ["U"],
+      "items": ["U", "O", "A", "U", "I", "U"]
+    },
+    {
+      "type": "memoire",
+      "prompt": "Trouve les paires de voyelles",
+      "audioText": "Retourne les cartes pour trouver les paires de voyelles.",
+      "pairs": ["A", "E", "I", "O"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Laquelle de ces lettres est une voyelle ?",
+      "audioText": "Laquelle de ces lettres est une voyelle ?",
+      "options": ["U", "M", "B", "T"],
+      "answer": "U"
+    }
+  ]
+}
