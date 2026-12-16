@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#25D56E">
+  <title>Yekola — Administration</title>
+  <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <section id="admin-login-section" class="admin-card">
+      <div class="admin-brand">
+        <img src="/assets/icons/icon-192.png" alt="Logo Yekola" width="64" height="64">
+        <h1>Administration Yekola</h1>
+      </div>
+      <form id="admin-login-form" class="admin-form" novalidate>
+        <label for="admin-email">Email administrateur</label>
+        <input id="admin-email" type="email" autocomplete="email" required>
+        <label for="admin-password">Mot de passe</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <p id="admin-login-error" class="admin-error" role="alert" hidden></p>
+        <button id="admin-login-btn" type="submit" class="btn-white touch-target">Connexion sécurisée</button>
+      </form>
+    </section>
+
+    <section id="admin-dashboard-section" class="admin-dashboard" hidden>
+      <header class="admin-header">
+        <div class="admin-brand">
+          <img src="/assets/icons/icon-192.png" alt="Logo Yekola" width="48" height="48">
+          <h1>Tableau de bord Yekola</h1>
+        </div>
+        <div class="admin-header-actions">
+          <button id="admin-refresh-btn" type="button" class="btn-white touch-target">Actualiser</button>
+          <button id="admin-logout-btn" type="button" class="btn-white touch-target">Déconnexion</button>
+        </div>
+      </header>
+
+      <div class="admin-kpis">
+        <article class="kpi-card">
+          <h2>Utilisateurs inscrits</h2>
+          <p id="kpi-users" class="kpi-value">0</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Installations PWA</h2>
+          <p id="kpi-installs" class="kpi-value">0</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Actifs (7 jours)</h2>
+          <p id="kpi-active-7d" class="kpi-value">0</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Actifs aujourd'hui</h2>
+          <p id="kpi-active-today" class="kpi-value">0</p>
+        </article>
+      </div>
+
+      <div class="admin-grid">
+        <section class="admin-card">
+          <h2>Nouveaux inscrits (7 derniers jours)</h2>
+          <div id="chart-signups" class="bar-chart" aria-label="Graphique des nouveaux inscrits"></div>
+        </section>
+
+        <section class="admin-card">
+          <h2>Progression moyenne par bloc</h2>
+          <div id="chart-blocks" class="progress-bars"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/pages/admin.js"></script>
+</body>
+</html>
