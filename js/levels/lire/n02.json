@@ -1,0 +1,66 @@
+{
+  "id": "lire-n02",
+  "bloc": "lire",
+  "numero": 2,
+  "titre": "Les consonnes",
+  "description": "Reconnaître M, B, L, K, S et T.",
+  "boss": false,
+  "lives": 5,
+  "exercices": [
+    {
+      "type": "ecoute",
+      "prompt": "Touche la lettre M",
+      "audioText": "Touche la lettre M, comme Manioc.",
+      "target": "M",
+      "options": ["M", "B", "L", "S"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Par quelle lettre commence « Bus » ?",
+      "audioText": "Par quelle lettre commence le mot Bus ?",
+      "options": ["B", "T", "K", "M"],
+      "answer": "B"
+    },
+    {
+      "type": "ballons",
+      "prompt": "Éclate tous les ballons avec la lettre K",
+      "audioText": "Éclate tous les ballons avec la lettre K, comme Kinshasa.",
+      "targets": ["K"],
+      "items": ["K", "M", "B", "K", "L", "K"]
+    },
+    {
+      "type": "ecoute",
+      "prompt": "Touche la lettre L",
+      "audioText": "Touche la lettre L, comme Livre.",
+      "target": "L",
+      "options": ["S", "L", "T", "B"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Par quelle lettre commence « Soleil » ?",
+      "audioText": "Par quelle lettre commence le mot Soleil ?",
+      "options": ["M", "K", "S", "L"],
+      "answer": "S"
+    },
+    {
+      "type": "ballons",
+      "prompt": "Éclate les ballons avec la lettre T",
+      "audioText": "Éclate les ballons avec la lettre T, comme Taxi.",
+      "targets": ["T"],
+      "items": ["T", "S", "T", "B", "M", "T"]
+    },
+    {
+      "type": "memoire",
+      "prompt": "Trouve les paires de consonnes",
+      "audioText": "Retourne les cartes pour trouver les paires de consonnes.",
+      "pairs": ["M", "B", "K", "S"]
+    },
+    {
+      "type": "qcm",
+      "prompt": "Par quelle lettre commence « Ballon » ?",
+      "audioText": "Par quelle lettre commence le mot Ballon ?",
+      "options": ["B", "L", "M", "K"],
+      "answer": "B"
+    }
+  ]
+}
