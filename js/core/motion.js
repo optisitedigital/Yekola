@@ -2,12 +2,51 @@ const reducedMotionQuery = typeof window !== 'undefined' && window.matchMedia
   ? window.matchMedia('(prefers-reduced-motion: reduce)')
   : null;
 
-export function prefersReducedMotion() {
+export function reduit() {
   return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+}
+
+export function prefersReducedMotion() {
+  return reduit();
 }
 
 function getGsap() {
   return typeof window !== 'undefined' && window.gsap ? window.gsap : null;
+}
+
+export function initMotion(root = document) {
+  const loader = root.querySelector('#loader, [data-loader]');
+  if (loader) {
+    playLoader(loader);
+  }
+  const reveals = root.querySelectorAll('[data-stagger], .stagger-item');
+  if (reveals.length) {
+    staggerIn(reveals);
+  }
+  return initParallax(root);
+}
+
+export function compter(el, cible, dureeMs = 700) {
+  if (!el) return;
+  const end = Number(cible) || 0;
+  if (reduit()) {
+    el.textContent = String(end);
+    return;
+  }
+  const start = Number(String(el.textContent || '0').replace(/[^\d.-]/g, '')) || 0;
+  const startTime = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - startTime) / Math.max(150, dureeMs));
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = Math.round(start + (end - start) * eased);
+    el.textContent = String(val);
+    if (t < 1) window.requestAnimationFrame(step);
+  };
+  window.requestAnimationFrame(step);
+}
+
+export function confettis(container = document.body, count = 28) {
+  launchConfetti(container, count);
 }
 
 export function playLoader(loaderEl, onComplete) {
@@ -23,13 +62,13 @@ export function playLoader(loaderEl, onComplete) {
     if (typeof onComplete === 'function') onComplete();
   };
 
-  if (prefersReducedMotion()) {
+  if (reduit()) {
     finish();
     return;
   }
 
   const gsap = getGsap();
-  const logo = loaderEl.querySelector('[data-loader-logo]');
+  const logo = loaderEl.querySelector('[data-loader-logo], img, svg');
   const gear = loaderEl.querySelector('[data-loader-gear]');
   const letterY = loaderEl.querySelector('[data-loader-y]');
 
@@ -56,7 +95,7 @@ export function playLoader(loaderEl, onComplete) {
 
 export function pageEnter(el) {
   if (!el) return;
-  if (prefersReducedMotion()) {
+  if (reduit()) {
     el.style.opacity = '1';
     el.style.transform = 'none';
     return;
@@ -73,11 +112,7 @@ export function pageEnter(el) {
 }
 
 export function pageLeave(el, onComplete) {
-  if (!el) {
-    if (typeof onComplete === 'function') onComplete();
-    return;
-  }
-  if (prefersReducedMotion()) {
+  if (!el || reduit()) {
     if (typeof onComplete === 'function') onComplete();
     return;
   }
@@ -94,11 +129,10 @@ export function pageLeave(el, onComplete) {
     });
     return;
   }
-  const anim = el.animate(
+  el.animate(
     [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-12px)' }],
     { duration: 200, easing: 'ease-in', fill: 'forwards' }
-  );
-  anim.onfinish = () => {
+  ).onfinish = () => {
     if (typeof onComplete === 'function') onComplete();
   };
 }
@@ -107,7 +141,7 @@ export function staggerIn(targets, options = {}) {
   const list = typeof targets === 'string' ? Array.from(document.querySelectorAll(targets)) : Array.from(targets || []);
   if (!list.length) return;
 
-  if (prefersReducedMotion()) {
+  if (reduit()) {
     list.forEach((item) => {
       item.style.opacity = '1';
       item.style.transform = 'none';
@@ -139,7 +173,7 @@ export function staggerIn(targets, options = {}) {
 
 export function popIn(el) {
   if (!el) return;
-  if (prefersReducedMotion()) {
+  if (reduit()) {
     el.style.opacity = '1';
     el.style.transform = 'none';
     return;
@@ -156,7 +190,7 @@ export function popIn(el) {
 }
 
 export function bounceButton(el) {
-  if (!el || prefersReducedMotion()) return;
+  if (!el || reduit()) return;
   const gsap = getGsap();
   if (gsap) {
     gsap.fromTo(el, { scale: 0.92 }, { scale: 1, duration: 0.28, ease: 'elastic.out(1, 0.5)', clearProps: 'transform' });
@@ -169,7 +203,7 @@ export function bounceButton(el) {
 }
 
 export function shakeError(el) {
-  if (!el || prefersReducedMotion()) return;
+  if (!el || reduit()) return;
   const gsap = getGsap();
   if (gsap) {
     gsap.fromTo(
@@ -193,7 +227,7 @@ export function shakeError(el) {
 }
 
 export function flipCard(el) {
-  if (!el || prefersReducedMotion()) return;
+  if (!el || reduit()) return;
   const gsap = getGsap();
   if (gsap) {
     gsap.fromTo(el, { rotateY: -90, opacity: 0.4 }, { rotateY: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.4)', clearProps: 'transform' });
@@ -206,7 +240,7 @@ export function flipCard(el) {
 }
 
 export function launchConfetti(container = document.body, count = 28) {
-  if (!container || prefersReducedMotion()) return;
+  if (!container || reduit()) return;
 
   const colors = ['#FF0000', '#FFFFFF', '#FFD700', '#25D56E', '#111111'];
   const layer = document.createElement('div');
@@ -267,7 +301,7 @@ export function launchConfetti(container = document.body, count = 28) {
 export function animateMascot(mascotEl, mood = 'idle') {
   if (!mascotEl) return;
   mascotEl.dataset.mood = mood;
-  if (prefersReducedMotion()) return;
+  if (reduit()) return;
 
   const gsap = getGsap();
   if (gsap) {
@@ -302,7 +336,7 @@ export function animateMascot(mascotEl, mood = 'idle') {
 }
 
 export function initParallax(root = document) {
-  if (prefersReducedMotion()) return () => {};
+  if (reduit()) return () => {};
   const elements = Array.from(root.querySelectorAll('[data-parallax]'));
   if (!elements.length) return () => {};
 
