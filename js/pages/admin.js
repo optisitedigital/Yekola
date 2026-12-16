@@ -3,7 +3,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut
-} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {
   collection,
   getCountFromServer,
@@ -11,7 +11,7 @@ import {
   query,
   where,
   Timestamp
-} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const loginSection = document.getElementById('admin-login-section');
 const dashboardSection = document.getElementById('admin-dashboard-section');
@@ -93,9 +93,9 @@ function renderBlocksChart(blockStats) {
   chartBlocks.replaceChildren();
 
   const blocks = [
-    { key: 'lire', label: 'Lire (10 niveaux)', totalLevels: 10 },
-    { key: 'ecrire', label: 'Écrire (8 niveaux)', totalLevels: 8 },
-    { key: 'calculer', label: 'Calculer (10 niveaux)', totalLevels: 10 }
+    { key: 'lire', label: 'Lire (10 niveaux)' },
+    { key: 'ecrire', label: 'Écrire (8 niveaux)' },
+    { key: 'calculer', label: 'Calculer (10 niveaux)' }
   ];
 
   blocks.forEach((block) => {
