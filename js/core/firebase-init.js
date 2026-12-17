@@ -1,78 +1,66 @@
-const FIREBASE_VERSION = "10.14.1"; // version fixée (pas de "latest")
-const CDN = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
+const FIREBASE_VERSION = '10.14.1';
+const CDN_BASE = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
 
-const { initializeApp } = await import(`${CDN}/firebase-app.js`);
-const { initializeAppCheck, ReCaptchaV3Provider } = await import(`${CDN}/firebase-app-check.js`);
-const authLib = await import(`${CDN}/firebase-auth.js`);
-const fsLib = await import(`${CDN}/firebase-firestore.js`);
-
-// --- 1) Configuration Firebase (à remplacer) ---------------------------------
 const firebaseConfig = {
-  apiKey: "A_REMPLACER",
-  authDomain: "A_REMPLACER.firebaseapp.com",
-  projectId: "A_REMPLACER",
-  storageBucket: "A_REMPLACER.appspot.com",
-  messagingSenderId: "A_REMPLACER",
-  appId: "A_REMPLACER",
+  apiKey: 'AIzaSyDqaj4WsVqRoJbeYyTMJUWU1hu2mOXLdhU',
+  authDomain: 'yekola-9c8f9.firebaseapp.com',
+  projectId: 'yekola-9c8f9',
+  storageBucket: 'yekola-9c8f9.firebasestorage.app',
+  messagingSenderId: '49128748273',
+  appId: '1:49128748273:web:8a3eb83b9859671ced2550'
 };
 
-// --- 2) Clé publique reCAPTCHA v3 pour App Check (à remplacer) ---------------
-// Console Firebase > App Check > Application Web > reCAPTCHA v3 > clé de site.
-const RECAPTCHA_SITE_KEY = "A_REMPLACER";
+const RECAPTCHA_SITE_KEY = 'A_REMPLACER';
 
-// Domaine technique pour les emails dérivés des pseudos (jamais visible).
-export const TECH_EMAIL_DOMAIN = "yekola.app";
+export const TECH_EMAIL_DOMAIN = 'yekola.app';
 
-// --- 3) Initialisation --------------------------------------------------------
-const app = initializeApp(firebaseConfig);
+const [appLib, appCheckLib, authLib, fsLib] = await Promise.all([
+  import(`${CDN_BASE}/firebase-app.js`),
+  import(`${CDN_BASE}/firebase-app-check.js`),
+  import(`${CDN_BASE}/firebase-auth.js`),
+  import(`${CDN_BASE}/firebase-firestore.js`)
+]);
 
-// App Check : bloque les appels qui ne viennent pas de notre vraie application.
-// En local (localhost), on active le jeton de débogage : copiez le jeton affiché
-// dans la console du navigateur puis enregistrez-le dans
-// Console Firebase > App Check > Application > Gérer les jetons de débogage.
-const estLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-if (estLocal) {
-  self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-}
-if (RECAPTCHA_SITE_KEY !== "A_REMPLACER") {
-  initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),
-    isTokenAutoRefreshEnabled: true,
+const app = appLib.initializeApp(firebaseConfig);
+
+const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+if (
+  RECAPTCHA_SITE_KEY &&
+  RECAPTCHA_SITE_KEY !== 'A_REMPLACER' &&
+  !isLocalhost
+) {
+  appCheckLib.initializeAppCheck(app, {
+    provider: new appCheckLib.ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),
+    isTokenAutoRefreshEnabled: true
   });
-} else {
-  console.warn("[Yekola] App Check non configuré : renseignez RECAPTCHA_SITE_KEY avant la mise en ligne.");
 }
 
-// Auth avec session persistante : l'utilisateur reste connecté (PWA installée).
 export const auth = authLib.getAuth(app);
-export const authReady = authLib.setPersistence(auth, authLib.browserLocalPersistence);
+auth.languageCode = 'fr';
 
-// Firestore.
+export const authReady = authLib
+  .setPersistence(auth, authLib.browserLocalPersistence)
+  .catch(() => {});
+
 export const db = fsLib.getFirestore(app);
 
-// Réexport des fonctions utiles pour que les autres modules n'importent
-// Firebase que depuis ce fichier (une seule version, un seul endroit à changer).
-export const {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  updateProfile,
-} = authLib;
+export const createUserWithEmailAndPassword = authLib.createUserWithEmailAndPassword;
+export const signInWithEmailAndPassword = authLib.signInWithEmailAndPassword;
+export const signOut = authLib.signOut;
+export const onAuthStateChanged = authLib.onAuthStateChanged;
+export const updateProfile = authLib.updateProfile;
 
-export const {
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  addDoc,
-  collection,
-  query,
-  where,
-  orderBy,
-  limit,
-  getDocs,
-  getCountFromServer,
-  serverTimestamp,
-  Timestamp,
-} = fsLib;
+export const doc = fsLib.doc;
+export const getDoc = fsLib.getDoc;
+export const setDoc = fsLib.setDoc;
+export const updateDoc = fsLib.updateDoc;
+export const addDoc = fsLib.addDoc;
+export const collection = fsLib.collection;
+export const query = fsLib.query;
+export const where = fsLib.where;
+export const orderBy = fsLib.orderBy;
+export const limit = fsLib.limit;
+export const getDocs = fsLib.getDocs;
+export const getCountFromServer = fsLib.getCountFromServer;
+export const serverTimestamp = fsLib.serverTimestamp;
+export const Timestamp = fsLib.Timestamp;
