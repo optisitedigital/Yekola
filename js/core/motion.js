@@ -1,363 +1,352 @@
-const reducedMotionQuery = typeof window !== 'undefined' && window.matchMedia
-  ? window.matchMedia('(prefers-reduced-motion: reduce)')
-  : null;
+import { entierBorne, creerElement } from "./security.js";
+
+const COULEURS_CONFETTIS = Object.freeze(["#ffffff", "#ff0000", "#a80000", "#111111", "#7cf0a8", "#ffffff"]);
+const COULEURS_PARTICULES = Object.freeze(["#ffffff", "#ff0000", "#ffffff", "#111111"]);
+const CLASSES_TEMPORAIRES = new Set(["secousse", "succes-pop", "tuile-juste", "tuile-faux", "compteur-monte"]);
+const MAX_CONFETTIS = 90;
+const MAX_PARTICULES = 24;
+const MAX_EFFETS_SIMULTANES = 2;
+const DELAI_RELACHE_MS = 90;
+
+const requeteReduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+const suiviCompteurs = new WeakMap();
+const parallaxes = new Set();
+const parallaxesVisibles = new Set();
+
+let observateurRevelation = null;
+let observateurParallaxe = null;
+let enteteElement = null;
+let rafProgramme = false;
+let initialise = false;
 
 export function reduit() {
-  return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+  return requeteReduit.matches;
 }
 
-export function prefersReducedMotion() {
-  return reduit();
+function appareilFaible() {
+  const coeurs = navigator.hardwareConcurrency;
+  const memoire = navigator.deviceMemory;
+  return (typeof coeurs === "number" && coeurs <= 2) || (typeof memoire === "number" && memoire <= 1);
 }
 
-function getGsap() {
-  return typeof window !== 'undefined' && window.gsap ? window.gsap : null;
+function economieDonnees() {
+  const connexion = navigator.connection;
+  return Boolean(connexion && connexion.saveData === true);
 }
 
-export function initMotion(root = document) {
-  const loader = root.querySelector('#loader, [data-loader]');
-  if (loader) {
-    playLoader(loader);
-  }
-  const reveals = root.querySelectorAll('[data-stagger], .stagger-item');
-  if (reveals.length) {
-    staggerIn(reveals);
-  }
-  return initParallax(root);
+function aleatoire(min, max) {
+  return min + Math.random() * (max - min);
 }
 
-export function compter(el, cible, dureeMs = 700) {
-  if (!el) return;
-  const end = Number(cible) || 0;
-  if (reduit()) {
-    el.textContent = String(end);
-    return;
-  }
-  const start = Number(String(el.textContent || '0').replace(/[^\d.-]/g, '')) || 0;
-  const startTime = performance.now();
-  const step = (now) => {
-    const t = Math.min(1, (now - startTime) / Math.max(150, dureeMs));
-    const eased = 1 - Math.pow(1 - t, 3);
-    const val = Math.round(start + (end - start) * eased);
-    el.textContent = String(val);
-    if (t < 1) window.requestAnimationFrame(step);
-  };
-  window.requestAnimationFrame(step);
+function choisir(liste) {
+  return liste[Math.floor(Math.random() * liste.length)];
 }
 
-export function confettis(container = document.body, count = 28) {
-  launchConfetti(container, count);
-}
-
-export function playLoader(loaderEl, onComplete) {
-  if (!loaderEl) {
-    if (typeof onComplete === 'function') onComplete();
-    return;
-  }
-
-  const finish = () => {
-    loaderEl.setAttribute('aria-hidden', 'true');
-    loaderEl.style.pointerEvents = 'none';
-    loaderEl.style.display = 'none';
-    if (typeof onComplete === 'function') onComplete();
-  };
-
-  if (reduit()) {
-    finish();
-    return;
-  }
-
-  const gsap = getGsap();
-  const logo = loaderEl.querySelector('[data-loader-logo], img, svg');
-  const gear = loaderEl.querySelector('[data-loader-gear]');
-  const letterY = loaderEl.querySelector('[data-loader-y]');
-
-  if (gsap) {
-    const tl = gsap.timeline({ onComplete: finish });
-    if (logo) {
-      tl.fromTo(logo, { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.7)' });
-    }
-    if (gear) {
-      tl.to(gear, { rotation: 360, duration: 0.9, ease: 'power2.inOut', transformOrigin: '50% 50%' }, '<0.1');
-    }
-    if (letterY) {
-      tl.fromTo(letterY, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2)' }, '<0.25');
-    }
-    tl.to(loaderEl, { opacity: 0, scale: 1.03, duration: 0.35, ease: 'power2.in' }, '+=0.15');
-    return;
-  }
-
-  loaderEl.animate(
-    [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.03)' }],
-    { duration: 450, easing: 'ease-in', fill: 'forwards' }
-  ).onfinish = finish;
-}
-
-export function pageEnter(el) {
-  if (!el) return;
-  if (reduit()) {
-    el.style.opacity = '1';
-    el.style.transform = 'none';
-    return;
-  }
-  const gsap = getGsap();
-  if (gsap) {
-    gsap.fromTo(el, { opacity: 0, y: 18, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'power2.out', clearProps: 'transform' });
-    return;
-  }
-  el.animate(
-    [{ opacity: 0, transform: 'translateY(16px) scale(0.985)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
-    { duration: 320, easing: 'ease-out', fill: 'forwards' }
-  );
-}
-
-export function pageLeave(el, onComplete) {
-  if (!el || reduit()) {
-    if (typeof onComplete === 'function') onComplete();
-    return;
-  }
-  const gsap = getGsap();
-  if (gsap) {
-    gsap.to(el, {
-      opacity: 0,
-      y: -12,
-      duration: 0.22,
-      ease: 'power2.in',
-      onComplete: () => {
-        if (typeof onComplete === 'function') onComplete();
-      }
+export function definirIndex(racine) {
+  const base = racine instanceof Element || racine instanceof Document ? racine : document;
+  base.querySelectorAll("[data-i]").forEach(function (element) {
+    const n = entierBorne(element.getAttribute("data-i"), 0, 99, 0);
+    element.style.setProperty("--i", String(n));
+  });
+  base.querySelectorAll(".stagger, .rebond-champs").forEach(function (parent) {
+    Array.from(parent.children).forEach(function (enfant, rang) {
+      enfant.style.setProperty("--i", String(Math.min(rang, 20)));
     });
-    return;
-  }
-  el.animate(
-    [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-12px)' }],
-    { duration: 200, easing: 'ease-in', fill: 'forwards' }
-  ).onfinish = () => {
-    if (typeof onComplete === 'function') onComplete();
-  };
-}
-
-export function staggerIn(targets, options = {}) {
-  const list = typeof targets === 'string' ? Array.from(document.querySelectorAll(targets)) : Array.from(targets || []);
-  if (!list.length) return;
-
-  if (reduit()) {
-    list.forEach((item) => {
-      item.style.opacity = '1';
-      item.style.transform = 'none';
-    });
-    return;
-  }
-
-  const delay = Number.isFinite(options.delay) ? options.delay : 0;
-  const stagger = Number.isFinite(options.stagger) ? options.stagger : 0.06;
-  const y = Number.isFinite(options.y) ? options.y : 20;
-  const gsap = getGsap();
-
-  if (gsap) {
-    gsap.fromTo(
-      list,
-      { opacity: 0, y, scale: 0.96 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.42, delay, stagger, ease: 'back.out(1.3)', clearProps: 'transform' }
-    );
-    return;
-  }
-
-  list.forEach((item, idx) => {
-    item.animate(
-      [{ opacity: 0, transform: `translateY(${y}px) scale(0.96)` }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
-      { duration: 340, delay: (delay + idx * stagger) * 1000, easing: 'ease-out', fill: 'forwards' }
-    );
   });
 }
 
-export function popIn(el) {
-  if (!el) return;
-  if (reduit()) {
-    el.style.opacity = '1';
-    el.style.transform = 'none';
-    return;
-  }
-  const gsap = getGsap();
-  if (gsap) {
-    gsap.fromTo(el, { scale: 0.82, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: 'back.out(1.8)', clearProps: 'transform' });
-    return;
-  }
-  el.animate(
-    [{ opacity: 0, transform: 'scale(0.84)' }, { opacity: 1, transform: 'scale(1)' }],
-    { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-  );
-}
-
-export function bounceButton(el) {
-  if (!el || reduit()) return;
-  const gsap = getGsap();
-  if (gsap) {
-    gsap.fromTo(el, { scale: 0.92 }, { scale: 1, duration: 0.28, ease: 'elastic.out(1, 0.5)', clearProps: 'transform' });
-    return;
-  }
-  el.animate(
-    [{ transform: 'scale(0.92)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }],
-    { duration: 240, easing: 'ease-out' }
-  );
-}
-
-export function shakeError(el) {
-  if (!el || reduit()) return;
-  const gsap = getGsap();
-  if (gsap) {
-    gsap.fromTo(
-      el,
-      { x: 0 },
-      { keyframes: [{ x: -10 }, { x: 10 }, { x: -7 }, { x: 7 }, { x: -3 }, { x: 0 }], duration: 0.38, ease: 'power1.inOut', clearProps: 'transform' }
-    );
-    return;
-  }
-  el.animate(
-    [
-      { transform: 'translateX(0)' },
-      { transform: 'translateX(-9px)' },
-      { transform: 'translateX(9px)' },
-      { transform: 'translateX(-6px)' },
-      { transform: 'translateX(6px)' },
-      { transform: 'translateX(0)' }
-    ],
-    { duration: 360, easing: 'ease-in-out' }
-  );
-}
-
-export function flipCard(el) {
-  if (!el || reduit()) return;
-  const gsap = getGsap();
-  if (gsap) {
-    gsap.fromTo(el, { rotateY: -90, opacity: 0.4 }, { rotateY: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.4)', clearProps: 'transform' });
-    return;
-  }
-  el.animate(
-    [{ opacity: 0.4, transform: 'scaleX(0.2)' }, { opacity: 1, transform: 'scaleX(1)' }],
-    { duration: 350, easing: 'ease-out' }
-  );
-}
-
-export function launchConfetti(container = document.body, count = 28) {
-  if (!container || reduit()) return;
-
-  const colors = ['#FF0000', '#FFFFFF', '#FFD700', '#25D56E', '#111111'];
-  const layer = document.createElement('div');
-  layer.setAttribute('aria-hidden', 'true');
-  layer.style.position = 'fixed';
-  layer.style.inset = '0';
-  layer.style.pointerEvents = 'none';
-  layer.style.overflow = 'hidden';
-  layer.style.zIndex = '9999';
-  container.appendChild(layer);
-
-  const safeCount = Math.min(Math.max(Number(count) || 24, 8), 48);
-  const gsap = getGsap();
-
-  for (let i = 0; i < safeCount; i += 1) {
-    const piece = document.createElement('span');
-    const size = 8 + Math.floor(Math.random() * 8);
-    const startX = 10 + Math.random() * 80;
-    const driftX = (Math.random() - 0.5) * 180;
-    const fallY = window.innerHeight * (0.45 + Math.random() * 0.45);
-    const rot = (Math.random() - 0.5) * 540;
-
-    piece.style.position = 'absolute';
-    piece.style.left = `${startX}vw`;
-    piece.style.top = '-16px';
-    piece.style.width = `${size}px`;
-    piece.style.height = `${size}px`;
-    piece.style.borderRadius = i % 3 === 0 ? '50%' : '3px';
-    piece.style.backgroundColor = colors[i % colors.length];
-    piece.style.willChange = 'transform, opacity';
-    layer.appendChild(piece);
-
-    if (gsap) {
-      gsap.to(piece, {
-        x: driftX,
-        y: fallY,
-        rotation: rot,
-        opacity: 0,
-        duration: 1.1 + Math.random() * 0.6,
-        ease: 'power2.out'
-      });
-    } else {
-      piece.animate(
-        [
-          { transform: 'translate3d(0, 0, 0) rotate(0deg)', opacity: 1 },
-          { transform: `translate3d(${driftX}px, ${fallY}px, 0) rotate(${rot}deg)`, opacity: 0 }
-        ],
-        { duration: 1300, easing: 'ease-out', fill: 'forwards' }
-      );
-    }
-  }
-
-  window.setTimeout(() => {
-    if (layer.parentNode) layer.parentNode.removeChild(layer);
-  }, 1900);
-}
-
-export function animateMascot(mascotEl, mood = 'idle') {
-  if (!mascotEl) return;
-  mascotEl.dataset.mood = mood;
-  if (reduit()) return;
-
-  const gsap = getGsap();
-  if (gsap) {
-    gsap.killTweensOf(mascotEl);
-    if (mood === 'happy') {
-      gsap.fromTo(mascotEl, { y: 0, scale: 1 }, { y: -14, scale: 1.08, duration: 0.24, yoyo: true, repeat: 3, ease: 'power1.out', clearProps: 'transform' });
-      return;
-    }
-    if (mood === 'sad') {
-      gsap.fromTo(mascotEl, { rotation: 0 }, { keyframes: [{ rotation: -6 }, { rotation: 6 }, { rotation: 0 }], duration: 0.45, ease: 'power1.inOut', clearProps: 'transform' });
-      return;
-    }
-    if (mood === 'encourage') {
-      gsap.fromTo(mascotEl, { scale: 0.96 }, { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.out', clearProps: 'transform' });
-      return;
-    }
-    gsap.to(mascotEl, { y: -5, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    return;
-  }
-
-  if (mood === 'happy') {
-    mascotEl.animate(
-      [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-12px) scale(1.06)' }, { transform: 'translateY(0) scale(1)' }],
-      { duration: 480, iterations: 2 }
-    );
-  } else if (mood === 'sad') {
-    mascotEl.animate(
-      [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0deg)' }],
-      { duration: 400 }
-    );
-  }
-}
-
-export function initParallax(root = document) {
-  if (reduit()) return () => {};
-  const elements = Array.from(root.querySelectorAll('[data-parallax]'));
-  if (!elements.length) return () => {};
-
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const scrollY = window.scrollY || 0;
-    elements.forEach((el) => {
-      const speed = Number(el.dataset.parallax) || 0.12;
-      const offset = Math.max(-40, Math.min(40, scrollY * speed));
-      el.style.transform = `translate3d(0, ${offset}px, 0)`;
+export function observerRevelations(racine) {
+  const base = racine instanceof Element || racine instanceof Document ? racine : document;
+  const elements = base.querySelectorAll(".reveal:not(.est-visible)");
+  if (reduit() || !("IntersectionObserver" in window)) {
+    elements.forEach(function (element) {
+      element.classList.add("est-visible");
     });
-  };
+    return;
+  }
+  if (!observateurRevelation) {
+    observateurRevelation = new IntersectionObserver(
+      function (entrees, observateur) {
+        entrees.forEach(function (entree) {
+          if (entree.isIntersecting) {
+            entree.target.classList.add("est-visible");
+            observateur.unobserve(entree.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+  }
+  elements.forEach(function (element) {
+    observateurRevelation.observe(element);
+  });
+}
 
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(update);
+function majEntete() {
+  if (!enteteElement) {
+    return;
+  }
+  enteteElement.classList.toggle("est-scrolle", window.scrollY > 8);
+}
+
+function majParallaxe() {
+  if (parallaxesVisibles.size === 0) {
+    return;
+  }
+  const decalage = String(Math.round(Math.min(Math.max(window.scrollY, 0), 1600)));
+  parallaxesVisibles.forEach(function (element) {
+    element.style.setProperty("--py", decalage);
+  });
+}
+
+function auDefilement() {
+  if (rafProgramme) {
+    return;
+  }
+  rafProgramme = true;
+  window.requestAnimationFrame(function () {
+    rafProgramme = false;
+    majEntete();
+    majParallaxe();
+  });
+}
+
+function initParallaxe(base) {
+  if (reduit() || economieDonnees() || !("IntersectionObserver" in window)) {
+    return;
+  }
+  if (!observateurParallaxe) {
+    observateurParallaxe = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) {
+        if (entree.isIntersecting) {
+          parallaxesVisibles.add(entree.target);
+        } else {
+          parallaxesVisibles.delete(entree.target);
+        }
+      });
+      majParallaxe();
+    });
+  }
+  base.querySelectorAll(".parallaxe").forEach(function (element) {
+    if (parallaxes.has(element)) {
+      return;
     }
-  };
+    const brut = Number(element.getAttribute("data-vitesse"));
+    const vitesse = Number.isFinite(brut) ? Math.min(Math.max(brut, 0), 0.5) : 0.12;
+    element.style.setProperty("--vitesse", String(vitesse));
+    parallaxes.add(element);
+    observateurParallaxe.observe(element);
+  });
+}
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  return () => window.removeEventListener('scroll', onScroll);
+function initPression() {
+  document.addEventListener(
+    "pointerdown",
+    function (evenement) {
+      const cible = evenement.target instanceof Element ? evenement.target.closest(".btn") : null;
+      if (cible) {
+        cible.classList.add("est-presse");
+      }
+    },
+    { passive: true }
+  );
+  function relacher() {
+    window.setTimeout(function () {
+      document.querySelectorAll(".btn.est-presse").forEach(function (element) {
+        element.classList.remove("est-presse");
+      });
+    }, DELAI_RELACHE_MS);
+  }
+  document.addEventListener("pointerup", relacher, { passive: true });
+  document.addEventListener("pointercancel", relacher, { passive: true });
+  window.addEventListener("blur", relacher);
+}
+
+export function initMotion() {
+  if (initialise) {
+    return;
+  }
+  initialise = true;
+  enteteElement = document.getElementById("entete");
+  definirIndex(document);
+  observerRevelations(document);
+  initParallaxe(document);
+  initPression();
+  window.addEventListener("scroll", auDefilement, { passive: true });
+  window.addEventListener("resize", auDefilement, { passive: true });
+  majEntete();
+}
+
+export function terminerLoader(minimumMs) {
+  return new Promise(function (resolve) {
+    const loader = document.getElementById("loader");
+    if (!loader) {
+      resolve();
+      return;
+    }
+    const minimum = reduit() ? 0 : entierBorne(minimumMs, 0, 5000, 1800);
+    const attente = Math.max(0, minimum - performance.now());
+    window.setTimeout(function () {
+      loader.classList.add("est-fini");
+      loader.setAttribute("aria-hidden", "true");
+      window.setTimeout(function () {
+        loader.remove();
+        resolve();
+      }, reduit() ? 0 : 580);
+    }, attente);
+  });
+}
+
+export function rejouer(element, classe) {
+  if (!(element instanceof Element) || typeof classe !== "string" || !CLASSES_TEMPORAIRES.has(classe)) {
+    return;
+  }
+  element.classList.remove(classe);
+  void element.offsetWidth;
+  element.classList.add(classe);
+  function fin(evenement) {
+    if (evenement.target !== element) {
+      return;
+    }
+    element.classList.remove(classe);
+    element.removeEventListener("animationend", fin);
+  }
+  element.addEventListener("animationend", fin);
+}
+
+export function secouer(element) {
+  rejouer(element, "secousse");
+}
+
+export function confettis(options) {
+  if (reduit() || document.querySelectorAll(".confettis").length >= MAX_EFFETS_SIMULTANES) {
+    return;
+  }
+  const opts = options && typeof options === "object" ? options : {};
+  const demande = entierBorne(opts.nombre, 10, MAX_CONFETTIS, 50);
+  const nombre = appareilFaible() ? Math.ceil(demande / 2) : demande;
+  const largeur = Math.max(window.innerWidth, 1);
+  const conteneur = creerElement("div", { classe: "confettis", attrs: { "aria-hidden": "true" } });
+  const fragment = document.createDocumentFragment();
+  let finMax = 0;
+  for (let i = 0; i < nombre; i += 1) {
+    const piece = creerElement("span", { classe: "confetti-piece" });
+    const duree = Math.round(aleatoire(1400, 2600));
+    const delai = Math.round(aleatoire(0, 400));
+    finMax = Math.max(finMax, duree + delai);
+    piece.style.setProperty("--x0", Math.round(aleatoire(0.05, 0.95) * largeur) + "px");
+    piece.style.setProperty("--dx", Math.round(aleatoire(-140, 140)) + "px");
+    piece.style.setProperty("--rot", Math.round(aleatoire(-540, 540)) + "deg");
+    piece.style.setProperty("--taille", Math.round(aleatoire(8, 14)) + "px");
+    piece.style.setProperty("--couleur", choisir(COULEURS_CONFETTIS));
+    piece.style.setProperty("--duree", duree + "ms");
+    piece.style.setProperty("--delai", delai + "ms");
+    fragment.appendChild(piece);
+  }
+  conteneur.appendChild(fragment);
+  document.body.appendChild(conteneur);
+  window.setTimeout(function () {
+    conteneur.remove();
+  }, finMax + 250);
+}
+
+export function particules(x, y, nombre) {
+  if (reduit() || document.querySelectorAll(".particules-groupe").length >= MAX_EFFETS_SIMULTANES * 3) {
+    return;
+  }
+  const px = Number(x);
+  const py = Number(y);
+  if (!Number.isFinite(px) || !Number.isFinite(py)) {
+    return;
+  }
+  const plafond = appareilFaible() ? 8 : MAX_PARTICULES;
+  const total = Math.min(entierBorne(nombre, 4, MAX_PARTICULES, 12), plafond);
+  const conteneur = creerElement("div", { classe: "particules-groupe", attrs: { "aria-hidden": "true" } });
+  conteneur.style.setProperty("position", "fixed");
+  conteneur.style.setProperty("left", Math.round(px) + "px");
+  conteneur.style.setProperty("top", Math.round(py) + "px");
+  conteneur.style.setProperty("width", "0");
+  conteneur.style.setProperty("height", "0");
+  conteneur.style.setProperty("z-index", "900");
+  conteneur.style.setProperty("pointer-events", "none");
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < total; i += 1) {
+    const grain = creerElement("span", { classe: "particule" });
+    const angle = (i / total) * Math.PI * 2 + aleatoire(-0.3, 0.3);
+    const distance = aleatoire(50, 110);
+    const taille = Math.round(aleatoire(6, 10));
+    grain.style.setProperty("width", taille + "px");
+    grain.style.setProperty("height", taille + "px");
+    grain.style.setProperty("margin", "-" + taille / 2 + "px 0 0 -" + taille / 2 + "px");
+    grain.style.setProperty("border-radius", "50%");
+    grain.style.setProperty("background-color", choisir(COULEURS_PARTICULES));
+    grain.style.setProperty("--dx", Math.round(Math.cos(angle) * distance) + "px");
+    grain.style.setProperty("--dy", Math.round(Math.sin(angle) * distance) + "px");
+    grain.style.setProperty("--duree", Math.round(aleatoire(700, 1100)) + "ms");
+    grain.style.setProperty("--delai", Math.round(aleatoire(0, 80)) + "ms");
+    fragment.appendChild(grain);
+  }
+  conteneur.appendChild(fragment);
+  document.body.appendChild(conteneur);
+  window.setTimeout(function () {
+    conteneur.remove();
+  }, 1400);
+}
+
+export function particulesDepuis(element, nombre) {
+  if (!(element instanceof Element)) {
+    return;
+  }
+  const zone = element.getBoundingClientRect();
+  particules(zone.left + zone.width / 2, zone.top + zone.height / 2, nombre);
+}
+
+export function compter(element, cible, dureeMs) {
+  if (!(element instanceof Element)) {
+    return;
+  }
+  const fin = entierBorne(cible, 0, 1000000, 0);
+  const debut = entierBorne(Number.parseInt(element.textContent, 10), 0, 1000000, 0);
+  const jeton = Symbol("compteur");
+  suiviCompteurs.set(element, jeton);
+  if (reduit() || debut === fin) {
+    element.textContent = String(fin);
+    return;
+  }
+  const duree = entierBorne(dureeMs, 200, 3000, 900);
+  const depart = performance.now();
+  function pas(maintenant) {
+    if (suiviCompteurs.get(element) !== jeton) {
+      return;
+    }
+    const avancement = Math.min((maintenant - depart) / duree, 1);
+    const adouci = 1 - Math.pow(1 - avancement, 3);
+    element.textContent = String(Math.round(debut + (fin - debut) * adouci));
+    if (avancement < 1) {
+      window.requestAnimationFrame(pas);
+    }
+  }
+  window.requestAnimationFrame(pas);
+}
+
+export function pageEnter(element) {
+  if (element instanceof Element) rejouer(element, "vue-entree");
+}
+
+export function launchConfetti(conteneur, nombre) {
+  confettis({ nombre: entierBorne(nombre, 1, 80, 24) });
+}
+
+const ETATS_MASCOTTE = Object.freeze({
+  idle: "mascotte-repos",
+  happy: "mascotte-content",
+  sad: "mascotte-triste",
+  encourage: "mascotte-encourage"
+});
+
+export function animateMascot(element, etat) {
+  if (!(element instanceof Element)) return;
+  const classe = Object.prototype.hasOwnProperty.call(ETATS_MASCOTTE, etat) ? ETATS_MASCOTTE[etat] : ETATS_MASCOTTE.idle;
+  Object.values(ETATS_MASCOTTE).forEach((c) => element.classList.remove(c));
+  rejouer(element, classe);
 }
