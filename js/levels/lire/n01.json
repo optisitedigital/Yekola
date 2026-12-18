@@ -1,66 +1,160 @@
 {
-  "id": "lire-n01",
-  "bloc": "lire",
-  "numero": 1,
   "titre": "Les voyelles",
-  "description": "Reconnaître A, E, I, O, U en s'amusant.",
-  "boss": false,
-  "lives": 5,
   "exercices": [
     {
       "type": "ecoute",
-      "prompt": "Touche la lettre A",
-      "audioText": "Touche la lettre A, comme Ananas.",
-      "target": "A",
-      "options": ["A", "O", "E", "I"]
+      "consigne": "Touche la lettre A",
+      "son": "lir-n01-e01",
+      "texte": "Touche la lettre A, comme Ananas.",
+      "choix": [
+        {
+          "texte": "A"
+        },
+        {
+          "texte": "O"
+        },
+        {
+          "texte": "E"
+        },
+        {
+          "texte": "I"
+        }
+      ],
+      "reponse": 0
     },
     {
       "type": "qcm",
-      "prompt": "Quelle est la première lettre de « Ananas » ?",
-      "audioText": "Quelle est la première lettre de Ananas ?",
-      "options": ["A", "U", "I", "O"],
-      "answer": "A"
+      "consigne": "Quelle est la première lettre de « Ananas » ?",
+      "choix": [
+        {
+          "texte": "A"
+        },
+        {
+          "texte": "U"
+        },
+        {
+          "texte": "I"
+        },
+        {
+          "texte": "O"
+        }
+      ],
+      "reponse": 0
     },
     {
       "type": "ballons",
-      "prompt": "Éclate tous les ballons avec la lettre E",
-      "audioText": "Éclate tous les ballons avec la lettre E.",
-      "targets": ["E"],
-      "items": ["E", "A", "E", "O", "I", "E"]
+      "consigne": "Éclate tous les ballons avec la lettre E",
+      "cibles": [
+        "E"
+      ],
+      "ballons": [
+        "E",
+        "A",
+        "E",
+        "O",
+        "I",
+        "E"
+      ]
     },
     {
       "type": "ecoute",
-      "prompt": "Touche la lettre I",
-      "audioText": "Touche la lettre I, comme Igname.",
-      "target": "I",
-      "options": ["E", "I", "U", "A"]
+      "consigne": "Touche la lettre I",
+      "son": "lir-n01-e04",
+      "texte": "Touche la lettre I, comme Igname.",
+      "choix": [
+        {
+          "texte": "E"
+        },
+        {
+          "texte": "I"
+        },
+        {
+          "texte": "U"
+        },
+        {
+          "texte": "A"
+        }
+      ],
+      "reponse": 1
     },
     {
       "type": "qcm",
-      "prompt": "Trouve la lettre O",
-      "audioText": "Trouve la lettre O, comme Orange.",
-      "options": ["A", "O", "U", "E"],
-      "answer": "O"
+      "consigne": "Trouve la lettre O",
+      "choix": [
+        {
+          "texte": "A"
+        },
+        {
+          "texte": "O"
+        },
+        {
+          "texte": "U"
+        },
+        {
+          "texte": "E"
+        }
+      ],
+      "reponse": 1
     },
     {
       "type": "ballons",
-      "prompt": "Éclate les ballons avec la lettre U",
-      "audioText": "Éclate les ballons avec la lettre U.",
-      "targets": ["U"],
-      "items": ["U", "O", "A", "U", "I", "U"]
+      "consigne": "Éclate les ballons avec la lettre U",
+      "cibles": [
+        "U"
+      ],
+      "ballons": [
+        "U",
+        "O",
+        "A",
+        "U",
+        "I",
+        "U"
+      ]
     },
     {
       "type": "memoire",
-      "prompt": "Trouve les paires de voyelles",
-      "audioText": "Retourne les cartes pour trouver les paires de voyelles.",
-      "pairs": ["A", "E", "I", "O"]
+      "consigne": "Trouve les paires de voyelles",
+      "paires": [
+        {
+          "a": {
+            "texte": "A"
+          }
+        },
+        {
+          "a": {
+            "texte": "E"
+          }
+        },
+        {
+          "a": {
+            "texte": "I"
+          }
+        },
+        {
+          "a": {
+            "texte": "O"
+          }
+        }
+      ]
     },
     {
       "type": "qcm",
-      "prompt": "Laquelle de ces lettres est une voyelle ?",
-      "audioText": "Laquelle de ces lettres est une voyelle ?",
-      "options": ["U", "M", "B", "T"],
-      "answer": "U"
+      "consigne": "Laquelle de ces lettres est une voyelle ?",
+      "choix": [
+        {
+          "texte": "U"
+        },
+        {
+          "texte": "M"
+        },
+        {
+          "texte": "B"
+        },
+        {
+          "texte": "T"
+        }
+      ],
+      "reponse": 0
     }
   ]
 }
