@@ -1,67 +1,155 @@
 {
-  "id": "lire-n03",
-  "bloc": "lire",
-  "numero": 3,
   "titre": "Sons et lettres",
-  "description": "Associer chaque son à sa lettre.",
-  "boss": false,
-  "lives": 5,
   "exercices": [
     {
       "type": "ecoute",
-      "prompt": "Écoute le son et touche la bonne lettre",
-      "audioText": "Le son mmm, comme maman.",
-      "target": "M",
-      "options": ["M", "N", "P", "L"]
+      "consigne": "Écoute le son et touche la bonne lettre",
+      "son": "lir-n03-e01",
+      "texte": "Le son mmm, comme maman.",
+      "choix": [
+        {
+          "texte": "M"
+        },
+        {
+          "texte": "N"
+        },
+        {
+          "texte": "P"
+        },
+        {
+          "texte": "L"
+        }
+      ],
+      "reponse": 0
     },
     {
       "type": "ecoute",
-      "prompt": "Écoute le son et touche la bonne lettre",
-      "audioText": "Le son sss, comme sac.",
-      "target": "S",
-      "options": ["T", "S", "B", "K"]
+      "consigne": "Écoute le son et touche la bonne lettre",
+      "son": "lir-n03-e02",
+      "texte": "Le son sss, comme sac.",
+      "choix": [
+        {
+          "texte": "T"
+        },
+        {
+          "texte": "S"
+        },
+        {
+          "texte": "B"
+        },
+        {
+          "texte": "K"
+        }
+      ],
+      "reponse": 1
     },
     {
       "type": "qcm",
-      "prompt": "Quel mot commence par le son « P » ?",
-      "audioText": "Quel mot commence par le son P ?",
-      "options": ["Pain", "Bus", "Manioc", "Lune"],
-      "answer": "Pain"
+      "consigne": "Quel mot commence par le son « P » ?",
+      "choix": [
+        {
+          "texte": "Pain"
+        },
+        {
+          "texte": "Bus"
+        },
+        {
+          "texte": "Manioc"
+        },
+        {
+          "texte": "Lune"
+        }
+      ],
+      "reponse": 0
     },
     {
       "type": "ballons",
-      "prompt": "Éclate les ballons qui font le son « F »",
-      "audioText": "Éclate les ballons avec la lettre F, comme fleuve.",
-      "targets": ["F"],
-      "items": ["F", "P", "F", "V", "B", "F"]
+      "consigne": "Éclate les ballons qui font le son « F »",
+      "cibles": [
+        "F"
+      ],
+      "ballons": [
+        "F",
+        "P",
+        "F",
+        "V",
+        "B",
+        "F"
+      ]
     },
     {
       "type": "ecoute",
-      "prompt": "Écoute le son et touche la bonne lettre",
-      "audioText": "Le son rrr, comme riz.",
-      "target": "R",
-      "options": ["L", "R", "M", "D"]
+      "consigne": "Écoute le son et touche la bonne lettre",
+      "son": "lir-n03-e05",
+      "texte": "Le son rrr, comme riz.",
+      "choix": [
+        {
+          "texte": "L"
+        },
+        {
+          "texte": "R"
+        },
+        {
+          "texte": "M"
+        },
+        {
+          "texte": "D"
+        }
+      ],
+      "reponse": 1
     },
     {
       "type": "qcm",
-      "prompt": "Quel mot commence par le son « D » ?",
-      "audioText": "Quel mot commence par le son D ?",
-      "options": ["Doux", "Tasse", "Banane", "Sac"],
-      "answer": "Doux"
+      "consigne": "Quel mot commence par le son « D » ?",
+      "choix": [
+        {
+          "texte": "Doux"
+        },
+        {
+          "texte": "Tasse"
+        },
+        {
+          "texte": "Banane"
+        },
+        {
+          "texte": "Sac"
+        }
+      ],
+      "reponse": 0
     },
     {
       "type": "ballons",
-      "prompt": "Éclate les ballons avec la lettre N",
-      "audioText": "Éclate les ballons avec la lettre N, comme nuage.",
-      "targets": ["N"],
-      "items": ["N", "M", "N", "U", "L", "N"]
+      "consigne": "Éclate les ballons avec la lettre N",
+      "cibles": [
+        "N"
+      ],
+      "ballons": [
+        "N",
+        "M",
+        "N",
+        "U",
+        "L",
+        "N"
+      ]
     },
     {
       "type": "qcm",
-      "prompt": "Quelle lettre fait le son « B » comme dans banane ?",
-      "audioText": "Quelle lettre fait le son B comme dans banane ?",
-      "options": ["B", "P", "D", "M"],
-      "answer": "B"
+      "consigne": "Quelle lettre fait le son « B » comme dans banane ?",
+      "choix": [
+        {
+          "texte": "B"
+        },
+        {
+          "texte": "P"
+        },
+        {
+          "texte": "D"
+        },
+        {
+          "texte": "M"
+        }
+      ],
+      "reponse": 0
     }
   ]
 }
