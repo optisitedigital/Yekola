@@ -1,60 +1,59 @@
 {
-  "id": "ecrire-n01",
-  "bloc": "ecrire",
-  "numero": 1,
   "titre": "Lignes et formes",
-  "description": "Entraîne ton doigt à tracer des lignes et des formes simples.",
-  "boss": false,
-  "lives": 5,
   "exercices": [
     {
       "type": "trace",
-      "prompt": "Trace une ligne droite de gauche à droite",
-      "audioText": "Pose ton doigt et trace une ligne droite de gauche à droite.",
-      "guide": "—"
+      "consigne": "Trace une ligne droite de gauche à droite",
+      "modele": "ligne-horizontale"
     },
     {
       "type": "trace",
-      "prompt": "Trace une ligne debout de haut en bas",
-      "audioText": "Trace une ligne debout de haut en bas.",
-      "guide": "|"
+      "consigne": "Trace une ligne debout de haut en bas",
+      "modele": "ligne-verticale"
     },
     {
       "type": "trace",
-      "prompt": "Trace une ligne penchée",
-      "audioText": "Trace une ligne penchée comme une montagne.",
-      "guide": "/"
+      "consigne": "Trace une ligne penchée",
+      "modele": "ligne-oblique"
     },
     {
       "type": "trace",
-      "prompt": "Trace une autre ligne penchée",
-      "audioText": "Trace une ligne penchée dans l'autre sens.",
-      "guide": "\\"
+      "consigne": "Trace une autre ligne penchée",
+      "modele": "ligne-oblique-inverse"
     },
     {
       "type": "trace",
-      "prompt": "Trace un grand rond",
-      "audioText": "Trace un grand rond comme un ballon.",
-      "guide": "O"
+      "consigne": "Trace un grand rond",
+      "modele": "O"
     },
     {
       "type": "trace",
-      "prompt": "Trace une croix",
-      "audioText": "Trace une croix avec deux traits.",
-      "guide": "+"
+      "consigne": "Trace une croix",
+      "modele": "croix"
     },
     {
       "type": "qcm",
-      "prompt": "Quelle forme ressemble à un ballon ?",
-      "audioText": "Quelle forme ressemble à un ballon ?",
-      "options": ["⭕", "⬜", "🔺", "➖"],
-      "answer": "⭕"
+      "consigne": "Quelle forme ressemble à un ballon ?",
+      "choix": [
+        {
+          "texte": "⭕"
+        },
+        {
+          "texte": "⬜"
+        },
+        {
+          "texte": "🔺"
+        },
+        {
+          "texte": "➖"
+        }
+      ],
+      "reponse": 0
     },
     {
       "type": "trace",
-      "prompt": "Trace un sourire",
-      "audioText": "Trace une jolie courbe comme un sourire.",
-      "guide": "U"
+      "consigne": "Trace un sourire",
+      "modele": "U"
     }
   ]
 }
