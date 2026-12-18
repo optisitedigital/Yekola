@@ -68,6 +68,7 @@ function construireModeles() {
   m["ligne-horizontale"] = [[[20, 50], [80, 50]]];
   m["ligne-verticale"] = [[[50, 20], [50, 80]]];
   m["ligne-oblique"] = [[[25, 75], [75, 25]]];
+  m["ligne-oblique-inverse"] = [[[25, 25], [75, 75]]];
   m.cercle = [arc(50, 50, 30, 30, -90, 270, 40)];
   m.carre = [[[25, 25], [75, 25], [75, 75], [25, 75], [25, 25]]];
   m.triangle = [[[50, 20], [78, 76], [22, 76], [50, 20]]];
