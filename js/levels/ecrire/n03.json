@@ -1,60 +1,59 @@
 {
-  "id": "ecrire-n03",
-  "bloc": "ecrire",
-  "numero": 3,
   "titre": "Tracer les consonnes",
-  "description": "Entraîne-toi à tracer M, B, L, K, S, T et P.",
-  "boss": false,
-  "lives": 5,
   "exercices": [
     {
       "type": "trace",
-      "prompt": "Trace la lettre M",
-      "audioText": "Trace la lettre M, comme Manioc.",
-      "guide": "M"
+      "consigne": "Trace la lettre M",
+      "modele": "M"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre B",
-      "audioText": "Trace la lettre B, comme Ballon.",
-      "guide": "B"
+      "consigne": "Trace la lettre B",
+      "modele": "B"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre L",
-      "audioText": "Trace la lettre L, comme Livre.",
-      "guide": "L"
+      "consigne": "Trace la lettre L",
+      "modele": "L"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre K",
-      "audioText": "Trace la lettre K, comme Kinshasa.",
-      "guide": "K"
+      "consigne": "Trace la lettre K",
+      "modele": "K"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre S",
-      "audioText": "Trace la lettre S, comme Soleil.",
-      "guide": "S"
+      "consigne": "Trace la lettre S",
+      "modele": "S"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre T",
-      "audioText": "Trace la lettre T, comme Taxi.",
-      "guide": "T"
+      "consigne": "Trace la lettre T",
+      "modele": "T"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre P",
-      "audioText": "Trace la lettre P, comme Pain.",
-      "guide": "P"
+      "consigne": "Trace la lettre P",
+      "modele": "P"
     },
     {
       "type": "qcm",
-      "prompt": "Quelle consonne manque dans « _ A N I O C » ?",
-      "audioText": "Quelle consonne manque au début du mot Manioc ?",
-      "options": ["M", "B", "T", "K"],
-      "answer": "M"
+      "consigne": "Quelle consonne manque dans « _ A N I O C » ?",
+      "choix": [
+        {
+          "texte": "M"
+        },
+        {
+          "texte": "B"
+        },
+        {
+          "texte": "T"
+        },
+        {
+          "texte": "K"
+        }
+      ],
+      "reponse": 0
     }
   ]
 }
