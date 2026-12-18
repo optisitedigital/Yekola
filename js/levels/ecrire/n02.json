@@ -1,62 +1,89 @@
 {
-  "id": "ecrire-n02",
-  "bloc": "ecrire",
-  "numero": 2,
   "titre": "Tracer les voyelles",
-  "description": "Apprends à tracer A, E, I, O, U avec ton doigt.",
-  "boss": false,
-  "lives": 5,
   "exercices": [
     {
       "type": "trace",
-      "prompt": "Trace la lettre A",
-      "audioText": "Trace la grande lettre A, comme Ananas.",
-      "guide": "A"
+      "consigne": "Trace la lettre A",
+      "modele": "A"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre E",
-      "audioText": "Trace la grande lettre E, comme École.",
-      "guide": "E"
+      "consigne": "Trace la lettre E",
+      "modele": "E"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre I",
-      "audioText": "Trace la grande lettre I, comme Igname.",
-      "guide": "I"
+      "consigne": "Trace la lettre I",
+      "modele": "I"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre O",
-      "audioText": "Trace la grande lettre O, comme Orange.",
-      "guide": "O"
+      "consigne": "Trace la lettre O",
+      "modele": "O"
     },
     {
       "type": "trace",
-      "prompt": "Trace la lettre U",
-      "audioText": "Trace la grande lettre U, comme Usine.",
-      "guide": "U"
+      "consigne": "Trace la lettre U",
+      "modele": "U"
     },
     {
       "type": "ecoute",
-      "prompt": "Écoute et touche la voyelle que tu as tracée",
-      "audioText": "Touche la lettre E, comme École.",
-      "target": "E",
-      "options": ["A", "E", "I", "O"]
+      "consigne": "Écoute et touche la voyelle que tu as tracée",
+      "son": "ecr-n02-e06",
+      "texte": "Touche la lettre E, comme École.",
+      "choix": [
+        {
+          "texte": "A"
+        },
+        {
+          "texte": "E"
+        },
+        {
+          "texte": "I"
+        },
+        {
+          "texte": "O"
+        }
+      ],
+      "reponse": 1
     },
     {
       "type": "qcm",
-      "prompt": "Quelle voyelle manque dans « _ N A N A S » ?",
-      "audioText": "Quelle voyelle manque au début du mot Ananas ?",
-      "options": ["A", "I", "U", "O"],
-      "answer": "A"
+      "consigne": "Quelle voyelle manque dans « _ N A N A S » ?",
+      "choix": [
+        {
+          "texte": "A"
+        },
+        {
+          "texte": "I"
+        },
+        {
+          "texte": "U"
+        },
+        {
+          "texte": "O"
+        }
+      ],
+      "reponse": 0
     },
     {
       "type": "qcm",
-      "prompt": "Quelle voyelle manque dans « _ C O L E » ?",
-      "audioText": "Quelle voyelle manque au début du mot École ?",
-      "options": ["É", "O", "U", "A"],
-      "answer": "É"
+      "consigne": "Quelle voyelle manque dans « _ C O L E » ?",
+      "choix": [
+        {
+          "texte": "É"
+        },
+        {
+          "texte": "O"
+        },
+        {
+          "texte": "U"
+        },
+        {
+          "texte": "A"
+        }
+      ],
+      "reponse": 0
     }
   ]
 }
