@@ -1,307 +1,316 @@
-import { pageEnter, launchConfetti, animateMascot } from '../core/motion.js';
+import { t } from "../core/i18n/index.js";
+import { creerElement, entierBorne } from "../core/security.js";
+import { jouer, jouerSon, arreter as arreterAudio } from "../core/audio.js";
+import { rejouer, secouer, particulesDepuis } from "../core/motion.js";
+import { calculerEtoiles, calculerXp } from "./rewards.js";
 
-const EXERCISE_MODULES = {
-  qcm: () => import('./exercises/qcm.js'),
-  glisser: () => import('./exercises/glisser.js'),
-  trace: () => import('./exercises/trace.js'),
-  mot: () => import('./exercises/mot.js'),
-  memoire: () => import('./exercises/memoire.js'),
-  ecoute: () => import('./exercises/ecoute.js'),
-  compter: () => import('./exercises/compter.js'),
-  ballons: () => import('./exercises/ballons.js'),
-  droite: () => import('./exercises/droite.js'),
-  monnaie: () => import('./exercises/monnaie.js')
-};
+const MODULES = Object.freeze({
+  qcm: () => import("./exercises/qcm.js"),
+  glisser: () => import("./exercises/glisser.js"),
+  trace: () => import("./exercises/trace.js"),
+  mot: () => import("./exercises/mot.js"),
+  memoire: () => import("./exercises/memoire.js"),
+  ecoute: () => import("./exercises/ecoute.js"),
+  compter: () => import("./exercises/compter.js"),
+  ballons: () => import("./exercises/ballons.js"),
+  droite: () => import("./exercises/droite.js"),
+  monnaie: () => import("./exercises/monnaie.js")
+});
 
-function sanitizeType(type) {
-  const clean = String(type || '').trim().toLowerCase();
-  return Object.prototype.hasOwnProperty.call(EXERCISE_MODULES, clean) ? clean : null;
+const VIES_MAX = 3;
+const IMAGE_MOTIF = /^[a-z0-9_-]{1,40}$/;
+const DOSSIER_IMAGES = "assets/images/exercices/";
+const SONS = Object.freeze({ juste: "juste", faux: "faux", fin: "fin" });
+
+function typeValide(type) {
+  return typeof type === "string" && Object.prototype.hasOwnProperty.call(MODULES, type);
 }
 
-function computeStars(mistakes, total) {
-  if (total <= 0) return 1;
-  const ratio = mistakes / total;
-  if (mistakes === 0 || ratio <= 0.15) return 3;
-  if (ratio <= 0.45) return 2;
-  return 1;
+function choisir(prefixe, nombre) {
+  const rang = 1 + Math.floor(Math.random() * nombre);
+  return t(prefixe + "." + rang);
 }
 
-export class GameEngine {
-  constructor(options = {}) {
-    this.container = options.container || options.conteneur || null;
-    this.mascotEl = options.mascotEl || options.mascotte || null;
-    this.progressEl = options.progressEl || options.progression || null;
-    this.livesEl = options.livesEl || options.vies || null;
-    this.speak = typeof options.speak === 'function'
-      ? options.speak
-      : (typeof options.parler === 'function' ? options.parler : null);
-    this.playSound = typeof options.playSound === 'function'
-      ? options.playSound
-      : (typeof options.jouerSon === 'function' ? options.jouerSon : null);
-    this.onLevelComplete = typeof options.onLevelComplete === 'function'
-      ? options.onLevelComplete
-      : (typeof options.onTermine === 'function' ? options.onTermine : null);
-    this.onExit = typeof options.onExit === 'function'
-      ? options.onExit
-      : (typeof options.onQuitter === 'function' ? options.onQuitter : null);
+export function creerPartie(options) {
+  const opts = options && typeof options === "object" ? options : {};
+  const donnees = opts.donnees;
+  const el = opts.elements;
+  const onHumeur = typeof opts.onHumeur === "function" ? opts.onHumeur : function () {};
+  const onFin = typeof opts.onFin === "function" ? opts.onFin : function () {};
+  if (!donnees || !Array.isArray(donnees.exercices) || !el) {
+    throw new Error("partie");
+  }
+  const exercices = donnees.exercices;
+  const total = exercices.length;
 
-    this.level = null;
-    this.exercises = [];
-    this.currentIndex = 0;
-    this.mistakes = 0;
-    this.softLives = 5;
-    this.cleanupExercise = null;
-    this.destroyed = false;
+  let file = exercices.map(function (_, rang) {
+    return rang;
+  });
+  let position = 0;
+  let vies = VIES_MAX;
+  let bonnes = 0;
+  let reprises = 0;
+  let termines = 0;
+  const rates = new Set();
+  const reprogrammes = new Set();
+  let etat = "inactif";
+  let pret = false;
+  let instance = null;
+  let exerciceCourant = null;
+  let jeton = 0;
+  let minuterie = null;
+  let detruit = false;
+
+  function majVies() {
+    el.vies.replaceChildren();
+    for (let i = 0; i < VIES_MAX; i += 1) {
+      el.vies.appendChild(creerElement("span", { classe: i < vies ? "vie" : "vie est-perdue" }));
+    }
+    el.vies.setAttribute("aria-label", t("app.vies") + " : " + vies);
   }
 
-  async start(levelData) {
-    const data = levelData || this.level;
-    const list = data && Array.isArray(data.exercises)
-      ? data.exercises
-      : (data && Array.isArray(data.exercices) ? data.exercices : []);
-
-    if (!this.container || !data || !list.length) {
-      throw new Error('Niveau invalide ou vide');
-    }
-
-    this.destroyed = false;
-    this.level = data;
-    this.exercises = list.slice(0, 20);
-    this.currentIndex = 0;
-    this.mistakes = 0;
-    this.softLives = Number.isInteger(data.lives) && data.lives > 0 ? data.lives : 5;
-
-    this.updateHud();
-    await this.renderCurrent();
+  function majProgres() {
+    const part = total > 0 ? Math.min(1, termines / total) : 0;
+    el.barre.style.setProperty("--p", String(Math.round(part * 1000) / 1000));
+    el.progres.setAttribute("aria-valuenow", String(Math.round(part * 100)));
   }
 
-  updateHud() {
-    const total = this.exercises.length || 1;
-    const current = Math.min(this.currentIndex + 1, total);
-
-    if (this.progressEl) {
-      const pct = Math.round((this.currentIndex / total) * 100);
-      this.progressEl.style.width = `${pct}%`;
-      this.progressEl.setAttribute('aria-valuenow', String(current));
-      this.progressEl.setAttribute('aria-valuemax', String(total));
-    }
-
-    if (this.livesEl) {
-      this.livesEl.textContent = '❤️'.repeat(Math.max(1, this.softLives));
-    }
+  function definirPret(valeur) {
+    pret = valeur === true;
+    el.btnValider.disabled = !pret;
+    el.btnValider.setAttribute("aria-disabled", pret ? "false" : "true");
   }
 
-  async renderCurrent() {
-    if (this.destroyed || !this.container) return;
-
-    if (typeof this.cleanupExercise === 'function') {
-      this.cleanupExercise();
-      this.cleanupExercise = null;
-    }
-
-    if (this.currentIndex >= this.exercises.length) {
-      this.finishLevel();
-      return;
-    }
-
-    this.updateHud();
-
-    const exercise = this.exercises[this.currentIndex];
-    const type = sanitizeType(exercise && exercise.type);
-    if (!type) {
-      this.currentIndex += 1;
-      await this.renderCurrent();
-      return;
-    }
-
-    this.container.replaceChildren();
-
-    const stage = document.createElement('div');
-    stage.className = 'engine-stage';
-    this.container.appendChild(stage);
-
-    const mod = await EXERCISE_MODULES[type]();
-    if (this.destroyed) return;
-
-    const renderFn = mod.render
-      || (mod.default && mod.default.render)
-      || mod.mount
-      || (mod.default && mod.default.mount)
-      || mod.monter
-      || (mod.default && mod.default.monter);
-
-    if (typeof renderFn !== 'function') {
-      this.currentIndex += 1;
-      await this.renderCurrent();
-      return;
-    }
-
-    if (this.mascotEl) {
-      animateMascot(this.mascotEl, 'idle');
-    }
-
-    const cleanup = renderFn(stage, exercise, {
-      speak: this.speak,
-      parler: this.speak,
-      playSound: this.playSound,
-      jouerSon: this.playSound,
-      level: this.level,
-      niveau: this.level,
-      index: this.currentIndex,
-      total: this.exercises.length,
-      onSuccess: () => this.handleSuccess(),
-      onReussite: () => this.handleSuccess(),
-      onMistake: () => this.handleMistake(),
-      onErreur: () => this.handleMistake()
-    });
-
-    this.cleanupExercise = typeof cleanup === 'function' ? cleanup : null;
-    pageEnter(stage);
-  }
-
-  handleSuccess() {
-    if (this.destroyed) return;
-
-    if (this.mascotEl) {
-      animateMascot(this.mascotEl, 'happy');
-    }
-    if (typeof this.playSound === 'function') {
-      this.playSound('success');
-    }
-    launchConfetti(document.body, 18);
-
-    this.currentIndex += 1;
-    window.setTimeout(() => {
-      if (!this.destroyed) {
-        this.renderCurrent();
+  function nettoyerInstance() {
+    if (instance && typeof instance.detruire === "function") {
+      try {
+        instance.detruire();
+      } catch (erreur) {
+        void erreur;
       }
-    }, 480);
+    }
+    instance = null;
   }
 
-  handleMistake() {
-    if (this.destroyed) return;
-    this.mistakes += 1;
-    if (this.softLives > 1) {
-      this.softLives -= 1;
-    }
-    this.updateHud();
-
-    if (this.mascotEl) {
-      animateMascot(this.mascotEl, 'encourage');
-    }
+  function cheminImage(nom) {
+    return typeof nom === "string" && IMAGE_MOTIF.test(nom) ? DOSSIER_IMAGES + nom + ".svg" : null;
   }
 
-  finishLevel() {
-    if (this.destroyed || !this.container) return;
+  function lire(son, texte, bouton) {
+    const nom = typeof son === "string" ? son : "";
+    const lu = typeof texte === "string" ? texte : "";
+    jouer(nom, bouton instanceof Element ? bouton : null, lu);
+  }
 
-    if (this.progressEl) {
-      this.progressEl.style.width = '100%';
+  function cacherFeedback() {
+    el.feedback.classList.remove("est-visible");
+    el.feedback.classList.remove("est-faux");
+    el.feedback.setAttribute("aria-hidden", "true");
+  }
+
+  function montrerFeedback(juste, detail) {
+    el.feedback.classList.toggle("est-faux", !juste);
+    el.feedbackTitre.textContent = juste ? choisir("engine.juste", 4) : choisir("engine.faux", 3);
+    el.feedbackDetail.textContent = detail;
+    el.feedbackDetail.hidden = detail.length === 0;
+    el.feedback.removeAttribute("aria-hidden");
+    el.feedback.getBoundingClientRect();
+    el.feedback.classList.add("est-visible");
+    el.pied.hidden = true;
+    window.setTimeout(function () {
+      if (!detruit && etat === "feedback") {
+        el.btnContinuer.focus({ preventScroll: true });
+      }
+    }, 60);
+  }
+
+  function resoudre(juste) {
+    if (etat !== "attente" || detruit) {
+      return;
     }
-
-    const total = this.exercises.length;
-    const stars = computeStars(this.mistakes, total);
-    const xpEarned = stars * 25 + (this.level && (this.level.isBoss || this.level.boss) ? 50 : 0);
-
-    if (this.mascotEl) {
-      animateMascot(this.mascotEl, 'happy');
+    etat = "feedback";
+    const index = file[position];
+    const exercice = exercices[index];
+    const dejaRate = rates.has(index);
+    if (instance && typeof instance.figer === "function") {
+      try {
+        instance.figer(juste);
+      } catch (erreur) {
+        void erreur;
+      }
     }
-    if (typeof this.playSound === 'function') {
-      this.playSound('level_complete');
+    let detail = "";
+    if (juste) {
+      if (dejaRate) {
+        reprises += 1;
+      } else {
+        bonnes += 1;
+      }
+      termines += 1;
+      jouerSon(SONS.juste);
+      onHumeur("content");
+      particulesDepuis(el.zone, 14);
+    } else {
+      vies -= 1;
+      jouerSon(SONS.faux);
+      onHumeur("triste");
+      secouer(el.zone);
+      if (!dejaRate) {
+        rates.add(index);
+        if (!reprogrammes.has(index)) {
+          reprogrammes.add(index);
+          file.push(index);
+        }
+        detail = typeof exercice.explication === "string" && exercice.explication ? exercice.explication : t("engine.faux.detail");
+      } else {
+        termines += 1;
+        detail = t("engine.faux.reprise");
+      }
+      if (vies <= 0) {
+        vies = VIES_MAX;
+        detail = detail ? detail + " " + t("engine.vies.reset") : t("engine.vies.reset");
+      }
+      majVies();
     }
-    launchConfetti(document.body, 40);
+    majProgres();
+    montrerFeedback(juste, detail);
+  }
 
-    this.container.replaceChildren();
-
-    const summary = document.createElement('div');
-    summary.className = 'level-complete-card';
-
-    const title = document.createElement('h2');
-    title.className = 'level-complete-title';
-    title.textContent = this.level && (this.level.isBoss || this.level.boss)
-      ? 'Bravo ! Boss réussi !'
-      : 'Niveau terminé !';
-
-    const starsEl = document.createElement('div');
-    starsEl.className = 'level-complete-stars';
-    starsEl.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
-
-    const xpEl = document.createElement('p');
-    xpEl.className = 'level-complete-xp';
-    xpEl.textContent = `+${xpEarned} XP`;
-
-    const actions = document.createElement('div');
-    actions.className = 'level-complete-actions';
-
-    const replayBtn = document.createElement('button');
-    replayBtn.type = 'button';
-    replayBtn.className = 'btn-white touch-target';
-    replayBtn.textContent = 'Rejouer';
-    replayBtn.addEventListener('click', () => {
-      this.start(this.level);
+  async function afficher() {
+    const monJeton = jeton + 1;
+    jeton = monJeton;
+    nettoyerInstance();
+    arreterAudio();
+    cacherFeedback();
+    etat = "chargement";
+    const index = file[position];
+    const exercice = exercices[index];
+    exerciceCourant = exercice;
+    el.zone.replaceChildren();
+    el.consigne.textContent = typeof exercice.consigne === "string" ? exercice.consigne : "";
+    el.btnConsigneAudio.setAttribute("aria-pressed", "false");
+    el.btnConsigneAudio.classList.remove("est-en-lecture");
+    definirPret(false);
+    el.pied.hidden = true;
+    let module;
+    try {
+      module = await MODULES[exercice.type]();
+    } catch (erreur) {
+      if (!detruit && monJeton === jeton) {
+        detruit = true;
+        onFin(null);
+      }
+      return;
+    }
+    if (detruit || monJeton !== jeton) {
+      return;
+    }
+    const contexte = Object.freeze({
+      donnees: exercice,
+      zone: el.zone,
+      t: t,
+      creerElement: creerElement,
+      entierBorne: entierBorne,
+      cheminImage: cheminImage,
+      lire: lire,
+      jouerSon: jouerSon,
+      signalerPret: function (valeur) {
+        if (monJeton === jeton && etat === "attente") {
+          definirPret(valeur);
+        }
+      },
+      terminer: function (juste) {
+        if (monJeton === jeton) {
+          resoudre(juste === true);
+        }
+      }
     });
-
-    const continueBtn = document.createElement('button');
-    continueBtn.type = 'button';
-    continueBtn.className = 'btn-white touch-target';
-    continueBtn.textContent = 'Continuer';
-    continueBtn.addEventListener('click', () => {
-      if (this.onExit) this.onExit({ stars, xpEarned });
-    });
-
-    actions.appendChild(replayBtn);
-    actions.appendChild(continueBtn);
-
-    summary.appendChild(title);
-    summary.appendChild(starsEl);
-    summary.appendChild(xpEl);
-    summary.appendChild(actions);
-
-    this.container.appendChild(summary);
-    pageEnter(summary);
-
-    if (this.onLevelComplete) {
-      this.onLevelComplete({
-        levelId: this.level && this.level.id ? String(this.level.id) : '',
-        block: this.level && (this.level.block || this.level.bloc) ? String(this.level.block || this.level.bloc) : '',
-        stars,
-        etoiles: stars,
-        xpEarned,
-        xp: xpEarned,
-        mistakes: this.mistakes,
-        erreurs: this.mistakes
+    etat = "attente";
+    try {
+      instance = module.creer(contexte);
+    } catch (erreur) {
+      instance = null;
+      detruit = true;
+      onFin(null);
+      return;
+    }
+    if (!instance) {
+      detruit = true;
+      onFin(null);
+      return;
+    }
+    rejouer(el.zone, "vue-entree");
+    if (typeof instance.monter === "function") {
+      window.requestAnimationFrame(function () {
+        if (!detruit && monJeton === jeton && instance && typeof instance.monter === "function") {
+          instance.monter();
+        }
       });
     }
-  }
-
-  destroy() {
-    this.destroyed = true;
-    if (typeof this.cleanupExercise === 'function') {
-      this.cleanupExercise();
-      this.cleanupExercise = null;
+    if (instance.auto === true) {
+      el.pied.hidden = true;
+    } else {
+      el.pied.hidden = false;
     }
+    onHumeur("repos");
   }
 
-  detruire() {
-    this.destroy();
+  function terminerNiveau() {
+    detruit = true;
+    nettoyerInstance();
+    arreterAudio();
+    cacherFeedback();
+    const etoiles = calculerEtoiles(bonnes, total);
+    const xp = calculerXp({ bonnes: bonnes, reprises: reprises, etoiles: etoiles });
+    jouerSon(SONS.fin);
+    onFin({ etoiles: etoiles, xp: xp, bonnes: bonnes, total: total });
   }
-}
 
-export function createGameEngine(options) {
-  return new GameEngine(options);
-}
-
-export function creerPartie(options = {}, maybeLevel = null, maybeCallbacks = {}) {
-  if (options instanceof HTMLElement) {
-    const engine = new GameEngine({ container: options, ...maybeCallbacks });
-    if (maybeLevel) {
-      engine.start(maybeLevel);
+  return {
+    demarrer: function () {
+      majVies();
+      majProgres();
+      afficher();
+    },
+    valider: function () {
+      if (etat !== "attente" || !pret || !instance || typeof instance.verifier !== "function") {
+        return;
+      }
+      let juste = false;
+      try {
+        juste = instance.verifier() === true;
+      } catch (erreur) {
+        juste = false;
+      }
+      resoudre(juste);
+    },
+    continuer: function () {
+      if (etat !== "feedback" || detruit) {
+        return;
+      }
+      position += 1;
+      if (position >= file.length) {
+        terminerNiveau();
+        return;
+      }
+      afficher();
+    },
+    ecouterConsigne: function () {
+      if (!exerciceCourant) {
+        return;
+      }
+      const nom = typeof exerciceCourant.audio === "string" ? exerciceCourant.audio : "";
+      const texte = typeof exerciceCourant.consigne === "string" ? exerciceCourant.consigne : "";
+      jouer(nom, el.btnConsigneAudio, texte);
+    },
+    arreter: function () {
+      detruit = true;
+      jeton += 1;
+      window.clearTimeout(minuterie);
+      nettoyerInstance();
+      arreterAudio();
+      cacherFeedback();
+      el.pied.hidden = true;
     }
-    return engine;
-  }
-  const engine = new GameEngine(options);
-  const initialLevel = options.niveau || options.level || maybeLevel;
-  if (initialLevel) {
-    engine.start(initialLevel);
-  }
-  return engine;
+  };
 }
