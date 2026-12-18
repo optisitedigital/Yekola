@@ -1,11 +1,14 @@
-const CACHE_NAME = 'yekola-shell-v1';
-const DATA_CACHE_NAME = 'yekola-data-v1';
+const CACHE_NAME = 'yekola-shell-v2';
+const DATA_CACHE_NAME = 'yekola-data-v2';
 
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/app.html',
   '/manifest.webmanifest',
+  '/assets/fonts/fredoka-latin-wght-normal.woff2',
+  '/assets/images/logo.png',
+  '/assets/images/mokili-na-poche.png',
   '/css/base.css',
   '/css/landing.css',
   '/css/auth.css',
