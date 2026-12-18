@@ -197,6 +197,8 @@ const fr = {
   "compter.groupe": "Les objets à compter",
   "compter.reponses": "Combien y en a-t-il ?",
 
+  "ballons.groupe": "Les ballons",
+  "memoire.carte": "Carte {n}",
   "droite.groupe": "La droite des nombres",
   "droite.repere": "Nombre {n}",
   "droite.trou": "Nombre manquant",
