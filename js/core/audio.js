@@ -105,16 +105,17 @@ function terminer(monJeton) {
   nettoyer();
 }
 
-function parlerRepli(nom, monJeton) {
+function parlerRepli(nom, monJeton, texteLibre) {
   if (monJeton !== jeton) {
     return;
   }
   const cles = Object.prototype.hasOwnProperty.call(TEXTES_REPLI, nom) ? TEXTES_REPLI[nom] : null;
-  if (!cles || langueCourante() !== "fr" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+  const libre = typeof texteLibre === "string" ? texteLibre.slice(0, 300) : "";
+  if ((!cles && !libre) || langueCourante() !== "fr" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
     terminer(monJeton);
     return;
   }
-  const texte = cles.map(function (cle) {
+  const texte = libre || cles.map(function (cle) {
     return t(cle);
   }).filter(Boolean).join(". ");
   if (!texte) {
@@ -139,9 +140,10 @@ function parlerRepli(nom, monJeton) {
   }
 }
 
-export function jouer(nom, bouton) {
+export function jouer(nom, bouton, texteLibre) {
   const chemin = cheminAudio(nom);
-  if (!chemin) {
+  const libre = typeof texteLibre === "string" && texteLibre.length > 0 ? texteLibre : "";
+  if (!chemin && !libre) {
     return false;
   }
   if (bouton && bouton === boutonActif) {
@@ -154,20 +156,24 @@ export function jouer(nom, bouton) {
     boutonActif = bouton;
     marquerBouton(bouton, true);
   }
+  if (!chemin) {
+    parlerRepli(nom, monJeton, libre);
+    return true;
+  }
   const audio = new Audio();
   audio.preload = "auto";
   audio.onended = function () {
     terminer(monJeton);
   };
   audio.onerror = function () {
-    parlerRepli(nom, monJeton);
+    parlerRepli(nom, monJeton, libre);
   };
   lecteur = audio;
   audio.src = chemin;
   const promesse = audio.play();
   if (promesse && typeof promesse.catch === "function") {
     promesse.catch(function () {
-      parlerRepli(nom, monJeton);
+      parlerRepli(nom, monJeton, libre);
     });
   }
   return true;
