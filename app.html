@@ -1,204 +1,292 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="garde-attente">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Yekola | Mon espace de jeu</title>
-  <meta name="description" content="Yekola, pour les jeunes, avec les jeunes. Apprendre à lire, écrire et calculer en jouant.">
-  <meta name="theme-color" content="#2BCC63">
-  <meta name="color-scheme" content="light">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="application-name" content="Yekola">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Yekola">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" href="assets/images/logo.png">
-  <link rel="apple-touch-icon" href="assets/images/logo.png">
-  <link rel="preload" href="assets/images/logo.png" as="image" fetchpriority="high">
-
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/game.css">
-
-  <script src="js/core/boot.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yekola | Mon espace de jeu</title>
+<meta name="description" content="Yekola, pour les jeunes, avec les jeunes. Apprendre à lire, écrire et calculer en jouant.">
+<meta name="theme-color" content="#25D56E">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta name="application-name" content="Yekola">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yekola">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/images/logo.png">
+<link rel="apple-touch-icon" href="assets/images/logo.png">
+<link rel="preload" href="assets/fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/game.css">
+<script src="js/core/boot.js"></script>
 </head>
-<body class="page-jeu">
-  <svg class="sprite" width="0" height="0" aria-hidden="true">
-    <defs>
-      <symbol id="i-retour" viewBox="0 0 24 24">
-        <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-audio" viewBox="0 0 24 24">
-        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
-        <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
-      </symbol>
-      <symbol id="i-muet" viewBox="0 0 24 24">
-        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
-        <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
-      </symbol>
-      <symbol id="i-etoile" viewBox="0 0 24 24">
-        <path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6L3.2 9.4l6.1-.9L12 3z" fill="currentColor"></path>
-      </symbol>
-      <symbol id="i-sortir" viewBox="0 0 24 24">
-        <path d="M15 17l5-5-5-5M20 12H9M11 4H5v16h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-telecharger" viewBox="0 0 24 24">
-        <path d="M12 4v11M7 10l5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-lire" viewBox="0 0 24 24">
-        <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 0 4 22V6.5zM20 6.5A2.5 2.5 0 0 0 17.5 4H12v16h5.5A2.5 2.5 0 0 1 20 22V6.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-ecrire" viewBox="0 0 24 24">
-        <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="i-calculer" viewBox="0 0 24 24">
-        <rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"></rect>
-        <path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
-      </symbol>
-      <symbol id="i-flamme" viewBox="0 0 24 24">
-        <path d="M12 3c2 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2.5 1.3-4.6 3-6.2-.1 1.6.7 2.5 1.6 2.8C11.1 7.3 11.4 5 12 3z" fill="currentColor"></path>
-      </symbol>
-      <symbol id="i-profil" viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
-        <path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
-      </symbol>
-    </defs>
-  </svg>
+<body class="app">
 
-  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Chargement de ton espace Yekola">
-    <div class="loader-logo" data-loader-logo>
-      <img src="assets/images/logo.png" alt="Logo Yekola" width="112" height="112">
-    </div>
-    <div class="loader-barre" aria-hidden="true"></div>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+  <symbol id="i-sortir" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h12"/></symbol>
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></symbol>
+  <symbol id="i-flamme" viewBox="0 0 24 24"><path d="M12 2.5c.6 3.2 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.2 2.6-5.6.2 1.5.9 2.3 1.8 2.6C10.7 7.4 11.2 4.6 12 2.5z"/></symbol>
+  <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z"/></symbol>
+  <symbol id="i-couronne" viewBox="0 0 24 24"><path d="M3.5 18.5l-1.5-10 5.5 4.5L12 5l4.5 8 5.5-4.5-1.5 10z"/></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-lire" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 9 4.5 12 6.5c3-2 6.5-2 9-1v13c-2.5-1-6-1-9 1-3-2-6.5-2-9-1z"/><path d="M12 6.5v13"/></symbol>
+  <symbol id="i-ecrire" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/></symbol>
+  <symbol id="i-jouer" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-calculer" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="barre" id="barre">
+  <button class="btn btn-icone" id="btn-retour" type="button" data-action="retour" aria-label="Retour" data-i18n-label="app.retour" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-retour"/></svg>
+  </button>
+  <div class="barre-stats" role="group" aria-label="Mes points" data-i18n-label="app.stats">
+    <span class="stat" title="Points d'expérience" data-i18n-label="app.stat.xp">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg>
+      <span class="stat-valeur" id="stat-xp">0</span>
+    </span>
+    <span class="stat" title="Jours de suite" data-i18n-label="app.stat.serie">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flamme"/></svg>
+      <span class="stat-valeur" id="stat-serie">0</span>
+    </span>
+    <span class="stat" title="Étoiles gagnées" data-i18n-label="app.stat.etoiles">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-etoile"/></svg>
+      <span class="stat-valeur" id="stat-etoiles">0</span>
+    </span>
   </div>
+  <div class="barre-droite">
+    <button class="btn btn-icone" id="btn-son" type="button" data-action="basculer-son" aria-pressed="false" aria-label="Couper ou remettre les sons" data-i18n-label="app.son">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+    </button>
+    <button class="btn btn-icone" id="btn-profil" type="button" data-action="ouvrir-profil" aria-label="Mon profil" data-i18n-label="app.profil">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-profil"/></svg>
+    </button>
+  </div>
+</header>
 
-  <noscript>
-    <p class="noscript-message">Active JavaScript pour jouer à Yekola.</p>
-  </noscript>
+<main class="vues" id="contenu" tabindex="-1">
 
-  <header class="hud" id="hud">
-    <div class="hud-interieur conteneur">
-      <a class="hud-marque" href="#accueil" aria-label="Yekola">
-        <img src="assets/images/logo.png" alt="Logo Yekola" width="44" height="44">
-        <span class="hud-pseudo" id="hud-pseudo">Joueur</span>
-      </a>
-
-      <div class="hud-stats" aria-label="Statistiques">
-        <span class="hud-pill" title="Étoiles">
-          <svg width="20" height="20" aria-hidden="true"><use href="#i-etoile"></use></svg>
-          <strong id="hud-etoiles">0</strong>
-        </span>
-        <span class="hud-pill" title="XP">
-          <span>XP</span>
-          <strong id="hud-xp">0</strong>
-        </span>
-        <span class="hud-pill" title="Série quotidienne">
-          <svg width="20" height="20" aria-hidden="true"><use href="#i-flamme"></use></svg>
-          <strong id="hud-serie">0</strong>
-        </span>
-      </div>
-
-      <div class="hud-actions">
-        <button id="btn-son" class="btn-icone" type="button" aria-label="Couper ou activer le son" aria-pressed="false">
-          <svg width="24" height="24" aria-hidden="true"><use href="#i-audio"></use></svg>
-        </button>
-        <button id="btn-profil" class="btn-icone" type="button" aria-label="Mon profil">
-          <svg width="24" height="24" aria-hidden="true"><use href="#i-profil"></use></svg>
-        </button>
-        <button id="btn-sortir" class="btn-icone" type="button" aria-label="Se déconnecter">
-          <svg width="24" height="24" aria-hidden="true"><use href="#i-sortir"></use></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <section class="bandeau-install conteneur" id="installer" aria-label="Installation de l'application">
-    <div class="bandeau-install-actions">
-      <button id="btn-installer" class="btn btn-grand btn-plein" type="button" hidden>
-        <svg width="22" height="22" aria-hidden="true"><use href="#i-telecharger"></use></svg>
-        <span>Installer Yekola</span>
-      </button>
-    </div>
-    <p id="aide-ios" class="aide-install" hidden>Sur iPhone ou iPad : touche <strong>Partager</strong> puis <strong>Sur l'écran d'accueil</strong>.</p>
-    <p id="aide-manuelle" class="aide-install" hidden>Ouvre le menu du navigateur puis choisis <strong>Installer l'application</strong>.</p>
-    <p id="aide-installe" class="aide-install" hidden></p>
-  </section>
-
-  <main id="contenu" class="app-contenu conteneur">
-    <section id="vue-accueil" class="vue vue-active" aria-labelledby="titre-blocs-app">
-      <div class="vue-tete">
-        <h1 id="titre-blocs-app" class="titre-l">Choisis ton aventure</h1>
-      </div>
-
-      <div class="grille-blocs" id="grille-blocs">
-        <button class="carte-bloc carte-lire" type="button" data-bloc="lire">
-          <svg width="40" height="40" aria-hidden="true"><use href="#i-lire"></use></svg>
-          <span class="carte-bloc-titre">Lire</span>
-          <span class="carte-bloc-meta" id="prog-lire">0 / 10</span>
-        </button>
-
-        <button class="carte-bloc carte-ecrire" type="button" data-bloc="ecrire">
-          <svg width="40" height="40" aria-hidden="true"><use href="#i-ecrire"></use></svg>
-          <span class="carte-bloc-titre">Écrire</span>
-          <span class="carte-bloc-meta" id="prog-ecrire">0 / 8</span>
-        </button>
-
-        <button class="carte-bloc carte-calculer" type="button" data-bloc="calculer">
-          <svg width="40" height="40" aria-hidden="true"><use href="#i-calculer"></use></svg>
-          <span class="carte-bloc-titre">Calculer</span>
-          <span class="carte-bloc-meta" id="prog-calculer">0 / 10</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="vue-niveaux" class="vue" hidden aria-labelledby="titre-bloc-actif">
-      <div class="vue-tete">
-        <button id="btn-retour-blocs" class="btn-icone" type="button" aria-label="Retour aux blocs">
-          <svg width="26" height="26" aria-hidden="true"><use href="#i-retour"></use></svg>
-        </button>
-        <h2 id="titre-bloc-actif" class="titre-l">Niveaux</h2>
-      </div>
-      <div class="grille-niveaux" id="grille-niveaux"></div>
-    </section>
-
-    <section id="vue-jeu" class="vue" hidden aria-label="Zone de jeu">
-      <div class="jeu-barre">
-        <button id="btn-quitter-jeu" class="btn-icone" type="button" aria-label="Quitter le niveau">
-          <svg width="26" height="26" aria-hidden="true"><use href="#i-retour"></use></svg>
-        </button>
-        <div class="barre-progression" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="barre-progression-remplie" id="jeu-progression"></div>
-        </div>
-        <div class="jeu-vies" id="jeu-vies" aria-label="Vies"></div>
-      </div>
-
-      <div class="jeu-mascotte" id="jeu-mascotte" aria-hidden="true">
-        <svg viewBox="0 0 80 80" width="64" height="64">
-          <circle cx="40" cy="40" r="34" fill="#FFFFFF" stroke="#111111" stroke-width="5"></circle>
-          <circle cx="29" cy="34" r="5" fill="#111111"></circle>
-          <circle cx="51" cy="34" r="5" fill="#111111"></circle>
-          <path d="M26 48 Q40 60 54 48" fill="none" stroke="#FF0000" stroke-width="5" stroke-linecap="round"></path>
+  <section class="vue" data-vue="accueil" aria-label="Accueil">
+    <div class="accueil-haut">
+      <div class="mascotte-zone" role="img" aria-label="Ton ami Yekola" data-i18n-label="app.mascotte">
+        <svg id="mascotte" class="mascotte mascotte-repos" viewBox="0 0 120 130" focusable="false">
+          <ellipse cx="60" cy="122" rx="30" ry="5" fill="#000" opacity="0.14"/>
+          <path class="mascotte-bras" d="M96 70c10-4 16-14 14-24" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+          <path d="M24 70c-10-4-16-14-14-24" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+          <rect x="22" y="52" width="76" height="62" rx="26" fill="#FFFFFF" stroke="#000" stroke-width="6"/>
+          <circle cx="60" cy="40" r="32" fill="#FFFFFF" stroke="#000" stroke-width="6"/>
+          <path d="M44 14l16 22 16-22" fill="none" stroke="#FF0000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse class="mascotte-oeil" cx="48" cy="46" rx="4.5" ry="6" fill="#000"/>
+          <ellipse class="mascotte-oeil" cx="72" cy="46" rx="4.5" ry="6" fill="#000"/>
+          <path id="bouche-contente" d="M47 58q13 12 26 0" fill="none" stroke="#A80000" stroke-width="5" stroke-linecap="round"/>
+          <path id="bouche-neutre" d="M49 60h22" fill="none" stroke="#A80000" stroke-width="5" stroke-linecap="round" hidden/>
+          <path id="bouche-triste" d="M47 63q13-10 26 0" fill="none" stroke="#A80000" stroke-width="5" stroke-linecap="round" hidden/>
         </svg>
       </div>
-
-      <div class="jeu-zone" id="jeu-zone"></div>
-    </section>
-
-    <section id="vue-profil" class="vue" hidden aria-labelledby="titre-profil">
-      <div class="vue-tete">
-        <button id="btn-retour-profil" class="btn-icone" type="button" aria-label="Retour">
-          <svg width="26" height="26" aria-hidden="true"><use href="#i-retour"></use></svg>
-        </button>
-        <h2 id="titre-profil" class="titre-l">Mon profil</h2>
+      <div class="accueil-salut">
+        <p class="titre-m"><span data-i18n="app.bonjour">Bonjour</span> <span id="pseudo-affiche"></span></p>
+        <p class="texte-lisible" data-i18n="app.accueil.question">Que veux-tu faire aujourd'hui ?</p>
       </div>
-      <div class="carte-profil" id="contenu-profil"></div>
-    </section>
-  </main>
+    </div>
+    <div class="blocs-choix" role="group" aria-label="Les trois blocs" data-i18n-label="blocs.region">
+      <button class="choix-bloc tuile-entree" type="button" data-action="ouvrir-bloc" data-bloc="lire" style="--i:0">
+        <span class="choix-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-lire"/></svg></span>
+        <span class="choix-texte">
+          <span class="choix-titre" data-i18n="blocs.lire.titre">Lire</span>
+          <span class="choix-progres">
+            <span class="jauge" id="jauge-lire"><span class="jauge-barre progression-barre"></span></span>
+            <span class="choix-compte" id="compte-lire">0/10</span>
+          </span>
+        </span>
+      </button>
+      <button class="choix-bloc tuile-entree" type="button" data-action="ouvrir-bloc" data-bloc="ecrire" style="--i:1">
+        <span class="choix-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-ecrire"/></svg></span>
+        <span class="choix-texte">
+          <span class="choix-titre" data-i18n="blocs.ecrire.titre">Écrire</span>
+          <span class="choix-progres">
+            <span class="jauge" id="jauge-ecrire"><span class="jauge-barre progression-barre"></span></span>
+            <span class="choix-compte" id="compte-ecrire">0/8</span>
+          </span>
+        </span>
+      </button>
+      <button class="choix-bloc tuile-entree" type="button" data-action="ouvrir-bloc" data-bloc="calculer" style="--i:2">
+        <span class="choix-icone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-calculer"/></svg></span>
+        <span class="choix-texte">
+          <span class="choix-titre" data-i18n="blocs.calculer.titre">Calculer</span>
+          <span class="choix-progres">
+            <span class="jauge" id="jauge-calculer"><span class="jauge-barre progression-barre"></span></span>
+            <span class="choix-compte" id="compte-calculer">0/10</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </section>
 
-  <script type="module" src="js/pages/app.js"></script>
+  <section class="vue" data-vue="niveaux" aria-labelledby="titre-niveaux" hidden>
+    <div class="vue-titre">
+      <h2 class="titre-l" id="titre-niveaux"></h2>
+    </div>
+    <div class="grille-niveaux" id="grille-niveaux"></div>
+  </section>
+
+  <section class="exercice" data-vue="exercice" aria-label="Exercice" data-i18n-label="app.exercice" hidden>
+    <div class="exercice-haut">
+      <button class="btn btn-icone" type="button" data-action="quitter-exercice" aria-label="Quitter l'exercice" data-i18n-label="app.quitter">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fermer"/></svg>
+      </button>
+      <div class="exercice-progres" id="exercice-progres" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Avancement" data-i18n-label="app.avancement">
+        <div class="progression-barre" id="barre-exercice"></div>
+      </div>
+      <div class="vies" id="vies" role="img" aria-label="Vies"></div>
+    </div>
+    <div class="consigne">
+      <button class="btn btn-icone btn-audio" id="btn-consigne-audio" type="button" data-action="ecouter-consigne" aria-pressed="false" aria-label="Écouter la consigne" data-i18n-label="app.consigne.ecouter">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
+      </button>
+      <p class="consigne-texte" id="consigne" aria-live="polite"></p>
+    </div>
+    <div class="zone-exercice" id="zone-exercice"></div>
+    <div class="exercice-pied" id="exercice-pied" hidden>
+      <button class="btn btn-grand btn-plein" id="btn-valider" type="button" data-action="valider" disabled aria-disabled="true">
+        <span data-i18n="app.valider">Valider</span>
+      </button>
+    </div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite" aria-hidden="true">
+      <div class="feedback-texte">
+        <strong class="feedback-titre" id="feedback-titre"></strong>
+        <span class="feedback-detail" id="feedback-detail"></span>
+      </div>
+      <button class="btn btn-grand" id="btn-continuer" type="button" data-action="continuer">
+        <span data-i18n="app.continuer">Continuer</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="vue resultat" data-vue="resultat" aria-labelledby="titre-resultat" hidden>
+    <div class="resultat-etoiles" id="resultat-etoiles" aria-hidden="true">
+      <span class="etoile"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-etoile"/></svg></span>
+      <span class="etoile"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-etoile"/></svg></span>
+      <span class="etoile"><svg viewBox="0 0 24 24" focusable="false"><use href="#i-etoile"/></svg></span>
+    </div>
+    <h2 class="titre-l" id="titre-resultat"></h2>
+    <p class="texte-lisible" id="res-message"></p>
+    <div class="resultat-stats">
+      <div class="pile">
+        <span class="texte-petit" data-i18n="app.res.xp">Points gagnés</span>
+        <span class="stat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg><span class="stat-valeur" id="res-xp">0</span></span>
+      </div>
+      <div class="pile">
+        <span class="texte-petit" data-i18n="app.stat.serie">Jours de suite</span>
+        <span class="stat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flamme"/></svg><span class="stat-valeur" id="res-serie">0</span></span>
+      </div>
+    </div>
+    <p class="texte-lisible" id="res-badges" hidden></p>
+    <div class="resultat-actions">
+      <button class="btn btn-grand btn-plein" id="btn-suivant" type="button" data-action="niveau-suivant" hidden><span data-i18n="app.res.suivant">Niveau suivant</span></button>
+      <button class="btn btn-grand" type="button" data-action="rejouer"><span data-i18n="app.res.rejouer">Rejouer</span></button>
+      <button class="btn btn-grand" type="button" data-action="vers-niveaux"><span data-i18n="app.res.niveaux">Retour aux niveaux</span></button>
+    </div>
+  </section>
+
+  <section class="vue" data-vue="profil" aria-labelledby="titre-profil" hidden>
+    <div class="profil">
+      <div class="profil-tete">
+        <div class="avatar" id="avatar" data-couleur="blanc" data-accessoire="aucun" role="img" aria-label="Mon avatar" data-i18n-label="app.avatar">
+          <svg viewBox="0 0 96 96" focusable="false">
+            <circle cx="48" cy="50" r="30" fill="#FFFFFF" stroke="#000" stroke-width="5"/>
+            <ellipse cx="38" cy="48" rx="3.8" ry="5" fill="#000"/>
+            <ellipse cx="58" cy="48" rx="3.8" ry="5" fill="#000"/>
+            <path d="M38 61q10 9 20 0" fill="none" stroke="#A80000" stroke-width="4.5" stroke-linecap="round"/>
+            <g id="acc-lunettes" hidden>
+              <circle cx="38" cy="48" r="9" fill="none" stroke="#000" stroke-width="3.5"/>
+              <circle cx="58" cy="48" r="9" fill="none" stroke="#000" stroke-width="3.5"/>
+              <path d="M47 48h2" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <g id="acc-casquette" hidden>
+              <path d="M19 40c2-17 14-25 29-25s27 8 29 25z" fill="#FF0000" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M71 40h15" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="profil-nom">
+          <h2 class="titre-m" id="profil-pseudo"></h2>
+          <p class="texte-lisible" id="profil-resume"></p>
+        </div>
+      </div>
+      <h2 class="visually-hidden sr-only" id="titre-profil" data-i18n="app.profil.titre">Mon profil</h2>
+
+      <div class="profil-groupe">
+        <h3 class="titre-m" data-i18n="app.avatar.couleur">Couleur</h3>
+        <div class="choix-avatar" role="group" aria-label="Couleur" data-i18n-label="app.avatar.couleur">
+          <button class="btn" type="button" data-action="avatar" data-champ="couleur" data-valeur="blanc" aria-pressed="false"><span data-i18n="app.avatar.blanc">Blanc</span></button>
+          <button class="btn" type="button" data-action="avatar" data-champ="couleur" data-valeur="rouge" aria-pressed="false"><span data-i18n="app.avatar.rouge">Rouge</span></button>
+          <button class="btn" type="button" data-action="avatar" data-champ="couleur" data-valeur="vert" aria-pressed="false"><span data-i18n="app.avatar.vert">Vert</span></button>
+        </div>
+      </div>
+
+      <div class="profil-groupe">
+        <h3 class="titre-m" data-i18n="app.avatar.accessoire">Accessoire</h3>
+        <div class="choix-avatar" role="group" aria-label="Accessoire" data-i18n-label="app.avatar.accessoire">
+          <button class="btn" type="button" data-action="avatar" data-champ="accessoire" data-valeur="aucun" aria-pressed="false"><span data-i18n="app.avatar.aucun">Aucun</span></button>
+          <button class="btn" type="button" data-action="avatar" data-champ="accessoire" data-valeur="lunettes" aria-pressed="false"><span data-i18n="app.avatar.lunettes">Lunettes</span></button>
+          <button class="btn" type="button" data-action="avatar" data-champ="accessoire" data-valeur="casquette" aria-pressed="false"><span data-i18n="app.avatar.casquette">Casquette</span></button>
+        </div>
+      </div>
+
+      <div class="profil-groupe">
+        <h3 class="titre-m" data-i18n="app.badges.titre">Mes badges</h3>
+        <div class="grille-badges" id="grille-badges">
+          <div class="badge" data-badge="premier-pas"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-jouer"/></svg></span><span class="badge-nom" data-i18n="badge.premier-pas">Premier pas</span></div>
+          <div class="badge" data-badge="etoile-or"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-etoile"/></svg></span><span class="badge-nom" data-i18n="badge.etoile-or">3 étoiles</span></div>
+          <div class="badge" data-badge="serie-3"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flamme"/></svg></span><span class="badge-nom" data-i18n="badge.serie-3">3 jours de suite</span></div>
+          <div class="badge" data-badge="serie-7"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-flamme"/></svg></span><span class="badge-nom" data-i18n="badge.serie-7">7 jours de suite</span></div>
+          <div class="badge" data-badge="lecteur"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-lire"/></svg></span><span class="badge-nom" data-i18n="badge.lecteur">Grand lecteur</span></div>
+          <div class="badge" data-badge="ecrivain"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ecrire"/></svg></span><span class="badge-nom" data-i18n="badge.ecrivain">Grand écrivain</span></div>
+          <div class="badge" data-badge="calculateur"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-calculer"/></svg></span><span class="badge-nom" data-i18n="badge.calculateur">Grand calculateur</span></div>
+          <div class="badge" data-badge="boss"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-couronne"/></svg></span><span class="badge-nom" data-i18n="badge.boss">Roi du défi</span></div>
+          <div class="badge" data-badge="xp-100"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg></span><span class="badge-nom" data-i18n="badge.xp-100">100 points</span></div>
+          <div class="badge" data-badge="xp-500"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg></span><span class="badge-nom" data-i18n="badge.xp-500">500 points</span></div>
+          <div class="badge" data-badge="xp-1000"><span class="badge-icone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eclair"/></svg></span><span class="badge-nom" data-i18n="badge.xp-1000">1000 points</span></div>
+        </div>
+      </div>
+
+      <button class="btn btn-grand" type="button" data-action="demander-sortie">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-sortir"/></svg>
+        <span data-i18n="app.sortie.bouton">Se déconnecter</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<p class="hors-ligne" id="hors-ligne" role="status" hidden data-i18n="app.horsligne">Hors connexion</p>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-texte"></span></div>
+
+<dialog class="dialogue-jeu" id="dialogue-sortie" aria-labelledby="titre-dialogue-sortie">
+  <div class="pile">
+    <h2 class="titre-m" id="titre-dialogue-sortie" data-i18n="app.sortie.titre">Veux-tu sortir ?</h2>
+    <p class="texte-lisible" data-i18n="app.sortie.texte">Ta progression est gardée. Tu pourras revenir quand tu veux.</p>
+    <button class="btn btn-grand btn-plein" type="button" data-action="confirmer-sortie"><span data-i18n="app.sortie.oui">Oui, sortir</span></button>
+    <button class="btn btn-grand" type="button" data-action="annuler-dialogue"><span data-i18n="app.sortie.non">Non, je reste</span></button>
+  </div>
+</dialog>
+
+<dialog class="dialogue-jeu" id="dialogue-quitter" aria-labelledby="titre-dialogue-quitter">
+  <div class="pile">
+    <h2 class="titre-m" id="titre-dialogue-quitter" data-i18n="app.quitter.titre">Arrêter ce niveau ?</h2>
+    <p class="texte-lisible" data-i18n="app.quitter.texte">Si tu pars maintenant, tu perds les étoiles de cette partie.</p>
+    <button class="btn btn-grand btn-plein" type="button" data-action="annuler-dialogue"><span data-i18n="app.quitter.non">Continuer à jouer</span></button>
+    <button class="btn btn-grand" type="button" data-action="confirmer-quitter"><span data-i18n="app.quitter.oui">Arrêter</span></button>
+  </div>
+</dialog>
+
+<script type="module" src="js/pages/app.js"></script>
 </body>
 </html>
