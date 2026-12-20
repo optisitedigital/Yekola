@@ -2,10 +2,8 @@
   "titre": "Sons et lettres",
   "exercices": [
     {
-      "type": "ecoute",
-      "consigne": "Écoute le son et touche la bonne lettre",
-      "son": "lir-n03-e01",
-      "texte": "Le son mmm, comme maman.",
+      "type": "qcm",
+      "consigne": "Quelle lettre commence le mot « maman » ?",
       "choix": [
         {
           "texte": "M"
@@ -23,10 +21,8 @@
       "reponse": 0
     },
     {
-      "type": "ecoute",
-      "consigne": "Écoute le son et touche la bonne lettre",
-      "son": "lir-n03-e02",
-      "texte": "Le son sss, comme sac.",
+      "type": "qcm",
+      "consigne": "Quelle lettre commence le mot « sac » ?",
       "choix": [
         {
           "texte": "T"
@@ -78,10 +74,8 @@
       ]
     },
     {
-      "type": "ecoute",
-      "consigne": "Écoute le son et touche la bonne lettre",
-      "son": "lir-n03-e05",
-      "texte": "Le son rrr, comme riz.",
+      "type": "qcm",
+      "consigne": "Quelle lettre commence le mot « riz » ?",
       "choix": [
         {
           "texte": "L"
