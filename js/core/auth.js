@@ -8,6 +8,8 @@ import {
   signOut,
   onAuthStateChanged,
   updateProfile,
+  GoogleAuthProvider,
+  signInWithPopup,
   doc,
   getDoc,
   setDoc,
@@ -41,7 +43,11 @@ const CODES_FIREBASE = Object.freeze({
   "auth/operation-not-allowed": "auth.erreur.service",
   "auth/app-not-authorized": "auth.erreur.service",
   "auth/firebase-app-check-token-is-invalid": "auth.erreur.service",
-  "auth/internal-error": "auth.erreur.service"
+  "auth/internal-error": "auth.erreur.service",
+  "auth/popup-blocked": "auth.erreur.popup",
+  "auth/popup-closed-by-user": "auth.erreur.annule",
+  "auth/cancelled-popup-request": "auth.erreur.annule",
+  "auth/account-exists-with-different-credential": "auth.erreur.identifiants"
 });
 
 const CODES_VALIDATION = Object.freeze({
@@ -91,6 +97,18 @@ async function ecrireProfilInitial(utilisateur, pseudo, age) {
   await setDoc(doc(db, "users", utilisateur.uid), donnees);
 }
 
+function pseudoDepuisNom(nom) {
+  const brut = typeof nom === "string" ? nom : "";
+  const propre = brut.replace(/[^A-Za-zÀ-ÿ0-9 _.\-]/g, "").replace(/\s+/g, " ").trim().slice(0, 20).trim();
+  const essai = validerPseudo(propre);
+  if (essai.ok) {
+    return essai;
+  }
+  const tirage = new Uint32Array(1);
+  window.crypto.getRandomValues(tirage);
+  return validerPseudo("Joueur" + String(1000 + (tirage[0] % 9000)));
+}
+
 export async function garantirProfil(utilisateur) {
   if (!utilisateur || typeof utilisateur.uid !== "string") {
     return false;
@@ -102,10 +120,7 @@ export async function garantirProfil(utilisateur) {
       await updateDoc(reference, { lastSeen: serverTimestamp() });
       return true;
     }
-    const verification = validerPseudo(utilisateur.displayName || "");
-    if (!verification.ok) {
-      return false;
-    }
+    const verification = pseudoDepuisNom(utilisateur.displayName);
     await ecrireProfilInitial(utilisateur, verification.valeur, null);
     return true;
   } catch (erreur) {
@@ -202,6 +217,28 @@ export async function connecter(entree) {
       limiteurConnexion.echec();
     }
     return { ok: false, code: code };
+  } finally {
+    operationEnCours = false;
+  }
+}
+
+export async function connecterGoogle() {
+  if (operationEnCours) {
+    return { ok: false, code: "auth.erreur.occupe" };
+  }
+  operationEnCours = true;
+  try {
+    await authReady;
+    const fournisseur = new GoogleAuthProvider();
+    fournisseur.setCustomParameters({ prompt: "select_account" });
+    const credential = await signInWithPopup(auth, fournisseur);
+    const profil = await garantirProfil(credential.user);
+    if (!profil) {
+      return { ok: false, code: "auth.erreur.service" };
+    }
+    return { ok: true, code: "" };
+  } catch (erreur) {
+    return { ok: false, code: codeFirebase(erreur) };
   } finally {
     operationEnCours = false;
   }
