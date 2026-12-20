@@ -20,7 +20,6 @@ const CORE_ASSETS = [
   '/js/core/guard.js',
   '/js/core/store.js',
   '/js/core/install.js',
-  '/js/core/audio.js',
   '/js/core/motion.js',
   '/js/core/boot.js',
   '/js/core/i18n/index.js',
