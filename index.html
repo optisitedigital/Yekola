@@ -48,6 +48,7 @@
   <symbol id="i-oeil" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-jouer" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
   <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h5.9a5.04 5.04 0 0 1-2.19 3.31v2.75h3.54c2.07-1.91 3.25-4.72 3.25-8.3z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.54-2.75c-.98.66-2.24 1.06-3.74 1.06-2.87 0-5.3-1.94-6.17-4.54H2.17v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.83 14.11A6.6 6.6 0 0 1 5.48 12c0-.73.13-1.44.35-2.11V7.05H2.17A11 11 0 0 0 1 12c0 1.78.43 3.46 1.17 4.95l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.17 7.05l3.66 2.84C6.7 7.32 9.13 5.38 12 5.38z"/></symbol>
   <symbol id="i-coche" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
   <symbol id="i-telecharger" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></symbol>
   <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></symbol>
@@ -402,7 +403,11 @@
             <div data-i="2">
               <button class="btn btn-grand btn-plein btn-vert btn-envoi" type="submit"><span class="btn-envoi-texte" data-i18n="auth.connexion.valider">Entrer</span><span class="btn-envoi-roue" aria-hidden="true"></span></button>
             </div>
-            <details class="oubli" data-i="3">
+            <div class="auth-ou" data-i="3" aria-hidden="true"><span data-i18n="auth.ou">ou</span></div>
+            <div data-i="4">
+              <button class="btn btn-grand btn-plein btn-contour btn-google" type="button" data-action="google"><svg class="google-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-google"/></svg><span data-i18n="auth.google">Continuer avec Google</span></button>
+            </div>
+            <details class="oubli" data-i="5">
               <summary data-i18n="auth.oubli.titre">Mot de passe oublié ?</summary>
               <p data-i18n="auth.oubli.texte">Demande à un éducateur du centre Mokili Na Poche. Il t'aidera à retrouver ton compte.</p>
             </details>
@@ -443,6 +448,10 @@
             <p class="champ-erreur" id="insc-erreur" role="alert" aria-live="assertive"></p>
             <div data-i="3">
               <button class="btn btn-grand btn-plein btn-vert btn-envoi" type="submit"><span class="btn-envoi-texte" data-i18n="auth.inscription.valider">Créer mon compte</span><span class="btn-envoi-roue" aria-hidden="true"></span></button>
+            </div>
+            <div class="auth-ou" data-i="4" aria-hidden="true"><span data-i18n="auth.ou">ou</span></div>
+            <div data-i="5">
+              <button class="btn btn-grand btn-plein btn-contour btn-google" type="button" data-action="google"><svg class="google-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-google"/></svg><span data-i18n="auth.google">Continuer avec Google</span></button>
             </div>
           </form>
         </section>
