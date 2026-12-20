@@ -144,7 +144,6 @@ export function creer(ctx) {
     objet.setAttribute("data-rang", String(compte));
     objet.setAttribute("aria-pressed", "true");
     total.textContent = ctx.t("compter.total", { n: compte }) || "Tu as compté : " + compte;
-    ctx.jouerSon("compte");
   }
 
   function selectionner(valeur) {
