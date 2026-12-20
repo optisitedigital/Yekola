@@ -49,6 +49,8 @@ export const signInWithEmailAndPassword = authLib.signInWithEmailAndPassword;
 export const signOut = authLib.signOut;
 export const onAuthStateChanged = authLib.onAuthStateChanged;
 export const updateProfile = authLib.updateProfile;
+export const GoogleAuthProvider = authLib.GoogleAuthProvider;
+export const signInWithPopup = authLib.signInWithPopup;
 
 export const doc = fsLib.doc;
 export const getDoc = fsLib.getDoc;
