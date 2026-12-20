@@ -1,5 +1,5 @@
 const NIVEAUX_PAR_BLOC = Object.freeze({ lire: 10, ecrire: 8, calculer: 10 });
-const NIVEAUX_DISPONIBLES = Object.freeze({ lire: 3, ecrire: 3, calculer: 3 });
+const NIVEAUX_DISPONIBLES = Object.freeze({ lire: 10, ecrire: 8, calculer: 10 });
 const TYPES_EXERCICES = Object.freeze([
   "qcm", "glisser", "trace", "mot", "memoire",
   "compter", "ballons", "droite", "monnaie"
