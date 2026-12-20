@@ -2,9 +2,9 @@ const NIVEAUX_PAR_BLOC = Object.freeze({ lire: 10, ecrire: 8, calculer: 10 });
 const NIVEAUX_DISPONIBLES = Object.freeze({ lire: 3, ecrire: 3, calculer: 3 });
 const TYPES_EXERCICES = Object.freeze([
   "qcm", "glisser", "trace", "mot", "memoire",
-  "ecoute", "compter", "ballons", "droite", "monnaie"
+  "compter", "ballons", "droite", "monnaie"
 ]);
-const CLES_RESSOURCES = Object.freeze(["image", "audio", "son"]);
+const CLES_RESSOURCES = Object.freeze(["image"]);
 const CLE_MOTIF = /^[a-z][A-Za-z0-9]{0,24}$/;
 const RESSOURCE_MOTIF = /^[a-z0-9_-]{1,40}$/;
 const CARACTERES_CONTROLE = /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
