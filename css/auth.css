@@ -304,6 +304,38 @@ body:has(.auth[open]) {
   animation: tourner 800ms linear infinite;
 }
 
+.auth-ou {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  color: rgba(17, 17, 17, 0.6);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.auth-ou::before,
+.auth-ou::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--ligne);
+}
+
+.btn-google {
+  gap: var(--espace-3);
+}
+
+.google-icone {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.btn-google[aria-busy="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
 .oubli {
   font-weight: 600;
 }
