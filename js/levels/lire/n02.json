@@ -1,84 +1,153 @@
 {
-  "titre": "Tracer les voyelles",
+  "titre": "Les consonnes",
   "exercices": [
     {
-      "type": "trace",
-      "consigne": "Trace la lettre A",
-      "modele": "A"
-    },
-    {
-      "type": "trace",
-      "consigne": "Trace la lettre E",
-      "modele": "E"
-    },
-    {
-      "type": "trace",
-      "consigne": "Trace la lettre I",
-      "modele": "I"
-    },
-    {
-      "type": "trace",
-      "consigne": "Trace la lettre O",
-      "modele": "O"
-    },
-    {
-      "type": "trace",
-      "consigne": "Trace la lettre U",
-      "modele": "U"
-    },
-    {
       "type": "qcm",
-      "consigne": "Touche la voyelle E, comme École.",
+      "consigne": "Touche la lettre M, comme Manioc.",
       "choix": [
         {
-          "texte": "A"
+          "texte": "M"
         },
         {
-          "texte": "E"
+          "texte": "B"
         },
         {
-          "texte": "I"
+          "texte": "L"
         },
         {
-          "texte": "O"
-        }
-      ],
-      "reponse": 1
-    },
-    {
-      "type": "qcm",
-      "consigne": "Quelle voyelle manque dans « _ N A N A S » ?",
-      "choix": [
-        {
-          "texte": "A"
-        },
-        {
-          "texte": "I"
-        },
-        {
-          "texte": "U"
-        },
-        {
-          "texte": "O"
+          "texte": "S"
         }
       ],
       "reponse": 0
     },
     {
       "type": "qcm",
-      "consigne": "Quelle voyelle manque dans « _ C O L E » ?",
+      "consigne": "Par quelle lettre commence « Bus » ?",
       "choix": [
         {
-          "texte": "É"
+          "texte": "B"
         },
         {
-          "texte": "O"
+          "texte": "T"
         },
         {
-          "texte": "U"
+          "texte": "K"
         },
         {
-          "texte": "A"
+          "texte": "M"
+        }
+      ],
+      "reponse": 0
+    },
+    {
+      "type": "ballons",
+      "consigne": "Éclate tous les ballons avec la lettre K",
+      "cibles": [
+        "K"
+      ],
+      "ballons": [
+        "K",
+        "M",
+        "B",
+        "K",
+        "L",
+        "K"
+      ]
+    },
+    {
+      "type": "qcm",
+      "consigne": "Touche la lettre L, comme Livre.",
+      "choix": [
+        {
+          "texte": "S"
+        },
+        {
+          "texte": "L"
+        },
+        {
+          "texte": "T"
+        },
+        {
+          "texte": "B"
+        }
+      ],
+      "reponse": 1
+    },
+    {
+      "type": "qcm",
+      "consigne": "Par quelle lettre commence « Soleil » ?",
+      "choix": [
+        {
+          "texte": "M"
+        },
+        {
+          "texte": "K"
+        },
+        {
+          "texte": "S"
+        },
+        {
+          "texte": "L"
+        }
+      ],
+      "reponse": 2
+    },
+    {
+      "type": "ballons",
+      "consigne": "Éclate les ballons avec la lettre T",
+      "cibles": [
+        "T"
+      ],
+      "ballons": [
+        "T",
+        "S",
+        "T",
+        "B",
+        "M",
+        "T"
+      ]
+    },
+    {
+      "type": "memoire",
+      "consigne": "Trouve les paires de consonnes",
+      "paires": [
+        {
+          "a": {
+            "texte": "M"
+          }
+        },
+        {
+          "a": {
+            "texte": "B"
+          }
+        },
+        {
+          "a": {
+            "texte": "K"
+          }
+        },
+        {
+          "a": {
+            "texte": "S"
+          }
+        }
+      ]
+    },
+    {
+      "type": "qcm",
+      "consigne": "Par quelle lettre commence « Ballon » ?",
+      "choix": [
+        {
+          "texte": "B"
+        },
+        {
+          "texte": "L"
+        },
+        {
+          "texte": "M"
+        },
+        {
+          "texte": "K"
         }
       ],
       "reponse": 0
