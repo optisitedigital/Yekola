@@ -739,6 +739,8 @@ html:not(.js) .loader {
 }
 
 .bloc-icone {
+  position: relative;
+  z-index: 2;
   display: grid;
   place-items: center;
   width: 44px;
