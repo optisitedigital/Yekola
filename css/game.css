@@ -21,25 +21,6 @@ html.garde-attente body {
   overflow: hidden;
 }
 
-.btn-audio {
-  position: relative;
-}
-
-.btn-audio[aria-pressed="true"] {
-  background-color: var(--rouge);
-  color: var(--blanc);
-}
-
-.btn-audio[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 3px solid var(--blanc);
-  border-radius: var(--rayon-m);
-  pointer-events: none;
-  animation: onde 1.4s var(--ease-sortie) infinite;
-}
-
 .barre {
   position: sticky;
   top: 0;
@@ -50,24 +31,13 @@ html.garde-attente body {
   gap: var(--espace-3);
   min-height: calc(var(--hauteur-barre) + var(--safe-haut));
   padding: var(--safe-haut) var(--espace-4) 0;
-  background-color: var(--vert);
+  background-color: var(--blanc);
+  box-shadow: 0 1px 0 var(--ligne);
+  transition: box-shadow var(--duree-normale) var(--ease-doux);
 }
 
-.barre::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background-color: rgba(0, 0, 0, 0.12);
-  opacity: 0;
-  transition: opacity var(--duree-normale) var(--ease-doux);
-  pointer-events: none;
-}
-
-.barre.est-scrolle::after {
-  opacity: 1;
+.barre.est-scrolle {
+  box-shadow: 0 1px 0 var(--ligne), 0 12px 24px -18px rgba(17, 17, 17, 0.5);
 }
 
 .barre-gauche,
@@ -91,22 +61,21 @@ html.garde-attente body {
   display: inline-flex;
   align-items: center;
   gap: var(--espace-2);
-  color: var(--rouge);
-  font-size: 1.25rem;
+  padding: 8px 14px 8px 10px;
+  background-color: var(--papier);
+  color: var(--noir);
+  font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1;
-  -webkit-text-stroke: 0.16em var(--blanc);
-  paint-order: stroke fill;
+  border-radius: 999px;
 }
 
 .stat svg {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   flex: none;
   fill: var(--rouge);
-  stroke: var(--blanc);
-  stroke-width: 2;
-  stroke-linejoin: round;
+  stroke: none;
 }
 
 .stat-valeur {
@@ -119,6 +88,8 @@ html.garde-attente body {
   height: 48px;
   min-height: 48px;
   min-width: 48px;
+  background-color: var(--papier);
+  box-shadow: none;
 }
 
 .barre .btn-icone[hidden] {
@@ -161,20 +132,31 @@ html.garde-attente body {
 
 .accueil-haut {
   display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-6);
+  padding-top: var(--espace-4);
+}
+
+.accueil-etiquette {
+  display: inline-flex;
   align-items: center;
-  gap: var(--espace-4);
-  margin-bottom: var(--espace-5);
+  gap: var(--espace-2);
+  align-self: flex-start;
+  padding: 6px 14px;
+  background-color: var(--blanc);
+  color: var(--noir);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border-radius: 999px;
 }
 
-.mascotte-zone {
-  flex: none;
-  width: clamp(84px, 24vw, 140px);
-}
-
-.mascotte-zone svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
+.accueil-etiquette::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background-color: var(--rouge);
+  border-radius: 50%;
 }
 
 .accueil-salut {
@@ -184,7 +166,7 @@ html.garde-attente body {
   min-width: 0;
 }
 
-.accueil-salut .titre-m {
+.accueil-salut .titre-xl {
   overflow-wrap: anywhere;
 }
 
@@ -201,17 +183,26 @@ html.garde-attente body {
   min-height: 108px;
   padding: var(--espace-4) var(--espace-5);
   background-color: var(--blanc);
-  color: var(--gris-texte);
+  color: var(--noir);
   text-align: left;
-  border-radius: var(--rayon-l);
-  box-shadow: 0 6px 0 var(--ombre-bouton);
-  transition: transform var(--duree-rapide) var(--ease-sortie), box-shadow var(--duree-rapide) var(--ease-sortie);
+  border-radius: 22px;
+  box-shadow: var(--ombre-douce);
+  transition: transform var(--duree-normale) var(--ease-sortie), box-shadow var(--duree-normale) var(--ease-sortie);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choix-bloc:hover {
+    transform: translateY(-4px);
+  }
+
+  .choix-bloc:hover .choix-icone {
+    background-color: var(--vert);
+  }
 }
 
 .choix-bloc:active,
 .choix-bloc.est-presse {
-  transform: translateY(5px);
-  box-shadow: 0 1px 0 var(--ombre-bouton);
+  transform: scale(0.985);
 }
 
 .choix-icone {
@@ -219,16 +210,17 @@ html.garde-attente body {
   place-items: center;
   width: 72px;
   height: 72px;
-  background-color: rgba(37, 213, 110, 0.28);
-  border-radius: var(--rayon-m);
+  background-color: var(--menthe);
+  border-radius: 18px;
+  transition: background-color var(--duree-normale) var(--ease-doux);
 }
 
 .choix-icone svg {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   fill: none;
-  stroke: var(--rouge-fonce);
-  stroke-width: 2.6;
+  stroke: var(--noir);
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -241,7 +233,7 @@ html.garde-attente body {
 }
 
 .choix-titre {
-  color: var(--rouge-fonce);
+  color: var(--noir);
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1;
@@ -257,7 +249,7 @@ html.garde-attente body {
   position: relative;
   flex: 1 1 auto;
   height: 10px;
-  background-color: rgba(0, 0, 0, 0.12);
+  background-color: #e7efe9;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -265,7 +257,7 @@ html.garde-attente body {
 .jauge-barre {
   position: absolute;
   inset: 0;
-  background-color: var(--rouge);
+  background-color: var(--vert-fonce);
   border-radius: 999px;
 }
 
@@ -294,7 +286,7 @@ html.garde-attente body {
   min-height: var(--cible-min);
   padding: var(--espace-2);
   background-color: var(--blanc);
-  color: var(--rouge-fonce);
+  color: var(--noir);
   border-radius: var(--rayon-m);
   box-shadow: 0 5px 0 var(--ombre-bouton);
   transition: transform var(--duree-rapide) var(--ease-sortie), box-shadow var(--duree-rapide) var(--ease-sortie);
@@ -538,7 +530,7 @@ html.garde-attente body {
   min-height: 92px;
   padding: var(--espace-3);
   background-color: var(--blanc);
-  color: var(--rouge-fonce);
+  color: var(--noir);
   font-size: clamp(1.75rem, 8vw, 2.75rem);
   font-weight: 700;
   line-height: 1.1;
@@ -622,7 +614,7 @@ html.garde-attente body {
   width: 64px;
   height: 72px;
   background-color: rgba(255, 255, 255, 0.5);
-  color: var(--rouge-fonce);
+  color: var(--noir);
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1;
@@ -857,7 +849,7 @@ html.garde-attente body {
   width: var(--cible-min);
   height: var(--cible-min);
   background-color: var(--blanc);
-  color: var(--rouge-fonce);
+  color: var(--noir);
   font-size: 1.25rem;
   font-weight: 700;
   border-radius: 50%;
@@ -899,7 +891,7 @@ html.garde-attente body {
   min-height: 64px;
   padding: 0 var(--espace-3);
   background-color: var(--blanc);
-  color: var(--rouge-fonce);
+  color: var(--noir);
   font-size: 1.25rem;
   font-weight: 700;
   border: 4px solid var(--noir);
@@ -913,7 +905,7 @@ html.garde-attente body {
   width: 64px;
   height: 64px;
   background-color: var(--blanc);
-  color: var(--rouge-fonce);
+  color: var(--noir);
   font-size: 1.125rem;
   font-weight: 700;
   border: 4px solid var(--noir);
@@ -1166,7 +1158,7 @@ html.garde-attente body {
   width: 38px;
   height: 38px;
   fill: none;
-  stroke: var(--rouge-fonce);
+  stroke: var(--noir);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
