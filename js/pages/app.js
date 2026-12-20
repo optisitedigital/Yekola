@@ -14,7 +14,6 @@ import {
   BLOCS_NIVEAUX
 } from "../core/store.js";
 import { initMotion, reduit, compter, confettis } from "../core/motion.js";
-import { initAudio, estMuet, definirMuet, arreter as arreterAudio } from "../core/audio.js";
 import { enregistrerServiceWorker } from "../core/install.js";
 import { chargerNiveau, nombreNiveaux, niveauDisponible, prechargerNiveau } from "../levels/index.js";
 import { creerPartie } from "../engine/engine.js";
@@ -26,13 +25,6 @@ const AVATAR_VALEURS = Object.freeze({
   couleur: Object.freeze(["blanc", "rouge", "vert"]),
   accessoire: Object.freeze(["aucun", "lunettes", "casquette"])
 });
-const HUMEURS = Object.freeze({
-  repos: { classe: "mascotte-repos", bouche: "bouche-contente" },
-  content: { classe: "mascotte-content", bouche: "bouche-contente" },
-  encourage: { classe: "mascotte-encourage", bouche: "bouche-neutre" },
-  triste: { classe: "mascotte-triste", bouche: "bouche-triste" }
-});
-const BOUCHES = Object.freeze(["bouche-contente", "bouche-neutre", "bouche-triste"]);
 const ESPACE_SVG = "http://www.w3.org/2000/svg";
 const ICONE_MOTIF = /^i-[a-z]{2,20}$/;
 const BADGE_MOTIF = /^[a-z0-9-]{1,30}$/;
@@ -110,29 +102,6 @@ function fermerDialogue(dialogue) {
   }
 }
 
-function setHumeur(nom) {
-  const mascotte = $("mascotte");
-  if (!mascotte || !Object.prototype.hasOwnProperty.call(HUMEURS, nom)) {
-    return;
-  }
-  Object.keys(HUMEURS).forEach(function (cle) {
-    mascotte.classList.remove(HUMEURS[cle].classe);
-  });
-  mascotte.getBoundingClientRect();
-  mascotte.classList.add(HUMEURS[nom].classe);
-  BOUCHES.forEach(function (id) {
-    const bouche = $(id);
-    if (!bouche) {
-      return;
-    }
-    if (id === HUMEURS[nom].bouche) {
-      bouche.removeAttribute("hidden");
-    } else {
-      bouche.setAttribute("hidden", "");
-    }
-  });
-}
-
 function totalEtoiles() {
   let total = 0;
   Object.keys(BLOCS_NIVEAUX).forEach(function (bloc) {
@@ -163,15 +132,6 @@ function majBarre() {
   if (etoiles) {
     compter(etoiles, totalEtoiles(), 700);
   }
-}
-
-function majSon() {
-  const bouton = $("btn-son");
-  if (!bouton) {
-    return;
-  }
-  bouton.setAttribute("aria-pressed", String(estMuet()));
-  bouton.setAttribute("aria-label", t("app.son"));
 }
 
 function majAccueil() {
@@ -373,7 +333,6 @@ function elementsMoteur() {
   const elements = {
     zone: $("zone-exercice"),
     consigne: $("consigne"),
-    btnConsigneAudio: $("btn-consigne-audio"),
     btnValider: $("btn-valider"),
     barre: $("barre-exercice"),
     progres: $("exercice-progres"),
@@ -476,7 +435,6 @@ function finNiveau(resultat) {
   if (resultat.etoiles >= 1) {
     confettis({ nombre: resultat.etoiles === 3 ? 80 : 50 });
   }
-  setHumeur(resultat.etoiles >= 2 ? "content" : "encourage");
 }
 
 async function lancerNiveau(bloc, niveau) {
@@ -495,7 +453,6 @@ async function lancerNiveau(bloc, niveau) {
   chargement = true;
   try {
     arreterPartie();
-    arreterAudio();
     const donnees = await chargerNiveau(bloc, n);
     const elements = elementsMoteur();
     if (!elements) {
@@ -509,7 +466,6 @@ async function lancerNiveau(bloc, niveau) {
       niveau: n,
       donnees: donnees,
       elements: elements,
-      onHumeur: setHumeur,
       onFin: finNiveau
     });
     partie.demarrer();
@@ -572,7 +528,6 @@ async function sortirDuCompte() {
   const dialogue = $("dialogue-sortie");
   fermerDialogue(dialogue);
   arreterPartie();
-  arreterAudio();
   try {
     await Promise.race([
       synchroniser(),
@@ -624,11 +579,6 @@ function auClicAction(evenement) {
         partie.continuer();
       }
       break;
-    case "ecouter-consigne":
-      if (partie) {
-        partie.ecouterConsigne();
-      }
-      break;
     case "niveau-suivant":
       if (blocValide(blocCourant)) {
         lancerNiveau(blocCourant, niveauCourant + 1);
@@ -651,10 +601,6 @@ function auClicAction(evenement) {
         setVue("profil", true);
       }
       break;
-    case "basculer-son":
-      definirMuet(!estMuet());
-      majSon();
-      break;
     case "avatar":
       changerAvatar(cible);
       break;
@@ -667,7 +613,6 @@ function auClicAction(evenement) {
     case "confirmer-quitter":
       fermerDialogue($("dialogue-quitter"));
       arreterPartie();
-      arreterAudio();
       setVue("niveaux", true);
       break;
     case "annuler-dialogue": {
@@ -720,16 +665,6 @@ function auDefilement() {
   });
 }
 
-function couperVoix() {
-  if ("speechSynthesis" in window) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch (erreur) {
-      void erreur;
-    }
-  }
-}
-
 function poserEcouteurs() {
   document.addEventListener("click", auClicAction);
   const grille = $("grille-niveaux");
@@ -748,25 +683,9 @@ function poserEcouteurs() {
       majProfil();
     }
   });
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
-      arreterAudio();
-      couperVoix();
-    }
-  });
   window.addEventListener("pagehide", function () {
     arreterPartie();
-    arreterAudio();
-    couperVoix();
   });
-  const mascotte = $("mascotte");
-  if (mascotte) {
-    mascotte.addEventListener("animationend", function (evenement) {
-      if (evenement.target === mascotte && !mascotte.classList.contains("mascotte-repos")) {
-        setHumeur("repos");
-      }
-    });
-  }
 }
 
 async function demarrer() {
@@ -783,13 +702,10 @@ async function demarrer() {
     return;
   }
   initMotion();
-  initAudio();
   enregistrerServiceWorker();
   poserEcouteurs();
-  majSon();
   majHorsLigne();
   majBarre();
-  setHumeur("repos");
   window.history.replaceState({ yk: "accueil" }, "");
   setVue("accueil", false);
 }
