@@ -1,7 +1,6 @@
 import { initI18n, t } from "../core/i18n/index.js";
 import { initMotion, terminerLoader, secouer, confettis, reduit } from "../core/motion.js";
 import { initInstall } from "../core/install.js";
-import { initAudio } from "../core/audio.js";
 
 const PAGE_APP = "app.html";
 const CIBLE_MDP = /^(conn|insc)-mdp$/;
@@ -82,6 +81,12 @@ function montrerFace(nom, donnerFocus) {
   porte.classList.toggle("est-retournee", inscription);
   faceConnexion.inert = inscription;
   faceInscription.inert = !inscription;
+  const ongletConnexion = $("onglet-connexion");
+  const ongletInscription = $("onglet-inscription");
+  if (ongletConnexion && ongletInscription) {
+    ongletConnexion.setAttribute("aria-pressed", String(!inscription));
+    ongletInscription.setAttribute("aria-pressed", String(inscription));
+  }
   effacerErreurs();
   if (donnerFocus) {
     window.setTimeout(function () {
@@ -93,7 +98,53 @@ function montrerFace(nom, donnerFocus) {
   }
 }
 
+function niveauForce(valeur) {
+  let niveau = 0;
+  if (valeur.length >= 6) {
+    niveau += 1;
+  }
+  if (valeur.length >= 9) {
+    niveau += 1;
+  }
+  if (/[A-Za-z]/.test(valeur) && /[0-9]/.test(valeur)) {
+    niveau += 1;
+  }
+  if (/[^A-Za-z0-9]/.test(valeur) || (/[a-z]/.test(valeur) && /[A-Z]/.test(valeur))) {
+    niveau += 1;
+  }
+  return valeur.length === 0 ? 0 : Math.max(1, Math.min(4, niveau));
+}
+
+function majForce() {
+  const champ = $("insc-mdp");
+  const force = $("force-insc");
+  const texte = $("force-texte");
+  if (!champ || !force || !texte) {
+    return;
+  }
+  const niveau = niveauForce(champ.value);
+  force.setAttribute("data-niveau", String(niveau));
+  texte.textContent = niveau === 0 ? "" : t("auth.force." + niveau);
+}
+
+function majEtatChamp(champ) {
+  const conteneur = champ.closest(".champ");
+  if (!conteneur) {
+    return;
+  }
+  const valide = champ.value.length > 0 && champ.checkValidity();
+  if (valide && champ.id.endsWith("-pseudo")) {
+    conteneur.setAttribute("data-etat", "ok");
+  } else {
+    conteneur.removeAttribute("data-etat");
+  }
+}
+
 function reinitialiserPorte() {
+  document.querySelectorAll(".champ[data-etat]").forEach(function (c) {
+    c.removeAttribute("data-etat");
+  });
+  majForce();
   formulaires().forEach(function (form) {
     form.reset();
     delete form.dataset.occupe;
@@ -314,6 +365,10 @@ function initPorte() {
     const cible = evenement.target;
     if (cible instanceof HTMLInputElement && cible.closest(".champ")) {
       cible.removeAttribute("aria-invalid");
+      majEtatChamp(cible);
+      if (cible.id === "insc-mdp") {
+        majForce();
+      }
     }
   });
   window.addEventListener("pageshow", function (evenement) {
@@ -413,7 +468,6 @@ async function demarrer() {
   initPorte();
   initActions();
   initInstall();
-  initAudio();
   redirigerSiConnecte();
   await terminerLoader(1800);
   if (texteHero) {
