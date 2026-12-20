@@ -2,10 +2,8 @@
   "titre": "Les voyelles",
   "exercices": [
     {
-      "type": "ecoute",
-      "consigne": "Touche la lettre A",
-      "son": "lir-n01-e01",
-      "texte": "Touche la lettre A, comme Ananas.",
+      "type": "qcm",
+      "consigne": "Touche la lettre A, comme Ananas.",
       "choix": [
         {
           "texte": "A"
@@ -57,10 +55,8 @@
       ]
     },
     {
-      "type": "ecoute",
-      "consigne": "Touche la lettre I",
-      "son": "lir-n01-e04",
-      "texte": "Touche la lettre I, comme Igname.",
+      "type": "qcm",
+      "consigne": "Touche la lettre I, comme Igname.",
       "choix": [
         {
           "texte": "E"
