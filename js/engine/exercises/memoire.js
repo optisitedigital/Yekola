@@ -132,7 +132,6 @@ export function creer(ctx) {
       });
       retournees.length = 0;
       trouvees += 1;
-      ctx.jouerSon("compte");
       verrou = false;
       if (trouvees === brut.length) {
         terminerPartie(true);
