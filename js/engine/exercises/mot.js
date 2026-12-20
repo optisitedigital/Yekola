@@ -1,9 +1,7 @@
-const ESPACE_SVG = "http://www.w3.org/2000/svg";
 const MOT_MOTIF = /^[A-Za-zÀ-ÖØ-öø-ÿ]{2,8}$/;
 const LETTRE_MOTIF = /^[A-Za-zÀ-ÖØ-öø-ÿ]$/;
 const DISTRACTEURS_MAX = 4;
 const TUILES_MAX = 12;
-const SON_MOTIF = /^[a-z0-9_-]{1,40}$/;
 
 function majuscule(texte) {
   return texte.toLocaleUpperCase("fr");
@@ -18,17 +16,6 @@ function melanger(liste) {
     copie[j] = temp;
   }
   return copie;
-}
-
-function iconeAudio() {
-  const svg = document.createElementNS(ESPACE_SVG, "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  const use = document.createElementNS(ESPACE_SVG, "use");
-  use.setAttribute("href", "#i-audio");
-  svg.appendChild(use);
-  return svg;
 }
 
 export function creer(ctx) {
@@ -57,7 +44,6 @@ export function creer(ctx) {
   const motFinal = lettres.join("");
   const total = lettres.length;
   const image = typeof donnees.image === "string" ? ctx.cheminImage(donnees.image) : null;
-  const son = typeof donnees.son === "string" && SON_MOTIF.test(donnees.son) ? donnees.son : "";
 
   let ordreTuiles = melanger(lettres.concat(extras));
   for (let essai = 0; essai < 10 && extras.length === 0 && ordreTuiles.join("") === motFinal; essai += 1) {
@@ -76,21 +62,6 @@ export function creer(ctx) {
       img.remove();
     });
     haut.appendChild(ctx.creerElement("div", { classe: "cible-image" }, [img]));
-  }
-  if (son || image) {
-    const bouton = ctx.creerElement("button", {
-      classe: "btn btn-icone btn-audio",
-      attrs: {
-        type: "button",
-        "aria-pressed": "false",
-        "aria-label": ctx.t("audio.ecouter") || "Écouter"
-      }
-    });
-    bouton.appendChild(iconeAudio());
-    bouton.addEventListener("click", function () {
-      ctx.lire(son, motFinal.toLocaleLowerCase("fr"), bouton);
-    });
-    haut.appendChild(bouton);
   }
 
   const zoneEmplacements = ctx.creerElement("div", {
@@ -146,7 +117,6 @@ export function creer(ctx) {
       return;
     }
     placees.push(rang);
-    ctx.jouerSon("compte");
     afficher();
   }
 
