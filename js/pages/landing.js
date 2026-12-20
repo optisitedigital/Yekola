@@ -250,6 +250,34 @@ function reussite() {
   }, reduit() ? 200 : 1100);
 }
 
+async function continuerGoogle(bouton) {
+  if (bouton.getAttribute("aria-busy") === "true") {
+    return;
+  }
+  const form = bouton.closest("form");
+  bouton.setAttribute("aria-busy", "true");
+  let resultat = { ok: false, code: "auth.erreur.service" };
+  try {
+    const module = await chargerAuth();
+    if (module) {
+      resultat = await module.connecterGoogle();
+    }
+  } catch (erreur) {
+    resultat = { ok: false, code: "auth.erreur.inconnue" };
+  }
+  bouton.removeAttribute("aria-busy");
+  if (resultat && resultat.ok) {
+    reussite();
+    return;
+  }
+  if (form) {
+    const zone = form.querySelector(".champ-erreur");
+    if (zone) {
+      zone.textContent = t(resultat.code) || t("auth.erreur.inconnue");
+    }
+  }
+}
+
 async function soumettre(evenement, mode) {
   evenement.preventDefault();
   const form = evenement.currentTarget;
@@ -409,6 +437,9 @@ function initActions() {
         break;
       case "fermer-porte":
         fermerPorte();
+        break;
+      case "google":
+        continuerGoogle(cible);
         break;
       case "voir-mdp":
         basculerMotDePasse(cible);
