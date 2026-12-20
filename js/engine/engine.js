@@ -1,6 +1,5 @@
 import { t } from "../core/i18n/index.js";
 import { creerElement, entierBorne } from "../core/security.js";
-import { jouer, jouerSon, arreter as arreterAudio } from "../core/audio.js";
 import { rejouer, secouer, particulesDepuis } from "../core/motion.js";
 import { calculerEtoiles, calculerXp } from "./rewards.js";
 
@@ -10,7 +9,6 @@ const MODULES = Object.freeze({
   trace: () => import("./exercises/trace.js"),
   mot: () => import("./exercises/mot.js"),
   memoire: () => import("./exercises/memoire.js"),
-  ecoute: () => import("./exercises/ecoute.js"),
   compter: () => import("./exercises/compter.js"),
   ballons: () => import("./exercises/ballons.js"),
   droite: () => import("./exercises/droite.js"),
@@ -20,7 +18,6 @@ const MODULES = Object.freeze({
 const VIES_MAX = 3;
 const IMAGE_MOTIF = /^[a-z0-9_-]{1,40}$/;
 const DOSSIER_IMAGES = "assets/images/exercices/";
-const SONS = Object.freeze({ juste: "juste", faux: "faux", fin: "fin" });
 
 function typeValide(type) {
   return typeof type === "string" && Object.prototype.hasOwnProperty.call(MODULES, type);
@@ -35,7 +32,6 @@ export function creerPartie(options) {
   const opts = options && typeof options === "object" ? options : {};
   const donnees = opts.donnees;
   const el = opts.elements;
-  const onHumeur = typeof opts.onHumeur === "function" ? opts.onHumeur : function () {};
   const onFin = typeof opts.onFin === "function" ? opts.onFin : function () {};
   if (!donnees || !Array.isArray(donnees.exercices) || !el) {
     throw new Error("partie");
@@ -96,12 +92,6 @@ export function creerPartie(options) {
     return typeof nom === "string" && IMAGE_MOTIF.test(nom) ? DOSSIER_IMAGES + nom + ".svg" : null;
   }
 
-  function lire(son, texte, bouton) {
-    const nom = typeof son === "string" ? son : "";
-    const lu = typeof texte === "string" ? texte : "";
-    jouer(nom, bouton instanceof Element ? bouton : null, lu);
-  }
-
   function cacherFeedback() {
     el.feedback.classList.remove("est-visible");
     el.feedback.classList.remove("est-faux");
@@ -147,13 +137,9 @@ export function creerPartie(options) {
         bonnes += 1;
       }
       termines += 1;
-      jouerSon(SONS.juste);
-      onHumeur("content");
       particulesDepuis(el.zone, 14);
     } else {
       vies -= 1;
-      jouerSon(SONS.faux);
-      onHumeur("triste");
       secouer(el.zone);
       if (!dejaRate) {
         rates.add(index);
@@ -180,7 +166,6 @@ export function creerPartie(options) {
     const monJeton = jeton + 1;
     jeton = monJeton;
     nettoyerInstance();
-    arreterAudio();
     cacherFeedback();
     etat = "chargement";
     const index = file[position];
@@ -188,8 +173,6 @@ export function creerPartie(options) {
     exerciceCourant = exercice;
     el.zone.replaceChildren();
     el.consigne.textContent = typeof exercice.consigne === "string" ? exercice.consigne : "";
-    el.btnConsigneAudio.setAttribute("aria-pressed", "false");
-    el.btnConsigneAudio.classList.remove("est-en-lecture");
     definirPret(false);
     el.pied.hidden = true;
     let module;
@@ -212,8 +195,6 @@ export function creerPartie(options) {
       creerElement: creerElement,
       entierBorne: entierBorne,
       cheminImage: cheminImage,
-      lire: lire,
-      jouerSon: jouerSon,
       signalerPret: function (valeur) {
         if (monJeton === jeton && etat === "attente") {
           definirPret(valeur);
@@ -252,17 +233,14 @@ export function creerPartie(options) {
     } else {
       el.pied.hidden = false;
     }
-    onHumeur("repos");
   }
 
   function terminerNiveau() {
     detruit = true;
     nettoyerInstance();
-    arreterAudio();
     cacherFeedback();
     const etoiles = calculerEtoiles(bonnes, total);
     const xp = calculerXp({ bonnes: bonnes, reprises: reprises, etoiles: etoiles });
-    jouerSon(SONS.fin);
     onFin({ etoiles: etoiles, xp: xp, bonnes: bonnes, total: total });
   }
 
@@ -295,20 +273,11 @@ export function creerPartie(options) {
       }
       afficher();
     },
-    ecouterConsigne: function () {
-      if (!exerciceCourant) {
-        return;
-      }
-      const nom = typeof exerciceCourant.audio === "string" ? exerciceCourant.audio : "";
-      const texte = typeof exerciceCourant.consigne === "string" ? exerciceCourant.consigne : "";
-      jouer(nom, el.btnConsigneAudio, texte);
-    },
     arreter: function () {
       detruit = true;
       jeton += 1;
       window.clearTimeout(minuterie);
       nettoyerInstance();
-      arreterAudio();
       cacherFeedback();
       el.pied.hidden = true;
     }
