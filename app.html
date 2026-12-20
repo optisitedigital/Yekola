@@ -29,7 +29,6 @@
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <symbol id="i-retour" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
-  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></symbol>
   <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
   <symbol id="i-sortir" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h12"/></symbol>
   <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></symbol>
@@ -62,9 +61,6 @@
     </span>
   </div>
   <div class="barre-droite">
-    <button class="btn btn-icone" id="btn-son" type="button" data-action="basculer-son" aria-pressed="false" aria-label="Couper ou remettre les sons" data-i18n-label="app.son">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
-    </button>
     <button class="btn btn-icone" id="btn-profil" type="button" data-action="ouvrir-profil" aria-label="Mon profil" data-i18n-label="app.profil">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-profil"/></svg>
     </button>
@@ -75,23 +71,9 @@
 
   <section class="vue" data-vue="accueil" aria-label="Accueil">
     <div class="accueil-haut">
-      <div class="mascotte-zone" role="img" aria-label="Ton ami Yekola" data-i18n-label="app.mascotte">
-        <svg id="mascotte" class="mascotte mascotte-repos" viewBox="0 0 120 130" focusable="false">
-          <ellipse cx="60" cy="122" rx="30" ry="5" fill="#000" opacity="0.14"/>
-          <path class="mascotte-bras" d="M96 70c10-4 16-14 14-24" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
-          <path d="M24 70c-10-4-16-14-14-24" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
-          <rect x="22" y="52" width="76" height="62" rx="26" fill="#FFFFFF" stroke="#000" stroke-width="6"/>
-          <circle cx="60" cy="40" r="32" fill="#FFFFFF" stroke="#000" stroke-width="6"/>
-          <path d="M44 14l16 22 16-22" fill="none" stroke="#FF0000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-          <ellipse class="mascotte-oeil" cx="48" cy="46" rx="4.5" ry="6" fill="#000"/>
-          <ellipse class="mascotte-oeil" cx="72" cy="46" rx="4.5" ry="6" fill="#000"/>
-          <path id="bouche-contente" d="M47 58q13 12 26 0" fill="none" stroke="#A80000" stroke-width="5" stroke-linecap="round"/>
-          <path id="bouche-neutre" d="M49 60h22" fill="none" stroke="#A80000" stroke-width="5" stroke-linecap="round" hidden/>
-          <path id="bouche-triste" d="M47 63q13-10 26 0" fill="none" stroke="#A80000" stroke-width="5" stroke-linecap="round" hidden/>
-        </svg>
-      </div>
+      <span class="accueil-etiquette" data-i18n="app.etiquette">Mokili Na Poche</span>
       <div class="accueil-salut">
-        <p class="titre-m"><span data-i18n="app.bonjour">Bonjour</span> <span id="pseudo-affiche"></span></p>
+        <h1 class="titre-xl"><span data-i18n="app.bonjour">Bonjour</span> <span id="pseudo-affiche"></span></h1>
         <p class="texte-lisible" data-i18n="app.accueil.question">Que veux-tu faire aujourd'hui ?</p>
       </div>
     </div>
@@ -147,9 +129,6 @@
       <div class="vies" id="vies" role="img" aria-label="Vies"></div>
     </div>
     <div class="consigne">
-      <button class="btn btn-icone btn-audio" id="btn-consigne-audio" type="button" data-action="ecouter-consigne" aria-pressed="false" aria-label="Écouter la consigne" data-i18n-label="app.consigne.ecouter">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio"/></svg>
-      </button>
       <p class="consigne-texte" id="consigne" aria-live="polite"></p>
     </div>
     <div class="zone-exercice" id="zone-exercice"></div>
