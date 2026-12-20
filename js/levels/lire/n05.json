@@ -1,0 +1,153 @@
+{
+ "titre": "Lire des syllabes",
+ "exercices": [
+  {
+   "type": "qcm",
+   "consigne": "Quelle syllabe commence le mot « banane » ?",
+   "choix": [
+    {
+     "texte": "MO"
+    },
+    {
+     "texte": "NO"
+    },
+    {
+     "texte": "SA"
+    },
+    {
+     "texte": "BA"
+    }
+   ],
+   "reponse": 3
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quelle syllabe commence le mot « bus » ?",
+   "choix": [
+    {
+     "texte": "BU"
+    },
+    {
+     "texte": "BO"
+    },
+    {
+     "texte": "KA"
+    },
+    {
+     "texte": "KI"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quelle syllabe commence le mot « sac » ?",
+   "choix": [
+    {
+     "texte": "SA"
+    },
+    {
+     "texte": "TA"
+    },
+    {
+     "texte": "MO"
+    },
+    {
+     "texte": "FA"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quelle syllabe commence le mot « moto » ?",
+   "choix": [
+    {
+     "texte": "SA"
+    },
+    {
+     "texte": "PA"
+    },
+    {
+     "texte": "MO"
+    },
+    {
+     "texte": "LI"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quelle syllabe commence le mot « papa » ?",
+   "choix": [
+    {
+     "texte": "NA"
+    },
+    {
+     "texte": "DA"
+    },
+    {
+     "texte": "SA"
+    },
+    {
+     "texte": "PA"
+    }
+   ],
+   "reponse": 3
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quelle syllabe commence le mot « riz » ?",
+   "choix": [
+    {
+     "texte": "TI"
+    },
+    {
+     "texte": "RI"
+    },
+    {
+     "texte": "KI"
+    },
+    {
+     "texte": "MA"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quelle syllabe commence le mot « tomate » ?",
+   "choix": [
+    {
+     "texte": "KA"
+    },
+    {
+     "texte": "MO"
+    },
+    {
+     "texte": "DA"
+    },
+    {
+     "texte": "TO"
+    }
+   ],
+   "reponse": 3
+  },
+  {
+   "type": "ballons",
+   "consigne": "Éclate les ballons avec la syllabe « TI »",
+   "cibles": [
+    "TI"
+   ],
+   "ballons": [
+    "TI",
+    "TA",
+    "TI",
+    "KI",
+    "TI",
+    "DI"
+   ]
+  }
+ ]
+}
