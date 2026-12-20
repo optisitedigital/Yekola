@@ -87,6 +87,9 @@ function majEntete() {
     return;
   }
   enteteElement.classList.toggle("est-scrolle", window.scrollY > 8);
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = total > 0 ? Math.min(1, Math.max(0, window.scrollY / total)) : 0;
+  enteteElement.style.setProperty("--defil", ratio.toFixed(4));
 }
 
 function majParallaxe() {
