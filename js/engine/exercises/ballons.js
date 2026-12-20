@@ -108,7 +108,6 @@ export function creer(ctx) {
     entree.element.setAttribute("aria-disabled", "true");
     if (entree.estCible) {
       eclates += 1;
-      ctx.jouerSon("compte");
       if (eclates === aTrouver) {
         fin(true);
       }
