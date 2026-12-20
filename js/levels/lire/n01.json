@@ -1,153 +1,153 @@
 {
-  "titre": "Les consonnes",
+  "titre": "Les voyelles",
   "exercices": [
     {
       "type": "qcm",
-      "consigne": "Touche la lettre M, comme Manioc.",
+      "consigne": "Touche la lettre A, comme Ananas.",
       "choix": [
         {
-          "texte": "M"
+          "texte": "A"
         },
         {
-          "texte": "B"
+          "texte": "O"
         },
         {
-          "texte": "L"
+          "texte": "E"
         },
         {
-          "texte": "S"
+          "texte": "I"
         }
       ],
       "reponse": 0
     },
     {
       "type": "qcm",
-      "consigne": "Par quelle lettre commence « Bus » ?",
+      "consigne": "Quelle est la première lettre de « Ananas » ?",
       "choix": [
         {
-          "texte": "B"
+          "texte": "A"
         },
         {
-          "texte": "T"
+          "texte": "U"
         },
         {
-          "texte": "K"
+          "texte": "I"
         },
         {
-          "texte": "M"
+          "texte": "O"
         }
       ],
       "reponse": 0
     },
     {
       "type": "ballons",
-      "consigne": "Éclate tous les ballons avec la lettre K",
+      "consigne": "Éclate tous les ballons avec la lettre E",
       "cibles": [
-        "K"
+        "E"
       ],
       "ballons": [
-        "K",
-        "M",
-        "B",
-        "K",
-        "L",
-        "K"
+        "E",
+        "A",
+        "E",
+        "O",
+        "I",
+        "E"
       ]
     },
     {
       "type": "qcm",
-      "consigne": "Touche la lettre L, comme Livre.",
+      "consigne": "Touche la lettre I, comme Igname.",
       "choix": [
         {
-          "texte": "S"
+          "texte": "E"
         },
         {
-          "texte": "L"
+          "texte": "I"
         },
         {
-          "texte": "T"
+          "texte": "U"
         },
         {
-          "texte": "B"
+          "texte": "A"
         }
       ],
       "reponse": 1
     },
     {
       "type": "qcm",
-      "consigne": "Par quelle lettre commence « Soleil » ?",
+      "consigne": "Trouve la lettre O",
       "choix": [
         {
-          "texte": "M"
+          "texte": "A"
         },
         {
-          "texte": "K"
+          "texte": "O"
         },
         {
-          "texte": "S"
+          "texte": "U"
         },
         {
-          "texte": "L"
+          "texte": "E"
         }
       ],
-      "reponse": 2
+      "reponse": 1
     },
     {
       "type": "ballons",
-      "consigne": "Éclate les ballons avec la lettre T",
+      "consigne": "Éclate les ballons avec la lettre U",
       "cibles": [
-        "T"
+        "U"
       ],
       "ballons": [
-        "T",
-        "S",
-        "T",
-        "B",
-        "M",
-        "T"
+        "U",
+        "O",
+        "A",
+        "U",
+        "I",
+        "U"
       ]
     },
     {
       "type": "memoire",
-      "consigne": "Trouve les paires de consonnes",
+      "consigne": "Trouve les paires de voyelles",
       "paires": [
         {
           "a": {
-            "texte": "M"
+            "texte": "A"
           }
         },
         {
           "a": {
-            "texte": "B"
+            "texte": "E"
           }
         },
         {
           "a": {
-            "texte": "K"
+            "texte": "I"
           }
         },
         {
           "a": {
-            "texte": "S"
+            "texte": "O"
           }
         }
       ]
     },
     {
       "type": "qcm",
-      "consigne": "Par quelle lettre commence « Ballon » ?",
+      "consigne": "Laquelle de ces lettres est une voyelle ?",
       "choix": [
         {
-          "texte": "B"
-        },
-        {
-          "texte": "L"
+          "texte": "U"
         },
         {
           "texte": "M"
         },
         {
-          "texte": "K"
+          "texte": "B"
+        },
+        {
+          "texte": "T"
         }
       ],
       "reponse": 0
