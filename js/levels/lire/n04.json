@@ -1,0 +1,160 @@
+{
+ "titre": "Les syllabes",
+ "exercices": [
+  {
+   "type": "qcm",
+   "consigne": "Touche la syllabe « MA »",
+   "choix": [
+    {
+     "texte": "PO"
+    },
+    {
+     "texte": "TA"
+    },
+    {
+     "texte": "MA"
+    },
+    {
+     "texte": "TI"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Touche la syllabe « BA »",
+   "choix": [
+    {
+     "texte": "KI"
+    },
+    {
+     "texte": "BI"
+    },
+    {
+     "texte": "BA"
+    },
+    {
+     "texte": "MI"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Touche la syllabe « SO »",
+   "choix": [
+    {
+     "texte": "MI"
+    },
+    {
+     "texte": "SO"
+    },
+    {
+     "texte": "BA"
+    },
+    {
+     "texte": "MO"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Touche la syllabe « LI »",
+   "choix": [
+    {
+     "texte": "MI"
+    },
+    {
+     "texte": "BI"
+    },
+    {
+     "texte": "LI"
+    },
+    {
+     "texte": "KO"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Touche la syllabe « PO »",
+   "choix": [
+    {
+     "texte": "TA"
+    },
+    {
+     "texte": "KI"
+    },
+    {
+     "texte": "BO"
+    },
+    {
+     "texte": "PO"
+    }
+   ],
+   "reponse": 3
+  },
+  {
+   "type": "qcm",
+   "consigne": "Touche la syllabe « KA »",
+   "choix": [
+    {
+     "texte": "DA"
+    },
+    {
+     "texte": "BO"
+    },
+    {
+     "texte": "KA"
+    },
+    {
+     "texte": "TI"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "ballons",
+   "consigne": "Éclate les ballons avec la syllabe « NA »",
+   "cibles": [
+    "NA"
+   ],
+   "ballons": [
+    "NA",
+    "MA",
+    "NA",
+    "LA",
+    "PA",
+    "NA"
+   ]
+  },
+  {
+   "type": "memoire",
+   "consigne": "Trouve les paires de syllabes",
+   "paires": [
+    {
+     "a": {
+      "texte": "MA"
+     }
+    },
+    {
+     "a": {
+      "texte": "BO"
+     }
+    },
+    {
+     "a": {
+      "texte": "LI"
+     }
+    },
+    {
+     "a": {
+      "texte": "SA"
+     }
+    }
+   ]
+  }
+ ]
+}
