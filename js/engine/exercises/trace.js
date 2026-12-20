@@ -1,5 +1,4 @@
 const ESPACE_SVG = "http://www.w3.org/2000/svg";
-const SON_MOTIF = /^[a-z0-9_-]{1,40}$/;
 const LETTRE_MOTIF = /^[A-Za-z]$/;
 const TRACES_MAX = 12;
 const POINTS_MAX = 4000;
@@ -162,7 +161,6 @@ export function creer(ctx) {
   }
   const estLettre = typeof donnees.modele === "string" && LETTRE_MOTIF.test(donnees.modele);
   const lettre = estLettre ? donnees.modele.toUpperCase() : "";
-  const son = typeof donnees.son === "string" && SON_MOTIF.test(donnees.son) ? donnees.son : "";
   const modeleEchantillonne = aplatir(modele);
 
   const traces = [];
@@ -194,19 +192,6 @@ export function creer(ctx) {
   boutonEffacer.appendChild(ctx.creerElement("span", { texte: ctx.t("trace.effacer") || "Effacer" }));
   barre.appendChild(boutonEffacer);
 
-  let boutonAudio = null;
-  if (lettre || son) {
-    boutonAudio = ctx.creerElement("button", {
-      classe: "btn btn-icone btn-audio",
-      attrs: {
-        type: "button",
-        "aria-pressed": "false",
-        "aria-label": ctx.t("audio.ecouter") || "Écouter"
-      }
-    });
-    boutonAudio.appendChild(iconeSvg("i-audio"));
-    barre.appendChild(boutonAudio);
-  }
 
   function preparerTrait(couleur, largeur, pointilles) {
     c.strokeStyle = couleur;
@@ -373,10 +358,6 @@ export function creer(ctx) {
     ctx.signalerPret(false);
   }
 
-  function auClicAudio() {
-    ctx.lire(son, lettre.toLocaleLowerCase("fr"), boutonAudio);
-  }
-
   function evaluer() {
     const utilisateur = aplatir(traces);
     if (utilisateur.length < 3 || longueur < LONGUEUR_MIN) {
@@ -405,9 +386,6 @@ export function creer(ctx) {
   canvas.addEventListener("pointerup", auRelache);
   canvas.addEventListener("pointercancel", auRelache);
   boutonEffacer.addEventListener("click", effacer);
-  if (boutonAudio) {
-    boutonAudio.addEventListener("click", auClicAudio);
-  }
   if (typeof ResizeObserver !== "undefined") {
     observateur = new ResizeObserver(redimensionner);
     observateur.observe(zoneTrace);
@@ -454,9 +432,6 @@ export function creer(ctx) {
       canvas.removeEventListener("pointerup", auRelache);
       canvas.removeEventListener("pointercancel", auRelache);
       boutonEffacer.removeEventListener("click", effacer);
-      if (boutonAudio) {
-        boutonAudio.removeEventListener("click", auClicAudio);
-      }
       if (observateur) {
         observateur.disconnect();
         observateur = null;
