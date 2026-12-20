@@ -67,7 +67,6 @@ export function creer(ctx) {
   if (cible) {
     const texteCible = texteSur(cible.texte, TEXTE_CIBLE_MAX);
     const imageCible = typeof cible.image === "string" ? ctx.cheminImage(cible.image) : null;
-    const sonCible = typeof cible.son === "string" ? cible.son : "";
     blocCible = ctx.creerElement("div", { classe: "rangee centre" });
     if (imageCible) {
       const image = ctx.creerElement("img", { attrs: { src: imageCible, alt: "", width: 240, height: 240 } });
@@ -78,24 +77,6 @@ export function creer(ctx) {
     }
     if (texteCible) {
       blocCible.appendChild(ctx.creerElement("div", { classe: "cible-grande", texte: texteCible }));
-    }
-    if (sonCible) {
-      const bouton = ctx.creerElement("button", {
-        classe: "btn btn-icone btn-audio",
-        attrs: {
-          type: "button",
-          "aria-pressed": "false",
-          "aria-label": ctx.t("audio.ecouter") || "Écouter"
-        }
-      });
-      const pictogramme = icone("i-audio");
-      if (pictogramme) {
-        bouton.appendChild(pictogramme);
-      }
-      bouton.addEventListener("click", function () {
-        ctx.lire(sonCible, texteCible, bouton);
-      });
-      blocCible.appendChild(bouton);
     }
     if (blocCible.childElementCount === 0) {
       blocCible = null;
