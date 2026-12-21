@@ -1,0 +1,149 @@
+{
+ "titre": "Ma petite histoire",
+ "exercices": [
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Ce matin, Eli se lève. Il se lave et il va à l'école. » Où va Eli ?",
+   "choix": [
+    {
+     "texte": "À l'école"
+    },
+    {
+     "texte": "À l'église"
+    },
+    {
+     "texte": "Au marché"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Ce matin, Eli se lève. Il se lave et il va à l'école. » Que fait Eli avant de partir ?",
+   "choix": [
+    {
+     "texte": "Il joue"
+    },
+    {
+     "texte": "Il dort"
+    },
+    {
+     "texte": "Il se lave"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Mama Odette a trois enfants. Elle les aime beaucoup. » Combien d'enfants a Mama Odette ?",
+   "choix": [
+    {
+     "texte": "Trois"
+    },
+    {
+     "texte": "Quatre"
+    },
+    {
+     "texte": "Deux"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Le soir, la famille mange le riz et le poisson. » Que mange la famille le soir ?",
+   "choix": [
+    {
+     "texte": "Du pain"
+    },
+    {
+     "texte": "Des mangues"
+    },
+    {
+     "texte": "Du riz et du poisson"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Chantal a perdu son sac. Un ami le retrouve et le lui rend. » Qui retrouve le sac ?",
+   "choix": [
+    {
+     "texte": "Le chat"
+    },
+    {
+     "texte": "Maman"
+    },
+    {
+     "texte": "Un ami"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Chantal a perdu son sac. Un ami le retrouve et le lui rend. » Chantal est contente parce que…",
+   "choix": [
+    {
+     "texte": "Elle retrouve son sac"
+    },
+    {
+     "texte": "Il pleut"
+    },
+    {
+     "texte": "Elle dort"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Kinshasa est une grande ville. Beaucoup de gens y vivent. » Qu'est-ce que Kinshasa ?",
+   "choix": [
+    {
+     "texte": "Un petit village"
+    },
+    {
+     "texte": "Une grande ville"
+    },
+    {
+     "texte": "Un marché"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Il faut aider ses amis. C'est ça, être gentil. » Être gentil, c'est…",
+   "choix": [
+    {
+     "texte": "Crier fort"
+    },
+    {
+     "texte": "Aider ses amis"
+    },
+    {
+     "texte": "Partir vite"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Lundi, mardi, mercredi : ce sont des jours de la semaine. » Mardi est…",
+   "choix": [
+    {
+     "texte": "Un jour"
+    },
+    {
+     "texte": "Un mois"
+    },
+    {
+     "texte": "Un nombre"
+    }
+   ],
+   "reponse": 0
+  }
+ ]
+}
