@@ -1,0 +1,137 @@
+{
+ "titre": "Mes premiers mots",
+ "exercices": [
+  {
+   "type": "qcm",
+   "consigne": "Quel mot est écrit ici ?",
+   "cible": {
+    "texte": "PAPA"
+   },
+   "choix": [
+    {
+     "texte": "BOL"
+    },
+    {
+     "texte": "PAPA"
+    },
+    {
+     "texte": "PAIN"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot est écrit ici ?",
+   "cible": {
+    "texte": "MAMA"
+   },
+   "choix": [
+    {
+     "texte": "BUS"
+    },
+    {
+     "texte": "MAMA"
+    },
+    {
+     "texte": "SAC"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot est écrit ici ?",
+   "cible": {
+    "texte": "RIZ"
+   },
+   "choix": [
+    {
+     "texte": "SAC"
+    },
+    {
+     "texte": "BUS"
+    },
+    {
+     "texte": "RIZ"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot est écrit ici ?",
+   "cible": {
+    "texte": "SAC"
+   },
+   "choix": [
+    {
+     "texte": "SAC"
+    },
+    {
+     "texte": "RIZ"
+    },
+    {
+     "texte": "BOL"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot est écrit ici ?",
+   "cible": {
+    "texte": "BUS"
+   },
+   "choix": [
+    {
+     "texte": "BOL"
+    },
+    {
+     "texte": "BUS"
+    },
+    {
+     "texte": "RIZ"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot est écrit ici ?",
+   "cible": {
+    "texte": "LUNE"
+   },
+   "choix": [
+    {
+     "texte": "PAPA"
+    },
+    {
+     "texte": "SEL"
+    },
+    {
+     "texte": "LUNE"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "mot",
+   "consigne": "Forme le mot « RIZ »",
+   "mot": "RIZ",
+   "distracteurs": [
+    "A",
+    "O"
+   ]
+  },
+  {
+   "type": "mot",
+   "consigne": "Forme le mot « SAC »",
+   "mot": "SAC",
+   "distracteurs": [
+    "E",
+    "U"
+   ]
+  }
+ ]
+}
