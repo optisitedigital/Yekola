@@ -1,0 +1,133 @@
+{
+ "titre": "Lire une phrase",
+ "exercices": [
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Papa mange du pain. » Qui mange ?",
+   "choix": [
+    {
+     "texte": "Maman"
+    },
+    {
+     "texte": "Le chat"
+    },
+    {
+     "texte": "Papa"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Maman a un sac. » Qu'est-ce que Maman a ?",
+   "choix": [
+    {
+     "texte": "Un sac"
+    },
+    {
+     "texte": "Un chat"
+    },
+    {
+     "texte": "Un bus"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Le chat dort. » Que fait le chat ?",
+   "choix": [
+    {
+     "texte": "Il court"
+    },
+    {
+     "texte": "Il mange"
+    },
+    {
+     "texte": "Il dort"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Jean lit un livre. » Que lit Jean ?",
+   "choix": [
+    {
+     "texte": "Un livre"
+    },
+    {
+     "texte": "Un sac"
+    },
+    {
+     "texte": "Un pain"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Nous allons au marché. » Où allons-nous ?",
+   "choix": [
+    {
+     "texte": "Au marché"
+    },
+    {
+     "texte": "À la maison"
+    },
+    {
+     "texte": "À l'école"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Le bus est rouge. » De quelle couleur est le bus ?",
+   "choix": [
+    {
+     "texte": "Noir"
+    },
+    {
+     "texte": "Rouge"
+    },
+    {
+     "texte": "Vert"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Awa boit de l'eau. » Que boit Awa ?",
+   "choix": [
+    {
+     "texte": "Du jus"
+    },
+    {
+     "texte": "Du lait"
+    },
+    {
+     "texte": "De l'eau"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Le soleil brille. » Que fait le soleil ?",
+   "choix": [
+    {
+     "texte": "Il brille"
+    },
+    {
+     "texte": "Il dort"
+    },
+    {
+     "texte": "Il pleut"
+    }
+   ],
+   "reponse": 0
+  }
+ ]
+}
