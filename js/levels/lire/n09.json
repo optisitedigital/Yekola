@@ -1,0 +1,133 @@
+{
+ "titre": "Phrases du marché",
+ "exercices": [
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Mama Rose vend des mangues. » Que vend Mama Rose ?",
+   "choix": [
+    {
+     "texte": "Des mangues"
+    },
+    {
+     "texte": "Du poisson"
+    },
+    {
+     "texte": "Du pain"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Les bananes sont jaunes. » De quelle couleur sont les bananes ?",
+   "choix": [
+    {
+     "texte": "Rouges"
+    },
+    {
+     "texte": "Bleues"
+    },
+    {
+     "texte": "Jaunes"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Papa achète du manioc au marché. » Où Papa achète-t-il du manioc ?",
+   "choix": [
+    {
+     "texte": "À l'église"
+    },
+    {
+     "texte": "À l'école"
+    },
+    {
+     "texte": "Au marché"
+    }
+   ],
+   "reponse": 2
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Le poisson coûte cinq cents francs. » Qu'est-ce qui coûte cinq cents francs ?",
+   "choix": [
+    {
+     "texte": "Le pain"
+    },
+    {
+     "texte": "Le poisson"
+    },
+    {
+     "texte": "Le sac"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Grâce prend le bus pour aller à l'école. » Comment Grâce va-t-elle à l'école ?",
+   "choix": [
+    {
+     "texte": "En moto"
+    },
+    {
+     "texte": "En bus"
+    },
+    {
+     "texte": "À pied"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Joël a faim. Il mange un pain. » Que mange Joël ?",
+   "choix": [
+    {
+     "texte": "Une mangue"
+    },
+    {
+     "texte": "Un pain"
+    },
+    {
+     "texte": "Du riz"
+    }
+   ],
+   "reponse": 1
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Il pleut. Sara prend son parapluie. » Que prend Sara ?",
+   "choix": [
+    {
+     "texte": "Son parapluie"
+    },
+    {
+     "texte": "Son livre"
+    },
+    {
+     "texte": "Son sac"
+    }
+   ],
+   "reponse": 0
+  },
+  {
+   "type": "qcm",
+   "consigne": "Lis : « Les enfants jouent au ballon dans la cour. » Où jouent les enfants ?",
+   "choix": [
+    {
+     "texte": "Dans la cour"
+    },
+    {
+     "texte": "Au marché"
+    },
+    {
+     "texte": "Dans le bus"
+    }
+   ],
+   "reponse": 0
+  }
+ ]
+}
