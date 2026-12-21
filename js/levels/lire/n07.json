@@ -1,0 +1,139 @@
+{
+ "titre": "Les mots du marché",
+ "exercices": [
+  {
+   "type": "qcm",
+   "consigne": "Quel mot va avec l'image ?",
+   "choix": [
+    {
+     "texte": "BALLON"
+    },
+    {
+     "texte": "BANANE"
+    },
+    {
+     "texte": "PAIN"
+    }
+   ],
+   "reponse": 1,
+   "cible": {
+    "image": "banane"
+   }
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot va avec l'image ?",
+   "choix": [
+    {
+     "texte": "MANGUE"
+    },
+    {
+     "texte": "PAIN"
+    },
+    {
+     "texte": "OEUF"
+    }
+   ],
+   "reponse": 0,
+   "cible": {
+    "image": "mangue"
+   }
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot va avec l'image ?",
+   "choix": [
+    {
+     "texte": "MANIOC"
+    },
+    {
+     "texte": "OEUF"
+    },
+    {
+     "texte": "TOMATE"
+    }
+   ],
+   "reponse": 0,
+   "cible": {
+    "image": "manioc"
+   }
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot va avec l'image ?",
+   "choix": [
+    {
+     "texte": "BANANE"
+    },
+    {
+     "texte": "POISSON"
+    },
+    {
+     "texte": "OEUF"
+    }
+   ],
+   "reponse": 1,
+   "cible": {
+    "image": "poisson"
+   }
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot va avec l'image ?",
+   "choix": [
+    {
+     "texte": "PAIN"
+    },
+    {
+     "texte": "OEUF"
+    },
+    {
+     "texte": "TOMATE"
+    }
+   ],
+   "reponse": 0,
+   "cible": {
+    "image": "pain"
+   }
+  },
+  {
+   "type": "qcm",
+   "consigne": "Quel mot va avec l'image ?",
+   "choix": [
+    {
+     "texte": "TOMATE"
+    },
+    {
+     "texte": "BALLON"
+    },
+    {
+     "texte": "OEUF"
+    }
+   ],
+   "reponse": 0,
+   "cible": {
+    "image": "tomate"
+   }
+  },
+  {
+   "type": "mot",
+   "consigne": "Forme le mot de l'image",
+   "mot": "PAIN",
+   "distracteurs": [
+    "E",
+    "U"
+   ],
+   "image": "pain"
+  },
+  {
+   "type": "mot",
+   "consigne": "Forme le mot de l'image",
+   "mot": "OEUF",
+   "distracteurs": [
+    "A",
+    "I"
+   ],
+   "image": "oeuf"
+  }
+ ]
+}
